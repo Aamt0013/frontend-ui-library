@@ -143,6 +143,7 @@
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>糖果粗野主义素材库</span></a>
     <div class="nav-links">
       <a href="#components">组件货架</a>
+      <a href="#modules">模块系列</a>
       <a href="#tokens">令牌与色板</a>
       <a href="#dodont">风格边界</a>
       <a href="docs/neobrutalism-research.md">调研报告</a>
@@ -280,6 +281,57 @@
             <div><button class="nb-btn nb-btn--sm nb-btn--neutral" data-open-modal="home-modal">打开原生弹窗</button></div>
           </div>
           <div class="nb-card__footer"><a class="card-link" href="components/modal-tabs/index.html">打开预览页</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 模块系列 -->
+    <section class="block" id="modules">
+      <div class="sec-head">
+        <h2>模块系列</h2>
+        <span class="nb-help">面向具体业务场景的成组组件，多文件独立交付，直接接入页面即可</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;">
+        <article class="nb-card">
+          <div class="nb-card__header" style="background:var(--candy-sky);color:#000;display:flex;justify-content:space-between;align-items:center;">
+            <div class="nb-card__title" style="font-size:19px;">模块 01 · 基础原语</div>
+            <span class="nb-badge" style="background:#fff;">01</span>
+          </div>
+          <div class="nb-card__body">
+            <p style="font-size:14px;color:var(--ink-soft);">按钮、卡片、输入框、徽章提示、弹窗与标签页，所有界面的地基。上方「组件货架」即本系列入口。</p>
+          </div>
+          <div class="nb-card__footer">
+            <a class="card-link" href="components/button/index.html">按钮</a>
+            <a class="card-link" href="components/card/index.html">卡片</a>
+            <a class="card-link" href="components/input/index.html">输入框</a>
+            <a class="card-link" href="components/badge-alert/index.html">徽章提示</a>
+            <a class="card-link" href="components/modal-tabs/index.html">弹窗与标签页</a>
+          </div>
+        </article>
+
+        <article class="nb-card" style="box-shadow:var(--sh-md);">
+          <div class="nb-card__header" style="background:var(--main);color:#000;display:flex;justify-content:space-between;align-items:center;">
+            <div class="nb-card__title" style="font-size:19px;">模块 02 · 银行卡 UI</div>
+            <span class="nb-badge nb-badge--ink">NEW</span>
+          </div>
+          <div class="nb-card__body">
+            <!-- 叠放小卡示意 -->
+            <div style="height:92px;position:relative;margin-bottom:14px;" aria-hidden="true">
+              <div style="position:absolute;left:0;top:12px;width:138px;height:78px;background:#a8d8ff;border:2px solid #000;border-radius:7px;transform:rotate(-7deg);box-shadow:3px 3px 0 #000;"></div>
+              <div style="position:absolute;left:42px;top:4px;width:138px;height:78px;background:#1c1c1f;border:2px solid #000;border-radius:7px;transform:rotate(4deg);box-shadow:3px 3px 0 #000;"></div>
+              <div style="position:absolute;left:86px;top:14px;width:138px;height:78px;background:#ffdb33;border:2px solid #000;border-radius:7px;box-shadow:4px 4px 0 #000;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="width:22px;height:16px;background:#f4c44e;border:1.5px solid #000;border-radius:3px;"></div>
+                <div style="font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:1px;">•••• 7415</div>
+              </div>
+            </div>
+            <p style="font-size:14px;color:var(--ink-soft);">
+              Visa / 中国银联 / Mastercard 三标识纯 SVG 绘制，卡面卡背 3D 翻转、冻结印章、交互卡包、收银台分期计算与绑卡实时预览（含 Luhn 校验与 BIN 识别）。
+            </p>
+          </div>
+          <div class="nb-card__footer">
+            <a class="nb-btn nb-btn--sm nb-btn--primary" href="components/bank-card/index.html">打开银行卡模块 →</a>
+            <a class="card-link" href="components/bank-card/README.md">接口文档</a>
+          </div>
         </article>
       </div>
     </section>

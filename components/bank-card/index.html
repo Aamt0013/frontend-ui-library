@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>银行卡 UI 模块系列 · 糖果粗野主义</title>
+  <meta name="description" content="银行卡 UI 模块系列：真实比例卡面与卡背（Visa / 银联 UnionPay / Mastercard）、多皮肤、3D 翻转、交互卡包、收银台选卡分期与绑卡实时预览表单。" />
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+  <link rel="stylesheet" href="bank-card.css" />
+  <style>
+    body { background: var(--bg); }
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .skin-card { border: 2px solid #000; border-radius: var(--radius); background: #fff; box-shadow: var(--sh); overflow: hidden; }
+    .skin-card__head { padding: 12px 16px; border-bottom: 2px solid #000; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
+    .skin-card__body { padding: 26px 20px 22px; display: grid; justify-items: center; gap: 18px; background-image: radial-gradient(rgba(0,0,0,0.07) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skin-pick {
+      padding: 6px 12px; border: 2px solid #000; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 700; cursor: pointer; color: #000;
+    }
+    .skin-pick[aria-pressed="true"] { outline: 3px solid #000; outline-offset: 2px; }
+
+    .demo-number-chip { cursor: pointer; background: #fff; transition: background-color var(--dur-fast); }
+    .demo-number-chip:hover { background: var(--main); }
+  </style>
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html">
+      <span class="preview-logo">卡</span>
+      <span>银行卡模块系列</span>
+    </a>
+    <nav class="preview-themes" aria-label="页面主题色">
+      <span>UI 主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <a class="nb-btn nb-btn--sm nb-btn--neutral" href="../button/index.html">← 01 基础组件</a>
+        <span class="nb-badge nb-badge--main">模块系列 02 · 银行卡 UI</span>
+      </div>
+      <h1 style="font-size:clamp(28px,4vw,42px);margin-top:16px;">银行卡 UI 模块系列</h1>
+      <p style="margin-top:14px;max-width:68ch;color:var(--ink-soft);font-size:16px;line-height:1.75;">
+        按真实银行卡比例（85.6 × 53.98mm）与圆角物理还原的卡面/卡背组件，卡组织标识纯 SVG 绘制（<strong>Visa / 中国银联 UnionPay / Mastercard</strong>），内置 BIN 自动识别、真实 Luhn 校验、3D 翻卡、冻结印章、卡包管理、收银台分期与绑卡实时预览。
+        所有卡号均为本地生成的演示号码，请勿输入真实银行卡信息。
+      </p>
+      <div class="row" style="margin-top:20px;gap:12px;">
+        <a class="nb-btn nb-btn--primary" href="#wallet-demo">交互卡包</a>
+        <a class="nb-btn nb-btn--neutral" href="#cashier-demo">收银台选卡</a>
+        <a class="nb-btn nb-btn--neutral" href="#bind-demo">绑卡表单</a>
+      </div>
+    </section>
+
+    <!-- 01 基础卡面：三套卡组织标识对照 -->
+    <section class="preview-section" id="basic-cards">
+      <h2>1. 基础卡面：Visa / 银联 UnionPay / Mastercard</h2>
+      <div class="card-row">
+        <div class="skin-card">
+          <div class="skin-card__head"><strong>中国银联 UnionPay</strong><span class="nb-badge nb-badge--main">62 开头</span></div>
+          <div class="skin-card__body">
+            <div class="nb-bcard-wrap" id="static-up">
+              <div class="nb-bcard-inner">
+                <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--yellow">
+                  <div>
+                    <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">星</span>星川银行</span><span class="nb-bcard-tier">白金信用卡</span></div>
+                    <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="闪付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
+                  </div>
+                  <div class="nb-bcard-number">6228 4800 9630 7415</div>
+                  <div class="nb-bcard-bottom">
+                    <div><span class="nb-bcard-meta-label">持卡人 CARDHOLDER</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
+                    <div class="nb-bcard-expiry-wrap"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">09/29</div></div>
+                    <div class="nb-bcard-brand" data-brand="unionpay"></div>
+                  </div>
+                </div>
+                <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--yellow" aria-hidden="true">
+                  <div class="nb-bcard-magstripe"></div>
+                  <div class="nb-bcard-sign-row"><div class="nb-bcard-sign"><span class="nb-bcard-sign-name">LIN XIAOMAN</span></div><div class="nb-bcard-cvv-box"><span style="font-size:11px;color:#52525b;">CVV</span>368</div></div>
+                  <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
+                  <div class="nb-bcard-back-foot"><span>星川银行 · 客服 95599</span><span>UnionPay</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="justify-content:center;">
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="static-up" type="button">翻转查看卡背</button>
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="static-up" type="button">冻结卡片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-card__head"><strong>Visa</strong><span class="nb-badge nb-badge--sky">4 开头</span></div>
+          <div class="skin-card__body">
+            <div class="nb-bcard-wrap" id="static-visa">
+              <div class="nb-bcard-inner">
+                <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--ice">
+                  <div>
+                    <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">远</span>远山银行</span><span class="nb-bcard-tier">VISA 白金</span></div>
+                    <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
+                  </div>
+                  <div class="nb-bcard-number">4111 8000 9630 7419</div>
+                  <div class="nb-bcard-bottom">
+                    <div><span class="nb-bcard-meta-label">持卡人 CARDHOLDER</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
+                    <div class="nb-bcard-expiry-wrap"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">12/28</div></div>
+                    <div class="nb-bcard-brand" data-brand="visa"></div>
+                  </div>
+                </div>
+                <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--ice" aria-hidden="true">
+                  <div class="nb-bcard-magstripe"></div>
+                  <div class="nb-bcard-sign-row"><div class="nb-bcard-sign"><span class="nb-bcard-sign-name">LIN XIAOMAN</span></div><div class="nb-bcard-cvv-box"><span style="font-size:11px;color:#52525b;">CVV</span>512</div></div>
+                  <p class="nb-bcard-back-note">签名后使用更安全 · 本卡仅作 UI 展示</p>
+                  <div class="nb-bcard-back-foot"><span>YUANSHAN BANK</span><span>VISA</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="justify-content:center;">
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="static-visa" type="button">翻转查看卡背</button>
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="static-visa" type="button">冻结卡片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-card__head"><strong>Mastercard</strong><span class="nb-badge nb-badge--pink">5 / 2 开头</span></div>
+          <div class="skin-card__body">
+            <div class="nb-bcard-wrap" id="static-mc">
+              <div class="nb-bcard-inner">
+                <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--ink">
+                  <div>
+                    <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">海</span>海岬银行</span><span class="nb-bcard-tier">World 黑金</span></div>
+                    <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
+                  </div>
+                  <div class="nb-bcard-number" style="color:#ffd43b;">5555 4444 9630 7412</div>
+                  <div class="nb-bcard-bottom">
+                    <div><span class="nb-bcard-meta-label" style="color:#c4c4cc;">持卡人 CARDHOLDER</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
+                    <div class="nb-bcard-expiry-wrap"><span class="nb-bcard-meta-label" style="color:#c4c4cc;">有效期</span><div class="nb-bcard-expiry">04/30</div></div>
+                    <div class="nb-bcard-brand" data-brand="mastercard"></div>
+                  </div>
+                </div>
+                <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--ink" aria-hidden="true">
+                  <div class="nb-bcard-magstripe"></div>
+                  <div class="nb-bcard-sign-row"><div class="nb-bcard-sign"><span class="nb-bcard-sign-name">LIN XIAOMAN</span></div><div class="nb-bcard-cvv-box"><span style="font-size:11px;color:#52525b;">CVV</span>904</div></div>
+                  <p class="nb-bcard-back-note" style="color:#c4c4cc;">本卡为设计演示卡样，不具备真实支付功能。</p>
+                  <div class="nb-bcard-back-foot" style="color:#fff;"><span>CAPE BANK</span><span>Mastercard</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="justify-content:center;">
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="static-mc" type="button">翻转查看卡背</button>
+              <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="static-mc" type="button">冻结卡片</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 卡面皮肤色板 -->
+    <section class="preview-section">
+      <h2>2. 卡面皮肤（平涂色 · 黑字优先 · 深底换白/黄字）</h2>
+      <div class="row" style="gap:14px;">
+        <span style="background:#ffdb33;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">信号黄 yellow</span>
+        <span style="background:#a8d8ff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">冰川蓝 ice</span>
+        <span style="background:#ff90e8;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">泡泡粉 pink</span>
+        <span style="background:#aafc3d;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">青柠绿 lime</span>
+        <span style="background:#7bed9f;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">薄荷绿 mint</span>
+        <span style="background:#fffdf7;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">象牙纸 paper</span>
+        <span style="background:#1c1c1f;color:#fff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">曜石黑 ink</span>
+      </div>
+    </section>
+
+    <!-- 03 交互卡包 -->
+    <section class="preview-section" id="wallet-demo">
+      <h2>3. 场景组件 A · 交互卡包 Wallet</h2>
+      <div class="nb-card">
+        <div class="nb-card__header" style="background:#fff;">
+          <div class="nb-card__title">我的卡包</div>
+          <div class="nb-card__desc">左侧切换卡片；支持设默认、临时冻结（带斜纹封条印章）、翻转卡背与移除。绑卡表单新增的卡也会实时进入这里。</div>
+        </div>
+        <div class="nb-card__body">
+          <div class="nb-wallet">
+            <div class="nb-wallet-list" id="wallet-list"></div>
+            <div class="nb-wallet-stage" id="wallet-demo" style="scroll-margin-top:80px;">
+              <div id="wallet-stage-card" style="width:100%;">
+                <div class="nb-bcard-wrap">
+                  <div class="nb-bcard-inner">
+                    <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--yellow">
+                      <div>
+                        <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">星</span>星川银行</span><span class="nb-bcard-tier">信用卡 · 白金</span></div>
+                        <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span></div>
+                      </div>
+                      <div class="nb-bcard-number">•••• •••• •••• 7415</div>
+                      <div class="nb-bcard-bottom">
+                        <div><span class="nb-bcard-meta-label">持卡人 CARDHOLDER</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
+                        <div class="nb-bcard-expiry-wrap"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">09/29</div></div>
+                        <div class="nb-bcard-brand" data-brand="unionpay"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="wallet-detail-info"></div>
+              <div class="nb-wallet-toolbar">
+                <button class="nb-btn nb-btn--sm nb-btn--neutral" id="btn-wallet-default" type="button">设为默认卡</button>
+                <button class="nb-btn nb-btn--sm nb-btn--accent" id="btn-wallet-freeze" type="button">临时冻结</button>
+                <button class="nb-btn nb-btn--sm nb-btn--neutral" id="btn-wallet-flip" type="button">翻转卡背</button>
+                <button class="nb-btn nb-btn--sm nb-btn--danger" id="btn-wallet-remove" type="button">移出卡包</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 收银台选卡与分期 -->
+    <section class="preview-section" id="cashier-demo">
+      <h2>4. 场景组件 B · 收银台选卡与分期</h2>
+      <div class="nb-card">
+        <div class="nb-card__header" style="background:var(--candy-sky);color:#000;">
+          <div class="nb-card__title">收银台 · 订单 #OD-20261225-048</div>
+          <div class="nb-card__desc" style="color:#102536;">内含余额不足拦截、冻结卡不可选、储蓄卡不支持分期自动回退、分期手续费实时计算与模拟扣款闭环。</div>
+        </div>
+        <div class="nb-card__body">
+          <div class="nb-cashier">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="nb-label">选择扣款银行卡</span>
+                <span class="nb-help">单选 · 键盘可用方向键切换</span>
+              </div>
+              <div class="nb-pay-methods" id="pay-methods"></div>
+
+              <div style="margin-top:22px;">
+                <span class="nb-label">付款方式与分期</span>
+                <div class="nb-installments" id="installment-grid"></div>
+                <p class="nb-help" id="installment-hint" style="margin-top:10px;"></p>
+              </div>
+            </div>
+
+            <div class="nb-card nb-card--flat" style="background:#fafafa;">
+              <div class="nb-card__header" style="background:#fff;padding:14px 18px;">
+                <div class="nb-card__title" style="font-size:16px;">订单金额明细</div>
+              </div>
+              <div class="nb-card__body" style="padding:16px 18px;">
+                <div id="cashier-summary"></div>
+                <div style="display:grid;gap:10px;margin-top:18px;">
+                  <button class="nb-btn nb-btn--primary" id="btn-pay-now" type="button">确认支付</button>
+                  <button class="nb-btn nb-btn--sm nb-btn--neutral" id="btn-pay-reset" type="button">复位收银台</button>
+                </div>
+                <div id="cashier-result" style="margin-top:14px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 绑卡实时预览表单 -->
+    <section class="preview-section" id="bind-demo">
+      <h2>5. 场景组件 C · 绑卡实时预览表单</h2>
+      <div class="nb-card">
+        <div class="nb-card__header" style="background:var(--candy-lime);color:#000;">
+          <div class="nb-card__title">添加银行卡（实时预览）</div>
+          <div class="nb-card__desc" style="color:#102536;">输入卡号时自动识别 Visa / 银联 / 万事达并切换卡标；聚焦 CVV 时卡片自动翻到背面并高亮安全码框。</div>
+        </div>
+        <div class="nb-card__body">
+          <div class="nb-card-form-layout">
+            <div class="nb-card-form-preview">
+              <div id="bind-card-preview" style="width:100%;display:flex;justify-content:center;"></div>
+              <div class="row" style="justify-content:center;gap:8px;">
+                <span class="nb-label" style="font-size:12px;margin-right:4px;">卡面皮肤：</span>
+                <button class="skin-pick" data-skin-pick="yellow" aria-pressed="true" style="background:#ffdb33" type="button">黄</button>
+                <button class="skin-pick" data-skin-pick="ice" aria-pressed="false" style="background:#a8d8ff" type="button">蓝</button>
+                <button class="skin-pick" data-skin-pick="pink" aria-pressed="false" style="background:#ff90e8" type="button">粉</button>
+                <button class="skin-pick" data-skin-pick="lime" aria-pressed="false" style="background:#aafc3d" type="button">绿</button>
+                <button class="skin-pick" data-skin-pick="paper" aria-pressed="false" style="background:#fffdf7" type="button">纸</button>
+                <button class="skin-pick" data-skin-pick="ink" aria-pressed="false" style="background:#1c1c1f;color:#fff" type="button">黑</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="row" style="margin-bottom:16px;gap:10px;">
+                <span class="nb-help" style="font-weight:700;color:var(--ink);">一键填入演示卡号：</span>
+                <button class="nb-badge demo-number-chip" data-fill-demo="6228480096307415" data-label="银联" data-bank="星川银行" type="button">银联 62</button>
+                <button class="nb-badge demo-number-chip" data-fill-demo="4111800096307419" data-label="Visa" data-bank="远山银行" type="button">Visa 4</button>
+                <button class="nb-badge demo-number-chip" data-fill-demo="5555444496307412" data-label="万事达" data-bank="海岬银行" type="button">万事达 55</button>
+              </div>
+
+              <form id="bind-card-form" novalidate>
+                <div style="display:grid;gap:16px;">
+                  <div class="nb-field">
+                    <label class="nb-label" for="f-bank">发卡银行</label>
+                    <input class="nb-input" id="f-bank" value="星川银行" maxlength="12" />
+                  </div>
+                  <div class="nb-field">
+                    <label class="nb-label" for="f-holder">持卡人姓名（拼音 / 英文）<span class="nb-req">*</span></label>
+                    <input class="nb-input" id="f-holder" placeholder="例如 ZHANG SAN" autocomplete="off" />
+                  </div>
+                  <div class="nb-field">
+                    <label class="nb-label" for="f-number">银行卡号<span class="nb-req">*</span></label>
+                    <div class="nb-input-brand">
+                      <input class="nb-input nb-num" id="f-number" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="23" autocomplete="off" />
+                      <span class="nb-input-brand-badge" id="input-brand-badge"></span>
+                    </div>
+                    <span class="nb-help" id="bin-hint"></span>
+                  </div>
+                  <div class="grid-2" style="grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="nb-field">
+                      <label class="nb-label" for="f-exp">有效期 MM/YY<span class="nb-req">*</span></label>
+                      <input class="nb-input nb-num" id="f-exp" inputmode="numeric" placeholder="MM/YY" maxlength="5" autocomplete="off" />
+                    </div>
+                    <div class="nb-field">
+                      <label class="nb-label" for="f-cvv">安全码 CVV<span class="nb-req">*</span></label>
+                      <input class="nb-input nb-num" id="f-cvv" inputmode="numeric" placeholder="卡背 3 位数字" maxlength="4" autocomplete="off" />
+                    </div>
+                  </div>
+                </div>
+                <div id="bind-alert" style="margin-top:16px;"></div>
+                <div class="row" style="margin-top:20px;">
+                  <button class="nb-btn nb-btn--primary" type="submit">验证并绑定银行卡</button>
+                  <span class="nb-help">仅前端本地验证，不上传任何数据</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_shared/preview.js"></script>
+  <script src="bank-card.js"></script>
+</body>
+</html>

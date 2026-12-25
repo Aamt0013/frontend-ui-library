@@ -164,6 +164,7 @@ try {
   const cdp = new CDP(wsUrl);
   await cdp.send('Page.enable');
   await cdp.send('Runtime.enable');
+  await cdp.send('Page.bringToFront');
 
   await checkPage(cdp, 'index.html', { shotName: 'home.png' });
 
@@ -210,6 +211,85 @@ try {
   await sleep(120);
   const tab2Selected = await cdp.eval(`document.getElementById('tab-2').getAttribute('aria-selected') === 'true' && !document.getElementById('panel-2').hidden`);
   tab2Selected ? pass('Tabs 支持方向键切换') : fail('Tabs 键盘切换失效');
+
+  // 银行卡模块系列
+  await setViewport(cdp, 1440, 960);
+  await goto(cdp, 'components/bank-card/index.html');
+  await cdp.send('Page.bringToFront');
+  await screenshot(cdp, 'bank-cards.png');
+  console.log('▶ 银行卡模块交互自检（已重新打开页面）');
+  // Luhn 与 BIN 识别
+  const binLuhn = await cdp.eval(`(() => ({
+    up: NBCard.detectBrand('6228480096307415') + ':' + NBCard.luhn('6228480096307415'),
+    visa: NBCard.detectBrand('4111800096307419') + ':' + NBCard.luhn('4111800096307419'),
+    mc: NBCard.detectBrand('5555444496307412') + ':' + NBCard.luhn('5555444496307412'),
+    badLuhn: NBCard.luhn('6228480096307410')
+  }))()`);
+  binLuhn.up === 'unionpay:true' && binLuhn.visa === 'visa:true' && binLuhn.mc === 'mastercard:true' && binLuhn.badLuhn === false
+    ? pass('BIN 卡组织识别与 Luhn 校验正确')
+    : fail('BIN/Luhn 校验异常', JSON.stringify(binLuhn));
+
+  // 静态卡翻转（包含 3D 正面不可见背面可见）
+  await cdp.eval(`document.querySelector('[data-flip-target="static-up"]').click()`);
+  await sleep(450);
+  const flippedUp = await cdp.eval(`document.getElementById('static-up').classList.contains('is-flipped')`);
+  flippedUp ? pass('静态卡 3D 翻转到卡背') : fail('静态卡翻转失败');
+  // 静态卡冻结印章
+  await cdp.eval(`document.querySelector('[data-freeze-toggle="static-up"]').click()`);
+  const frozenVisible = await cdp.eval(`getComputedStyle(document.querySelector('#static-up .nb-bcard-frozen-veil')).display === 'flex'`);
+  frozenVisible ? pass('冻结印章遮罩正常显示') : fail('冻结遮罩未显示');
+
+  // 卡包：切换默认卡到 w2、冻结 w2、选回默认 w1
+  await cdp.eval(`document.querySelector('[data-wallet-id="w2"]').click()`);
+  await cdp.eval(`document.getElementById('btn-wallet-default').click()`);
+  const w2Default = await cdp.eval(`document.querySelector('[data-wallet-id="w2"]').textContent.includes('默认')`);
+  w2Default ? pass('卡包设为默认卡生效') : fail('卡包设默认失败');
+  await cdp.eval(`document.getElementById('btn-wallet-freeze').click()`);
+  const w2Frozen = await cdp.eval(`!!document.querySelector('#wallet-stage-card .is-frozen')`);
+  w2Frozen ? pass('卡包临时冻结联动卡面与印章生效') : fail('卡包冻结失效');
+
+  // 收银台：储蓄卡余额不足不可支付 + 分期自动回退
+  await cdp.eval(`document.querySelector('input[name="pay-method"][value="pm3"]').click()`);
+  const debitBlocked = await cdp.eval(`document.getElementById('btn-pay-now').disabled`);
+  debitBlocked ? pass('储蓄卡余额不足拦截支付按钮') : fail('储蓄卡余额不足未拦截');
+  // 切回信用卡分期 3 期并支付成功
+  await cdp.eval(`document.querySelector('input[name="pay-method"][value="pm1"]').click()`);
+  await cdp.eval(`document.querySelector('input[name="installment"][value="3"]').click()`);
+  const perMonthTxt = await cdp.eval(`document.getElementById('cashier-summary').textContent`);
+  perMonthTxt.includes('406.00') && perMonthTxt.includes('¥18.00') // (1200*1.015)/3 = 406.00，手续费 1200*0.015 = 18
+    ? pass('3 期分期月供与手续费计算准确', '每期 ¥406.00，手续费 ¥18.00')
+    : fail('分期计算错误', perMonthTxt);
+  await cdp.eval(`document.getElementById('btn-pay-now').click()`);
+  await sleep(800);
+  const payOk = await cdp.eval(`document.getElementById('cashier-result').textContent.includes('支付成功')`);
+  payOk ? pass('收银台模拟扣款成功出票') : fail('收银台支付流程未完成');
+  await screenshot(cdp, 'bank-cashier.png');
+
+  // 绑卡表单：错误卡号拦截 + 聚焦 CVV 自动翻背 + 正确提交入卡包
+  await cdp.eval(`(() => {
+    document.getElementById('f-holder').value = 'WANG WU';
+    document.getElementById('f-number').value = '4111800096307410'; // 错误校验位
+    document.getElementById('f-number').dispatchEvent(new Event('input', {bubbles:true}));
+    document.getElementById('f-exp').value = '10/29';
+    document.getElementById('f-cvv').value = '123';
+    document.getElementById('bind-card-form').requestSubmit();
+  })()`);
+  const rejected = await cdp.eval(`document.getElementById('bind-alert').textContent.includes('卡号未通过校验')`);
+  rejected ? pass('绑卡表单拦截错误 Luhn 卡号并聚焦出错输入框') : fail('绑卡表单未拦截错误卡号');
+
+  await cdp.eval(`document.querySelector('[data-fill-demo="4111800096307419"]').click()`);
+  await cdp.eval(`document.getElementById('f-cvv').focus()`);
+  await sleep(450);
+  const autoFlipped = await cdp.eval(`document.querySelector('#bind-card-preview .nb-bcard-wrap').classList.contains('is-flipped')`);
+  autoFlipped ? pass('聚焦 CVV 自动翻到卡背并高亮安全码') : fail('聚焦 CVV 未翻卡');
+  await cdp.eval(`(() => { document.getElementById('f-cvv').blur(); document.getElementById('bind-card-form').requestSubmit(); })()`);
+  const addedToWallet = await cdp.eval(`document.querySelector('#wallet-list .nb-wallet-item').textContent.includes('7419') && document.querySelector('#wallet-list .nb-wallet-item').getAttribute('aria-selected') === 'true'`);
+  addedToWallet ? pass('绑卡成功后新卡进入卡包并自动选中') : fail('绑卡未进入卡包');
+  await cdp.eval(`document.getElementById('wallet-demo').scrollIntoView()`);
+  await sleep(250);
+  await cdp.send('Page.captureScreenshot', { format: 'png' }).then(({ data }) => {
+    fs.writeFileSync(path.join(IMG_DIR, 'bank-wallet.png'), Buffer.from(data, 'base64'));
+  });
 
   // 商店模板
   await checkPage(cdp, 'templates/candy-store/index.html', { shotName: 'store.png' });

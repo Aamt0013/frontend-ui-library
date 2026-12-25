@@ -1,0 +1,552 @@
+/* ==========================================================================
+   银行卡模块系列 · 组件本体样式
+   components/bank-card/bank-card.css
+   依赖：tokens/candy.css（设计令牌）+ styles/base.css（按钮/输入/提示/徽章原语）
+   类名前缀统一 .nb-bcard-*，与通用 .nb-card 互不干扰。
+   ========================================================================== */
+
+/* ---- 1. 银行卡卡片本体（ISO ID-1 比例 85.6 : 53.98 ≈ 1.586） --------------
+   圆角 12px 是物理还原：342px 卡宽 × (3.18mm / 85.6mm) ≈ 12.7px。
+   这是「银行卡这个真实物体」的圆角，不受页面 data-radius 旋钮影响，
+   只有整个模块想走 0px 锐利风时可用 .nb-bcard--sharp 覆盖。
+-------------------------------------------------------------------------- */
+
+.nb-bcard-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 348px;
+  aspect-ratio: 1.586 / 1;
+  perspective: 1200px;
+  font-family: var(--font-sans);
+}
+
+.nb-bcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nb-bcard-wrap.is-flipped .nb-bcard-inner {
+  transform: rotateY(180deg);
+}
+
+/* 正反面通用面板 */
+.nb-bcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card-bg, #ffdb33);
+  color: var(--card-fg, #000000);
+  box-shadow: var(--sh);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  transition: box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.nb-bcard-face--back {
+  transform: rotateY(180deg);
+  padding: 0 0 16px;
+  justify-content: flex-start;
+}
+
+/* 卡面皮肤（全部平涂色，零渐变） */
+.nb-bcard-face--yellow { --card-bg: #ffdb33; --card-fg: #000000; --card-sub: #3b3200; --card-emboss: rgba(255, 255, 255, 0.45); --chip-line: rgba(0, 0, 0, 0.72); }
+.nb-bcard-face--ice    { --card-bg: #a8d8ff; --card-fg: #000000; --card-sub: #16324a; --card-emboss: rgba(255, 255, 255, 0.5); }
+.nb-bcard-face--pink   { --card-bg: #ff90e8; --card-fg: #000000; --card-sub: #4a0e3b; --card-emboss: rgba(255, 255, 255, 0.45); }
+.nb-bcard-face--lime   { --card-bg: #aafc3d; --card-fg: #000000; --card-sub: #1c3d00; --card-emboss: rgba(255, 255, 255, 0.45); }
+.nb-bcard-face--mint   { --card-bg: #7bed9f; --card-fg: #000000; --card-sub: #0f3d20; --card-emboss: rgba(255, 255, 255, 0.45); }
+.nb-bcard-face--paper  { --card-bg: #fffdf7; --card-fg: #000000; --card-sub: #4b4b45; --card-emboss: rgba(0, 0, 0, 0.06); }
+.nb-bcard-face--ink    { --card-bg: #1c1c1f; --card-fg: #ffffff; --card-sub: #c4c4cc; --card-emboss: rgba(255, 255, 255, 0.14); --chip-line: rgba(0, 0, 0, 0.8); }
+
+.nb-bcard--sharp .nb-bcard-face { border-radius: 0; }
+
+/* 焦点联动：输入框聚焦时卡面浮起 */
+.nb-bcard-wrap.is-focused .nb-bcard-face--front {
+  box-shadow: 8px 8px 0 0 var(--ink);
+}
+
+/* 正面排版细节 -------------------------------------------------------- */
+.nb-bcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nb-bcard-bank {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nb-bcard-bank-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nb-bcard-tier {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.nb-bcard-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.nb-bcard-chip {
+  width: 44px;
+  height: 33px;
+  flex-shrink: 0;
+}
+
+.nb-bcard-nfc {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+}
+
+.nb-bcard-number {
+  margin: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1.5px 0 var(--card-emboss, rgba(255, 255, 255, 0.45)); /* 浮雕压印感：1.5px 硬投影，0 模糊 */
+}
+
+.nb-bcard-number.is-placeholder { opacity: 0.55; }
+
+/* 窄屏（卡宽小于 280px）自动缩小卡号字号防溢出 */
+@container (max-width: 290px) { .nb-bcard-number { font-size: 18px; } }
+
+.nb-bcard-wrap { container-type: inline-size; }
+
+.nb-bcard-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nb-bcard-meta-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--card-sub, rgba(0, 0, 0, 0.65));
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.nb-bcard-holder {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.nb-bcard-expiry-wrap { flex-shrink: 0; }
+
+.nb-bcard-expiry {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-bcard-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 74px;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+
+.nb-bcard-brand svg { height: 34px; width: auto; }
+
+/* 背面排版细节 -------------------------------------------------------- */
+.nb-bcard-magstripe {
+  height: 44px;
+  width: 100%;
+  background: #141416;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+.nb-bcard-sign-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 14px 20px 0;
+}
+
+.nb-bcard-sign {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background: #f5f1e6;
+  border: 2px solid #000;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.nb-bcard-sign-name {
+  font-family: "Segoe Script", "Bradley Hand", "KaiTi", cursive;
+  font-style: italic;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-bcard-cvv-box {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 10px;
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nb-bcard-cvv-box.is-highlight {
+  background: #ffdb33;
+  outline: 2px dashed #000;
+  outline-offset: 2px;
+}
+
+.nb-bcard-back-note {
+  margin: 12px 20px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--card-sub, #4b4b45);
+}
+
+.nb-bcard-back-foot {
+  margin: auto 20px 0;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border-top: 1.5px dashed currentColor;
+}
+
+/* 冻结状态：卡面去色 + 45° 硬斜纹封条 + 印章（不用毛玻璃模糊） ---------- */
+.nb-bcard-frozen-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(245, 245, 247, 0.78);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 0, 0, 0.06) 0,
+    rgba(0, 0, 0, 0.06) 8px,
+    transparent 8px,
+    transparent 18px
+  );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nb-bcard-wrap.is-frozen .nb-bcard-frozen-veil { display: flex; }
+
+.nb-bcard-freeze-stamp {
+  padding: 4px 16px;
+  border: 3px solid #b91c1c;
+  border-radius: 6px;
+  color: #b91c1c;
+  background: #fff;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  box-shadow: 3px 3px 0 #b91c1c;
+}
+
+/* ---- 2. 场景组件：交互卡包 Wallet --------------------------------------- */
+.nb-wallet {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.nb-wallet-list {
+  display: grid;
+  gap: 12px;
+}
+
+.nb-wallet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #000;
+  border-radius: var(--radius);
+  background: #fff;
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--sh-xs);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+}
+
+.nb-wallet-item:hover { background: #fbfbf5; }
+
+.nb-wallet-item[aria-selected="true"] {
+  background: var(--main);
+  box-shadow: var(--sh);
+  transform: translate(-1px, -1px);
+}
+
+.nb-wallet-mini {
+  width: 52px;
+  height: 34px;
+  border: 2px solid #000;
+  border-radius: 5px;
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 9px; /* 纯装饰性缩略图内无文字，仅画芯片块 */
+}
+
+.nb-wallet-mini::before {
+  content: "";
+  width: 12px;
+  height: 9px;
+  background: #f5c542;
+  border: 1.5px solid #000;
+  border-radius: 2px;
+}
+
+.nb-wallet-info { flex: 1; min-width: 0; }
+.nb-wallet-bank { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-wallet-sub { display: block; font-size: 12px; color: var(--ink-muted); font-family: var(--font-mono); margin-top: 2px; }
+
+.nb-wallet-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.nb-wallet-badges .nb-badge { font-size: 12px; padding: 1px 6px; }
+
+.nb-wallet-stage {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.nb-wallet-stage .nb-bcard-wrap { max-width: 380px; }
+
+.nb-wallet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nb-wallet-meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---- 3. 场景组件：收银台选卡与分期 --------------------------------------- */
+.nb-cashier {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.nb-pay-methods {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.nb-pay-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px solid #000;
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+
+.nb-pay-option:hover { background: #fbfbf6; }
+
+.nb-pay-option input {
+  width: 20px;
+  height: 20px;
+  accent-color: #000;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.nb-pay-option:has(input:checked) {
+  background: #fff9db;
+  box-shadow: var(--sh);
+  transform: translate(-1px, -1px);
+}
+
+.nb-pay-option:has(input:focus-visible) {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+.nb-pay-option.is-frozen { background: #f4f4f5; }
+
+.nb-pay-thumb {
+  width: 46px;
+  height: 30px;
+  border: 2px solid #000;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.nb-pay-info { flex: 1; min-width: 0; }
+.nb-pay-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.nb-pay-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+.nb-installments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nb-installment {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.nb-installment input { position: absolute; opacity: 0; }
+.nb-installment span {
+  display: block;
+  padding: 10px 12px;
+  border: 2px solid #000;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.nb-installment strong { display: block; font-size: 14px; }
+.nb-installment small { color: var(--ink-muted); font-size: 12px; }
+.nb-installment input:checked + span { background: var(--main); box-shadow: var(--sh-xs); }
+.nb-installment input:focus-visible + span { outline: 3px solid #000; outline-offset: 2px; }
+
+.nb-order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 2px dashed #d4d4d8;
+  font-size: 14px;
+}
+.nb-order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 14px;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+/* ---- 4. 场景组件：绑卡实时预览表单 --------------------------------------- */
+.nb-card-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.nb-card-form-preview { display: grid; gap: 14px; justify-items: start; }
+
+.nb-input-brand {
+  position: relative;
+}
+.nb-input-brand .nb-input { padding-right: 96px; }
+.nb-input-brand-badge {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.nb-input-brand-badge svg { height: 28px; width: auto; }
+
+/* 响应式 */
+@media (max-width: 980px) {
+  .nb-wallet,
+  .nb-cashier,
+  .nb-card-form-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .nb-bcard-face { padding: 15px 16px; border-radius: 10px; }
+  .nb-bcard-bank { font-size: 14px; }
+  .nb-bcard-holder { max-width: 132px; font-size: 13px; }
+  .nb-bcard-number { letter-spacing: 0.05em; }
+  .nb-installments { grid-template-columns: minmax(0, 1fr); }
+}

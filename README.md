@@ -43,11 +43,16 @@ python -m http.server 8080
 │  └─ base.css                 通用原语样式（按钮 / 卡 / 表单 / 徽章 / 提示 / Tabs / Modal / 跑马灯）
 ├─ components/
 │  ├─ _shared/                 预览页外壳样式与交互（切主题 / dialog / 键盘 Tabs）
-│  ├─ button/index.html        01 按钮（三种交互范式实测）
-│  ├─ card/index.html          02 卡片（白卡 / 色头卡 / 定价组合）
-│  ├─ input/index.html         03 表单输入（校验态 / 组合输入框 / 选择卡）
-│  ├─ badge-alert/index.html   04 徽章、贴纸、提示条、跑马灯
-│  └─ modal-tabs/index.html    05 原生 <dialog> 弹窗与无障碍 Tabs
+│  ├─ button/index.html        基础 01 · 按钮（三种交互范式实测）
+│  ├─ card/index.html          基础 02 · 卡片（白卡 / 色头卡 / 定价组合）
+│  ├─ input/index.html         基础 03 · 表单输入（校验态 / 组合输入框 / 选择卡）
+│  ├─ badge-alert/index.html   基础 04 · 徽章、贴纸、提示条、跑马灯
+│  ├─ modal-tabs/index.html    基础 05 · 原生 <dialog> 弹窗与无障碍 Tabs
+│  └─ bank-card/               模块系列 02 · 银行卡 UI（Visa / 银联 / Mastercard）
+│     ├─ index.html            总预览页：卡面卡背 / 卡包 / 收银台分期 / 绑卡表单
+│     ├─ bank-card.css         卡片本体（ISO 比例 / IC 芯片 / 卡背 / 冻结印章）与场景样式
+│     ├─ bank-card.js          BIN 识别、真实 Luhn 校验、3D 翻转、卡包、收银台与绑卡逻辑
+│     └─ README.md             模块接口文档与演示卡号
 ├─ templates/
 │  └─ candy-store/index.html   完整页面模板：星期六糖果铺（含真实可用购物袋与结算弹窗）
 ├─ docs/
@@ -55,6 +60,7 @@ python -m http.server 8080
 │  ├─ design-guidelines.md     设计规范与新增组件自检清单
 │  └─ images/                  README 预览截图
 ├─ scripts/
+│  ├─ serve.mjs               零依赖本地静态服务器（预览本地 JS 模块用）
 │  ├─ check.mjs               零依赖静态检查（本地链接 / 锚点 / 类名拼写）
 │  └─ shot.mjs                无头 Edge 截图与交互自检脚本（无需安装依赖）
 └─ .github/                   PR 模板（注：Actions workflow 需 token 具备 workflow 权限后添加）
@@ -62,9 +68,18 @@ python -m http.server 8080
 
 ## 预览截图
 
-| 总览设计画廊 | 糖果商店页面模板 |
+| 总览设计画廊 | 银行卡模块系列 |
 | --- | --- |
-| ![总览设计画廊](docs/images/home.png) | ![糖果商店模板](docs/images/store.png) |
+| ![总览设计画廊](docs/images/home.png) | ![银行卡模块](docs/images/bank-cards.png) |
+
+## 模块系列 02 · 银行卡 UI 预览
+
+银行卡模块包含较多本地 JS 交互（翻转、卡包、收银台、绑卡表单）。直接双击 `components/bank-card/index.html` 在浏览器中可完整运行；在编辑器内置预览面板中建议起本地服务器预览：
+
+```powershell
+node scripts/serve.mjs 8080
+# 然后打开 http://localhost:8080/components/bank-card/
+```
 
 ## 设计铁律（速查）
 
