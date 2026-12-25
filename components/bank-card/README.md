@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | `bank-card.css` | 卡片本体 `.nb-bcard-*`、卡包 `.nb-wallet-*`、收银台 `.nb-pay-*`、绑卡表单布局样式 | 必须 |
 | `bank-card.js` | 卡组织 SVG、芯片 SVG、Luhn/BIN 校验、翻转、冻结、卡包、收银台、绑卡表单逻辑 | 动态交互必须 |
-| `index.html` | 完整预览页（5 个演示区块），双击即可打开 | 仅演示 |
+| `index.html` | 完整预览页（基础卡面、深色金属卡面、色板、卡包、收银台、绑卡 6 个演示区块），双击即可打开 | 仅演示 |
 
 预览页特有的样式（卡片陈列纸纹底板 `.skin-card` 等）写在 `index.html` 的 `<style>` 里，不属于组件本体。
 
@@ -80,7 +80,7 @@
 | --- | --- | --- |
 | `bank` / `bankMark` | 银行名与方形小标里的字（默认取 `bank` 首字） | `"星川银行"` / `"星"` |
 | `tier` | 右上角卡片等级标签 | `"白金信用卡"`、`"VISA 白金"`、`"借记卡"` |
-| `skin` | 皮肤：`yellow`（默认）/ `ice` / `pink` / `lime` / `mint` / `paper` / `ink` | `"ice"` |
+| `skin` | 糖果平涂：`yellow`（默认）/ `ice` / `pink` / `lime` / `mint` / `paper` / `ink`；深色金属：`titanium` / `onyx` / `steelblue` / `bronze` | `"titanium"` |
 | `number` | 卡号纯数字或带空格都行，渲染时自动 4 位分组 | `"6228480096307415"` |
 | `numberMasked` | 若提供则优先显示该掩码（真实卡包列表推荐只展示后 4 位） | `"•••• •••• •••• 7415"` |
 | `holder` | 持卡人（自动大写建议在上层处理） | `"LIN XIAOMAN"` |
@@ -88,6 +88,14 @@
 | `cvv` | CVV 安全码数字；默认卡背显示 `•••`，传第二参数 `{ cvvHidden: false }` 或 `cvvHidden: false` 时显示真实值 | — |
 | `brand` | `'unionpay'` / `'visa'` / `'mastercard'` / `'generic'`（`generic` 时右下角不画占位框、自然留白）；不填则根据 `number` 自动识别 | `"unionpay"` |
 | `status` | `'frozen'` 时卡面覆盖斜纹封条和「已冻结」红章 | `"active"` / `"frozen"` |
+
+## 深色金属皮肤（`titanium` / `onyx` / `steelblue` / `bronze`）
+
+手写 HTML 时给正反面同时加 `nb-bcard-face--metal` 基类和对应皮肤类即可（例如 `class="nb-bcard-face nb-bcard-face--front nb-bcard-face--metal nb-bcard-face--onyx"`）；用 `NBCard.cardHTML({ skin: 'onyx', ... })` 会自动带上这两个类。
+
+- 质感由 **0 模糊硬切层叠**完成：水平拉丝硬丝 `repeating-linear-gradient`、斜切抛光反光色带、`inset 0 2px` 顶亮棱 / `inset 0 -2px` 底暗棱 CNC 倒角，外层仍保留 `4px 4px 0 #000` 硬投影与 2.5px 黑描边，无模糊光晕、无玻璃拟物。
+- 文字为激光蚀刻效果：卡号色由 `--card-num` 控制（`onyx` 为香槟金 `#f0d28a`），带 1px 硬切痕阴影。
+- 芯片配色跟随皮肤：`titanium` 配银铂芯片，`onyx` / `bronze` 配金芯片，`steelblue` 配银铂芯片；卡包列表和收银台的迷你缩略卡也会同步换成对应金属色和反光斜带。
 
 ## JS 工具 API（`window.NBCard`）
 

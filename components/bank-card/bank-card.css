@@ -42,7 +42,7 @@
   padding: 20px 22px;
   border: 2.5px solid var(--ink);
   border-radius: 12px;
-  background: var(--card-bg, #ffdb33);
+  background-color: var(--card-bg, #ffdb33);
   color: var(--card-fg, #000000);
   box-shadow: var(--sh);
   backface-visibility: hidden;
@@ -55,7 +55,7 @@
   transform: rotateY(180deg);
 }
 
-/* 卡面皮肤（全部平涂色，零渐变；--card-sub 统一为次级标签色） */
+/* 卡面皮肤（平涂糖果色；金属皮肤走 .nb-bcard-face--metal 硬切倒角与拉丝肌理） */
 .nb-bcard-face--yellow { --card-bg: #ffdb33; --card-fg: #000000; --card-sub: #4a3d00; --emboss: none; }
 .nb-bcard-face--ice    { --card-bg: #a8d8ff; --card-fg: #000000; --card-sub: #1f3d5c; --emboss: none; }
 .nb-bcard-face--pink   { --card-bg: #ff90e8; --card-fg: #000000; --card-sub: #4d1a3f; --emboss: none; }
@@ -63,6 +63,125 @@
 .nb-bcard-face--mint   { --card-bg: #7bed9f; --card-fg: #000000; --card-sub: #124426; --emboss: none; }
 .nb-bcard-face--paper  { --card-bg: #fffdf7; --card-fg: #000000; --card-sub: #57574f; --emboss: none; }
 .nb-bcard-face--ink    { --card-bg: #1c1c1f; --card-fg: #ffffff; --card-sub: #b4b4bd; --emboss: 0 -1px 0 rgba(255,255,255,0.12); }
+
+/* 深色金属系列 --------------------------------------------------------------
+   只用零模糊硬色标纹理与 inset 硬切倒角棱线表现金属：不使用模糊光晕、不改黑外框，
+   既画出 CNC 拉丝金属实物，又保持糖果粗野主义的锐利边界。
+---------------------------------------------------------------------------- */
+.nb-bcard-face--metal {
+  background-color: var(--metal-base);
+  background-image:
+    /* 抛光面斜切反光带（硬色标切片） */
+    linear-gradient(128deg,
+      rgba(255,255,255,0.11) 0%,
+      rgba(255,255,255,0.11) 26%,
+      rgba(255,255,255,0) 26.4%,
+      rgba(255,255,255,0) 52%,
+      rgba(255,255,255,0.06) 52.4%,
+      rgba(255,255,255,0.06) 64%,
+      rgba(0,0,0,0.16) 64.4%,
+      rgba(0,0,0,0.16) 100%),
+    /* 水平拉丝金属细纹（每 4px 一组明暗硬丝） */
+    repeating-linear-gradient(0deg,
+      rgba(255,255,255,0.055) 0px,
+      rgba(255,255,255,0.055) 1px,
+      rgba(0,0,0,0.065) 1px,
+      rgba(0,0,0,0.065) 2px,
+      transparent 2px,
+      transparent 4px);
+  /* 外层硬投影 + 四边 CNC 倒角亮/暗棱线（全部 0 模糊） */
+  --chamfer:
+    inset 0 2px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset -2px 0 0 rgba(0, 0, 0, 0.32);
+  box-shadow: var(--sh), var(--chamfer);
+}
+
+.nb-bcard-wrap.is-focused .nb-bcard-face--front.nb-bcard-face--metal {
+  box-shadow: 8px 8px 0 0 var(--ink), var(--chamfer);
+}
+
+/* 激光蚀刻字：文字保持高对比实色，只用零模糊 1px 切痕阴影表现刻在金属上的凹槽 */
+.nb-bcard-face--metal .nb-bcard-number,
+.nb-bcard-face--metal .nb-bcard-holder,
+.nb-bcard-face--metal .nb-bcard-expiry {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nb-bcard-face--metal .nb-bcard-number.is-placeholder {
+  opacity: 0.48;
+}
+
+.nb-bcard-face--metal .nb-bcard-tier {
+  border-color: var(--card-accent, currentColor);
+  color: var(--card-accent, var(--card-fg));
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.nb-bcard-face--metal .nb-bcard-bank-mark {
+  border-color: var(--card-accent, currentColor);
+  color: var(--card-accent, var(--card-fg));
+}
+
+/* 银铂芯片：直接覆盖 SVG presentation attribute，保留黑色芯片走线 */
+.nb-bcard-face--metal .nb-bcard-chip rect:first-child { fill: #d9dee7; }
+.nb-bcard-face--metal .nb-bcard-chip rect:last-child { fill: #eef2f8; }
+
+/* 钛灰钛银 titanium */
+.nb-bcard-face--metal.nb-bcard-face--titanium {
+  --metal-base: #4e5560;
+  --card-bg: #4e5560;
+  --card-fg: #f7f9fc;
+  --card-sub: #dce2ec;
+  --card-accent: #ffffff;
+  --card-num: #f4f7fb;
+  --card-strip: #e9e5da;
+  color: var(--card-fg);
+  background-color: var(--card-bg);
+}
+
+/* 曜石黑金 onyx（黑金蚀刻：香槟金卡号 + 金芯片） */
+.nb-bcard-face--metal.nb-bcard-face--onyx {
+  --metal-base: #212228;
+  --card-bg: #212228;
+  --card-fg: #f6f2e7;
+  --card-sub: #d8c49a;
+  --card-accent: #f0d28a;
+  --card-num: #f0d28a;
+  color: var(--card-fg);
+  background-color: var(--card-bg);
+}
+
+.nb-bcard-face--onyx .nb-bcard-chip rect:first-child { fill: #e6c168; }
+.nb-bcard-face--onyx .nb-bcard-chip rect:last-child { fill: #f6dc96; }
+
+/* 冷蓝精钢 steelblue */
+.nb-bcard-face--metal.nb-bcard-face--steelblue {
+  --metal-base: #28476e;
+  --card-bg: #28476e;
+  --card-fg: #f2f8ff;
+  --card-sub: #cbe1f8;
+  --card-accent: #a8d6ff;
+  --card-num: #f2f8ff;
+  color: var(--card-fg);
+  background-color: var(--card-bg);
+}
+
+/* 古铜黄铜 bronze */
+.nb-bcard-face--metal.nb-bcard-face--bronze {
+  --metal-base: #5a3b26;
+  --card-bg: #5a3b26;
+  --card-fg: #fdf4e4;
+  --card-sub: #eed3ad;
+  --card-accent: #f2c47f;
+  --card-num: #f7dfb4;
+  color: var(--card-fg);
+  background-color: var(--card-bg);
+}
+
+.nb-bcard-face--bronze .nb-bcard-chip rect:first-child { fill: #d8a558; }
+.nb-bcard-face--bronze .nb-bcard-chip rect:last-child { fill: #edc77f; }
 
 .nb-bcard--sharp .nb-bcard-face { border-radius: 0; }
 
@@ -156,7 +275,7 @@
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--card-fg);
+  color: var(--card-num, var(--card-fg));
   text-shadow: var(--emboss, none); /* 浅底卡不做白色文字阴影，避免脏边 */
 }
 
@@ -281,6 +400,16 @@
 
 .nb-bcard-cvv-box.is-highlight {
   background: #ffdb33;
+}
+
+.nb-bcard-face--metal .nb-bcard-sign-strip {
+  background-color: var(--card-strip, #f4efe2);
+  border-width: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.nb-bcard-face--metal .nb-bcard-back-foot {
+  border-top-color: var(--card-accent, currentColor);
 }
 
 .nb-bcard-back-note {

@@ -95,9 +95,16 @@
     return b === 'visa' ? 'Visa' : b === 'unionpay' ? '银联 UnionPay' : b === 'mastercard' ? 'Mastercard' : '银行卡';
   }
 
+  var METAL_SKINS = ['titanium', 'onyx', 'steelblue', 'bronze'];
+
+  function isMetalSkin(skin) {
+    return METAL_SKINS.indexOf(skin) >= 0;
+  }
+
   function skinClass(skin) {
-    var ok = ['yellow', 'ice', 'pink', 'lime', 'mint', 'paper', 'ink'];
-    return ok.indexOf(skin) >= 0 ? 'nb-bcard-face--' + skin : 'nb-bcard-face--yellow';
+    var flat = ['yellow', 'ice', 'pink', 'lime', 'mint', 'paper', 'ink'];
+    if (isMetalSkin(skin)) return 'nb-bcard-face--metal nb-bcard-face--' + skin;
+    return flat.indexOf(skin) >= 0 ? 'nb-bcard-face--' + skin : 'nb-bcard-face--yellow';
   }
 
   /* 生成一张完整卡片（含正反两面）的 HTML */
@@ -164,16 +171,24 @@
       '</div>';
   }
 
-  /* 缩略小卡（卡包列表、收银台付款方式左侧）：画真实的迷你卡面层次 */
+  /* 缩略小卡（卡包列表、收银台付款方式左侧）：金属皮肤画出斜切反光与银/金芯片 */
   function miniCardSVG(skin) {
     var bg = {
       yellow: '#ffdb33', ice: '#a8d8ff', pink: '#ff90e8',
-      lime: '#aafc3d', mint: '#7bed9f', paper: '#fffdf7', ink: '#1c1c1f'
+      lime: '#aafc3d', mint: '#7bed9f', paper: '#fffdf7', ink: '#1c1c1f',
+      titanium: '#4e5560', onyx: '#212228', steelblue: '#28476e', bronze: '#5a3b26'
     }[skin] || '#ffdb33';
+    var metal = isMetalSkin(skin);
+    var chipFill = skin === 'onyx' || skin === 'bronze' ? '#e6c168' : metal ? '#d9dee7' : '#f4c44e';
+    var lineColor = skin === 'onyx' || skin === 'bronze' ? '#f0d28a' : metal ? '#eef2f8' : '#000';
+    var sheen = metal
+      ? '<path d="M2 18 L22 2 H32 L8 30 H2 Z" fill="#ffffff" opacity="0.14"/><path d="M32 2 H39 L13 30 H9 Z" fill="#ffffff" opacity="0.07"/>'
+      : '';
     return '<svg viewBox="0 0 50 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<rect x="1.2" y="1.2" width="47.6" height="29.6" rx="5" fill="' + bg + '" stroke="#000" stroke-width="2.4"/>' +
-      '<rect x="6" y="6" width="10" height="8" rx="1.8" fill="#f4c44e" stroke="#000" stroke-width="1.5"/>' +
-      '<line x1="6" y1="22" x2="30" y2="22" stroke="#000" stroke-width="2" stroke-linecap="round" opacity="0.65"/>' +
+      sheen +
+      '<rect x="6" y="6" width="10" height="8" rx="1.8" fill="' + chipFill + '" stroke="#000" stroke-width="1.5"/>' +
+      '<line x1="6" y1="22" x2="26" y2="22" stroke="' + lineColor + '" stroke-width="2" stroke-linecap="round" opacity="0.8"/>' +
       '<circle cx="37" cy="22" r="3.5" fill="#eb001b"/>' +
       '<circle cx="42" cy="22" r="3.5" fill="#f79e1b"/>' +
     '</svg>';
@@ -251,7 +266,7 @@
     var walletCards = [
       { id: 'w1', bank: '星川银行', bankMark: '星', tier: '信用卡 · 白金', skin: 'yellow', number: '6228480096307415', holder: 'LIN XIAOMAN', expiry: '09/29', status: 'active', isDefault: true, brand: 'unionpay' },
       { id: 'w2', bank: '远山银行', bankMark: '远', tier: '全币种 Visa', skin: 'ice', number: '4111800096307419', holder: 'LIN XIAOMAN', expiry: '12/28', status: 'active', isDefault: false, brand: 'visa' },
-      { id: 'w3', bank: '海岬银行', bankMark: '海', tier: 'World 万事达', skin: 'ink', number: '5555444496307412', holder: 'LIN XIAOMAN', expiry: '04/30', status: 'frozen', isDefault: false, brand: 'mastercard' },
+      { id: 'w3', bank: '海岬银行', bankMark: '海', tier: 'World 黑金', skin: 'onyx', number: '5555444496307412', holder: 'LIN XIAOMAN', expiry: '04/30', status: 'frozen', isDefault: false, brand: 'mastercard' },
       { id: 'w4', bank: '星川银行', bankMark: '星', tier: '储蓄卡', skin: 'pink', number: '6217003896307410', holder: 'LIN XIAOMAN', expiry: '06/31', status: 'active', isDefault: false, brand: 'unionpay' }
     ];
     var activeWalletId = 'w1';
@@ -280,7 +295,7 @@
         return '<button type="button" class="nb-wallet-item" role="option" aria-selected="' + selected + '" data-wallet-id="' + esc(c.id) + '">' +
           '<span class="nb-wallet-mini">' + miniCardSVG(c.skin) + '</span>' +
           '<span class="nb-wallet-info">' +
-            '<span class="nb-wallet-bank">' + esc(c.bank) + ' · ' + esc(c.tier.split(' ')[0]) + '</span>' +
+            '<span class="nb-wallet-bank">' + esc(c.bank) + ' · ' + esc(c.tier.split(' · ')[0]) + '</span>' +
             '<span class="nb-wallet-sub">•••• ' + last4 + '</span>' +
           '</span>' +
           '<span class="nb-wallet-badges">' +
@@ -385,9 +400,9 @@
     ===================================================================== */
     var cashierMethods = [
       { id: 'pm1', name: '星川银行 · 银联信用卡', last4: '7415', type: 'credit', skin: 'yellow', brand: 'unionpay', balanceText: '可用额度 ¥48,000', balance: 48000, allowInstallment: true },
-      { id: 'pm2', name: '远山银行 · Visa 全币种', last4: '7419', type: 'credit', skin: 'ice', brand: 'visa', balanceText: '可用额度 ¥26,500', balance: 26500, allowInstallment: true },
+      { id: 'pm2', name: '远山银行 · Visa 全币种', last4: '7419', type: 'credit', skin: 'titanium', brand: 'visa', balanceText: '可用额度 ¥26,500', balance: 26500, allowInstallment: true },
       { id: 'pm3', name: '星川银行 · 银联储蓄卡', last4: '7410', type: 'debit', skin: 'pink', brand: 'unionpay', balanceText: '活期余额 ¥860（余额不足）', balance: 860, allowInstallment: false },
-      { id: 'pm4', name: '海岬银行 · Mastercard', last4: '7412', type: 'credit', skin: 'ink', brand: 'mastercard', balanceText: '卡已临时冻结', balance: 0, allowInstallment: true, frozen: true }
+      { id: 'pm4', name: '海岬银行 · Mastercard', last4: '7412', type: 'credit', skin: 'steelblue', brand: 'mastercard', balanceText: '卡已临时冻结', balance: 0, allowInstallment: true, frozen: true }
     ];
     var ORDER_PRINCIPAL = 1200;
     var INSTALLMENT_PLANS = [
@@ -602,6 +617,8 @@
       });
       fNumber.addEventListener('focus', function () {
         renderLiveCard();
+        var w = livePreviewEl.querySelector('[data-card-root]');
+        if (w) w.classList.add('is-focused');
       });
       fNumber.addEventListener('blur', function () {
         var w = livePreviewEl.querySelector('[data-card-root]');
@@ -653,6 +670,17 @@
           b.setAttribute('aria-pressed', String(b === btn));
         });
         renderLiveCard();
+      });
+    });
+
+    /* 金属展示区的「在绑卡表单试用」：切换皮肤并滚到绑卡区 */
+    document.querySelectorAll('[data-try-skin]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var skin = btn.getAttribute('data-try-skin');
+        var targetBtn = document.querySelector('[data-skin-pick="' + skin + '"]');
+        if (targetBtn) targetBtn.click();
+        var sec = document.getElementById('bind-demo');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 

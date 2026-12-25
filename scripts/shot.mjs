@@ -221,7 +221,7 @@ try {
     await sleep(200);
     const g = await cdp.eval(`(() => {
       const out = [];
-      for (const id of ['static-up', 'static-visa', 'static-mc']) {
+      for (const id of ['static-up', 'static-visa', 'static-mc', 'metal-titanium', 'metal-onyx', 'metal-steelblue', 'metal-bronze']) {
         const card = document.getElementById(id);
         const face = card.querySelector('.nb-bcard-face--front');
         const fr = face.getBoundingClientRect();
@@ -261,6 +261,66 @@ try {
   geoOk
     ? pass('五种视口(1440/1280/1024/768/375)下三张卡排版无挤压、无截断、无重叠', geoDetails.slice(0, 6).join(' | '))
     : fail('部分视口下卡片排版穿帮', geoDetails.join(' ; '));
+
+  // 深色金属卡：零模糊倒角/拉丝、文字对比度、翻背与换肤联动
+  await setViewport(cdp, 1440, 960);
+  await sleep(150);
+  await cdp.eval(`(() => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('metal-cards').scrollIntoView({ block: 'start', behavior: 'instant' }); })()`);
+  await sleep(200);
+  const metalSectionRect = await cdp.eval(`(() => {
+    const g = document.querySelector('.metal-grid');
+    const r = g.getBoundingClientRect();
+    return { x: r.left + scrollX - 16, y: r.top + scrollY - 16, width: r.width + 32, height: r.height + 32 };
+  })()`);
+  const metalShot = await cdp.send('Page.captureScreenshot', { format: 'png', clip: { ...metalSectionRect, scale: 1 }, captureBeyondViewport: true });
+  fs.writeFileSync(path.join(IMG_DIR, 'bank-metal.png'), Buffer.from(metalShot.data, 'base64'));
+  await screenshot(cdp, 'bank-cards.png');
+  const metalCheck = await cdp.eval(`(() => {
+    function lum(rgb) {
+      const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function ratio(fg, bg) {
+      const l1 = lum(fg), l2 = lum(bg);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    const parseC = s => s.match(/[\\d.]+/g).slice(0, 3).map(Number);
+    const minRatios = [];
+    document.querySelectorAll('.nb-bcard-face--metal.nb-bcard-face--front').forEach(face => {
+      const bg = parseC(getComputedStyle(face).backgroundColor);
+      [face.querySelector('.nb-bcard-number'), face.querySelector('.nb-bcard-meta-label')].forEach(el => {
+        minRatios.push(+ratio(parseC(getComputedStyle(el).color), bg).toFixed(2));
+      });
+    });
+    const card = document.getElementById('metal-onyx');
+    const cs = getComputedStyle(card.querySelector('.nb-bcard-face--front'));
+    const shadows = cs.boxShadow.split(/,(?![^()]*\\))/).map(s => s.trim());
+    const blurFree = shadows.every(s => {
+      const parts = s.replace(/rgba?\\([^)]*\\)/g, '').trim().split(/\\s+/);
+      return parts.length >= 3 && parts[2] === '0px';
+    });
+    return {
+      count: document.querySelectorAll('.nb-bcard-face--metal.nb-bcard-face--front').length,
+      boxShadow: cs.boxShadow,
+      blurFree,
+      bgImageHasBrush: cs.backgroundImage.indexOf('repeating-linear-gradient') >= 0,
+      minContrast: Math.min(...minRatios),
+    };
+  })()`);
+  metalCheck.count === 4 && metalCheck.blurFree && metalCheck.bgImageHasBrush
+    ? pass('4 款金属卡均含拉丝肌理与纯零模糊硬切阴影', metalCheck.boxShadow)
+    : fail('金属卡阴影或肌理不符合零模糊规范', JSON.stringify(metalCheck));
+  metalCheck.minContrast >= 4.5
+    ? pass('4 款金属卡卡号与标签文字对比度均 ≥ 4.5:1', '最低 ' + metalCheck.minContrast + ':1')
+    : fail('金属卡文字对比度不足 4.5:1', metalCheck.minContrast);
+  await cdp.eval(`document.querySelector('[data-flip-target="metal-onyx"]').click()`);
+  await sleep(450);
+  const metalFlipped = await cdp.eval(`document.getElementById('metal-onyx').classList.contains('is-flipped')`);
+  metalFlipped ? pass('金属卡 3D 翻转卡背正常') : fail('金属卡翻转失败');
+  await cdp.eval(`document.querySelector('[data-try-skin="bronze"]').click()`);
+  await sleep(500);
+  const skinApplied = await cdp.eval(`document.querySelector('#bind-card-preview .nb-bcard-face--front').classList.contains('nb-bcard-face--bronze')`);
+  skinApplied ? pass('金属卡「在绑卡表单试用」联动换肤生效') : fail('金属换肤未同步到绑卡预览');
   await goto(cdp, 'components/bank-card/index.html');
   await setViewport(cdp, 1440, 960);
   await cdp.send('Page.bringToFront');
