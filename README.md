@@ -55,8 +55,9 @@ python -m http.server 8080
 │  ├─ design-guidelines.md     设计规范与新增组件自检清单
 │  └─ images/                  README 预览截图
 ├─ scripts/
-│  └─ shot.mjs                 无头 Edge 截图与基础自检脚本（无需安装依赖）
-└─ .github/workflows/          CI 静态检查（HTML 链接与令牌一致性检查）
+│  ├─ check.mjs               零依赖静态检查（本地链接 / 锚点 / 类名拼写）
+│  └─ shot.mjs                无头 Edge 截图与交互自检脚本（无需安装依赖）
+└─ .github/                   PR 模板（注：Actions workflow 需 token 具备 workflow 权限后添加）
 ```
 
 ## 预览截图
