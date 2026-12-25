@@ -84,8 +84,8 @@
   --sh-main: 4px 4px 0 0 var(--main);
 
   /* ---- 字族 TYPE -------------------------------------------------------- */
-  /* 展示标题：几何无衬线粗体；中文显式落无衬线，避免 Windows 回退宋体 */
-  --font-display: "Space Grotesk", "Archivo", "DM Sans", "PingFang SC",
+  /* 展示标题：本机字体栈优先（未联网也不回退突兀字族）；中文显式无衬线 */
+  --font-display: "Segoe UI", "Inter", "Archivo", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-sans: "DM Sans", "Inter", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", system-ui, -apple-system, sans-serif;

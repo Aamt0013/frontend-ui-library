@@ -7,158 +7,429 @@
   <link rel="stylesheet" href="../../tokens/candy.css" />
   <link rel="stylesheet" href="../../styles/base.css" />
   <style>
-    .store-nav { background: #fff; border-bottom: 2px solid #000; padding: 14px 0; }
-    .store-nav .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .store-links { display: flex; gap: 24px; font-weight: 700; font-size: 14px; }
-    .store-links a { text-decoration: none; }
-    .store-links a:hover { background: var(--main); }
+    body { background: #fdfbf6; }
 
-    .s-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding: 56px 0; }
-    .s-hero h1 { font-size: clamp(38px, 5.5vw, 68px); line-height: 1.04; margin: 16px 0 20px; }
-    .hero-box {
-      border: 3px solid #000; border-radius: var(--radius-lg); background: var(--main);
-      box-shadow: 10px 10px 0 #000; padding: 32px; position: relative; transform: rotate(2deg);
-    }
-    .candy-orb { width: 110px; height: 110px; flex-shrink: 0; border: 3px solid #000; border-radius: 50%; box-shadow: 5px 5px 0 #000; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
-    .prod-art { height: 156px; flex-shrink: 0; border-bottom: 2px solid #000; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .prod-art .candy-orb { width: 92px; height: 92px; font-size: 18px; }
-    .cart-bar {
-      margin-top: 36px;
+    .store-nav { background: #fff; border-bottom: 2px solid #000; }
+    .store-nav .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+    .store-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; }
+    .brand-tin { width: 28px; height: 28px; border: 2px solid #000; border-radius: 6px; background: var(--candy-coral); box-shadow: 2px 2px 0 #000; display: inline-block; }
+    .store-links { display: flex; gap: 28px; font-weight: 600; font-size: 14px; align-items: center; }
+    .store-links a { text-decoration: none; }
+    .store-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+    /* HERO */
+    .s-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; padding: 52px 0 44px; }
+    .s-hero h1 { font-size: clamp(32px, 4vw, 50px); line-height: 1.18; letter-spacing: 0; margin: 16px 0 18px; }
+    .s-hero p.lead { font-size: 16px; max-width: 42ch; color: var(--ink-soft); line-height: 1.8; }
+    .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 32px; padding-top: 22px; border-top: 2px solid #000; }
+    .hero-facts div { padding-left: 16px; border-left: 2px solid #000; }
+    .hero-facts div:first-child { padding-left: 0; border-left: none; }
+    .hero-facts div strong { display: block; font-size: 17px; white-space: nowrap; }
+    .hero-facts div span { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+
+    .jar-card { background: #ffe9f3; border: 2px solid #000; border-radius: 12px; box-shadow: 8px 8px 0 #000; overflow: hidden; }
+    .jar-card__top { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #fff; border-bottom: 2px solid #000; font-size: 13px; font-weight: 700; }
+    .jar-card__art { padding: 12px 20px 0; display: flex; justify-content: center; }
+    .jar-card__bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-top: 2px solid #000; }
+
+    /* 跑马灯放在板块之间作为分隔 */
+    .divider-marquee { border-top: 2px solid #000; border-bottom: 2px solid #000; }
+
+    /* 商品卡 */
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 24px; }
+    .prod-card { background: #fff; }
+    .prod-art { position: relative; height: 184px; border-bottom: 2px solid #000; display: flex; align-items: center; justify-content: center; }
+    .prod-art > svg { width: 200px; height: 138px; }
+    .prod-art .nb-badge { position: absolute; top: 12px; left: 12px; }
+    .prod-desc { font-size: 13px; color: var(--ink-muted); margin-top: 6px; min-height: 40px; line-height: 1.55; }
+
+    /* 口味指标条：5 格平涂小方块，信息清晰直观 */
+    .taste-row { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-top: 12px; }
+    .taste-label { color: var(--ink-soft); font-weight: 600; flex-shrink: 0; }
+    .taste-bars { display: flex; gap: 3px; }
+    .taste-bars i { width: 14px; height: 10px; border: 1.5px solid #000; border-radius: 2px; background: #fff; }
+    .taste-bars i.on { background: var(--main); }
+
+    .prod-buy { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 8px; }
+    .price-tag { font-family: var(--font-sans); font-weight: 800; font-size: 24px; letter-spacing: -0.5px; }
+    .price-tag small { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-left: 2px; }
+
+    /* 购物袋汇总（普通流内块，不悬浮遮挡内容） */
+    .cart-summary {
+      margin-top: 36px; padding: 20px 24px;
+      border: 2px solid #000; border-radius: var(--radius);
+      background: var(--main); color: var(--main-fg); box-shadow: 6px 6px 0 #000;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 16px 24px; border: 3px solid #000; border-radius: var(--radius); background: var(--surface); box-shadow: 8px 8px 0 #000;
     }
-    footer { margin-top: 64px; background: #000; color: #fff; padding: 36px 0; }
+    .cart-summary p { font-size: 13px; margin-top: 2px; }
+    .cart-summary .cart-amount { font-size: 28px; font-weight: 800; }
+
+    /* 配料承诺：三张干净的图标卡 */
+    .promise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 24px; }
+    .promise-icon { width: 46px; height: 46px; border: 2px solid #000; border-radius: 8px; display: grid; place-items: center; margin-bottom: 14px; }
+
+    /* 结算明细 */
+    .ck-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 2px dashed #d4d4d8; font-size: 14px; }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border: 2px solid #000; border-radius: 5px; background: #fff; font-weight: 700; cursor: pointer; line-height: 1; }
+    .qty-btn:hover { background: var(--main); }
+
+    footer { margin-top: 64px; background: #18181b; color: #fff; padding: 32px 0; font-size: 14px; }
     footer a { color: var(--candy-yellow); }
-    @media (max-width: 840px) { .s-hero { grid-template-columns: 1fr; } .store-links { display: none; } }
+
+    @media (max-width: 880px) {
+      .s-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; }
+      .store-links { display: none; }
+    }
   </style>
 </head>
-<body class="nb-bg-dots" data-cart-count="0">
+<body>
   <header class="store-nav">
     <div class="nb-container inner">
-      <a href="../../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:20px;">
-        <span style="display:grid;place-items:center;width:36px;height:36px;border:2px solid #000;border-radius:8px;background:var(--main);box-shadow:2px 2px 0 #000;">糖</span>
+      <a class="store-brand" href="../../index.html">
+        <span class="brand-tin" aria-hidden="true"></span>
         星期六糖果铺
       </a>
       <nav class="store-links">
-        <a href="#shop">本周上新</a>
+        <a href="#shop">本周糖果</a>
         <a href="#promise">配料承诺</a>
-        <a href="javascript:void(0)" id="open-checkout-top">我的购物车 <span class="nb-badge nb-badge--main" id="cart-badge-top">0</span></a>
+        <a href="../../index.html">UI 素材库首页</a>
       </nav>
-      <button class="nb-btn nb-btn--sm nb-btn--primary" id="open-checkout">去结算</button>
+      <button class="nb-btn nb-btn--sm nb-btn--primary" id="open-checkout" type="button">
+        购物袋 <span class="nb-badge" id="cart-badge-top" style="background:#fff;padding:0 6px;">0</span>
+      </button>
     </div>
   </header>
 
   <main class="nb-container">
+    <!-- HERO：左文案，右真正的玻璃罐糖果插画 -->
     <section class="s-hero">
       <div>
-        <span class="nb-badge nb-badge--pink">每周六 10:00 新鲜开罐</span>
-        <h1>把快乐装进<span class="nb-mark" style="--hl:var(--candy-pink)">玻璃罐</span>里</h1>
-        <p style="font-size:18px;max-width:46ch;color:var(--ink-soft);">
-          不加人工色素，只用鲜果熬糖。酸、甜、咸、辣四种怪味软糖，专为不想长大的大人做。
+        <span class="nb-badge nb-badge--lime">每周六 10:00 新鲜熬糖</span>
+        <h1>用真果汁熬的<br />怪味水果糖。</h1>
+        <p class="lead">
+          酸草莓、爆酸青柠、海盐焦糖、巨峰葡萄——不加人工色素，颜色全部来自浓缩果汁本身。每罐密封灌装，开盖就是水果店的味道。
         </p>
-        <div class="row" style="margin-top:28px;gap:14px;">
-          <a href="#shop" class="nb-btn nb-btn--lg nb-btn--primary">去挑一罐</a>
-          <a href="#promise" class="nb-btn nb-btn--lg nb-btn--neutral">看配料表</a>
+        <div class="row" style="margin-top:26px;gap:14px;">
+          <a href="#shop" class="nb-btn nb-btn--lg nb-btn--primary">挑选本周糖果</a>
+          <a href="#promise" class="nb-btn nb-btn--lg nb-btn--neutral">配料表公开</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>0 人工色素</strong><span>果蔬原汁调色</span></div>
+          <div><strong>满 ¥99 包邮</strong><span>顺丰陆运直达</span></div>
+          <div><strong>48h 内发货</strong><span>熬糖后密封装罐</span></div>
         </div>
       </div>
-      <div>
-        <div class="hero-box">
-          <div class="row" style="justify-content:space-between;align-items:flex-start;">
-            <span class="nb-sticker" style="background:#fff;transform:rotate(-6deg)">店长推荐</span>
-            <span class="nb-badge nb-badge--ink">限 300 罐</span>
+
+      <div class="jar-card">
+        <div class="jar-card__top">
+          <span>店长推荐 · 混合口味玻璃罐</span>
+          <span class="nb-num">MIX-03</span>
+        </div>
+        <div class="jar-card__art">
+          <!-- 玻璃罐与糖果平涂 SVG 插画 -->
+          <svg viewBox="0 0 360 336" width="340" height="320" role="img" aria-label="装满彩色水果糖的玻璃罐插画">
+            <defs>
+              <clipPath id="jar-inner">
+                <rect x="94" y="76" width="172" height="222" rx="24" />
+              </clipPath>
+            </defs>
+            <!-- 地面平涂椭圆影 -->
+            <ellipse cx="182" cy="308" rx="118" ry="12" fill="#000" opacity="0.12" />
+
+            <!-- 玻璃罐身底色 -->
+            <rect x="88" y="70" width="184" height="232" rx="28" fill="#eaf6ff" />
+
+            <!-- 罐内彩色糖果（裁剪在罐身内） -->
+            <g clip-path="url(#jar-inner)" stroke="#000" stroke-width="3.5">
+              <circle cx="118" cy="264" r="26" fill="#ff90e8" />
+              <circle cx="164" cy="272" r="26" fill="#aafc3d" />
+              <circle cx="212" cy="268" r="27" fill="#ffdb33" />
+              <circle cx="254" cy="258" r="26" fill="#ff6b6b" />
+              <circle cx="138" cy="226" r="26" fill="#ffdb33" />
+              <circle cx="186" cy="230" r="26" fill="#ff6b6b" />
+              <circle cx="232" cy="224" r="26" fill="#a8d8ff" />
+              <circle cx="116" cy="190" r="24" fill="#a8d8ff" />
+              <circle cx="162" cy="192" r="25" fill="#ff90e8" />
+              <circle cx="210" cy="190" r="25" fill="#aafc3d" />
+              <circle cx="248" cy="186" r="23" fill="#ffdb33" />
+              <!-- 糖面高光 -->
+              <g fill="#fff" stroke="none">
+                <circle cx="128" cy="218" r="5" /><circle cx="176" cy="222" r="5" /><circle cx="222" cy="216" r="5" />
+                <circle cx="152" cy="183" r="5" /><circle cx="200" cy="181" r="5" />
+              </g>
+            </g>
+
+            <!-- 罐身外框与玻璃高光 -->
+            <rect x="88" y="70" width="184" height="232" rx="28" fill="none" stroke="#000" stroke-width="5" />
+            <path d="M108 102 V 138" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+            <path d="M108 148 V 162" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+
+            <!-- 铁罐盖 -->
+            <rect x="80" y="36" width="200" height="38" rx="9" fill="#ff6b6b" stroke="#000" stroke-width="5" />
+            <g stroke="#000" stroke-width="3" stroke-linecap="round">
+              <line x1="100" y1="46" x2="100" y2="64" /><line x1="116" y1="46" x2="116" y2="64" />
+              <line x1="132" y1="46" x2="132" y2="64" /><line x1="148" y1="46" x2="148" y2="64" />
+              <line x1="164" y1="46" x2="164" y2="64" /><line x1="180" y1="46" x2="180" y2="64" />
+              <line x1="196" y1="46" x2="196" y2="64" /><line x1="212" y1="46" x2="212" y2="64" />
+              <line x1="228" y1="46" x2="228" y2="64" /><line x1="244" y1="46" x2="244" y2="64" />
+              <line x1="260" y1="46" x2="260" y2="64" />
+            </g>
+
+            <!-- 罐身标签 -->
+            <rect x="108" y="124" width="144" height="102" rx="8" fill="#fffdf7" stroke="#000" stroke-width="4" />
+            <text x="180" y="156" text-anchor="middle" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="22" fill="#000">星期六</text>
+            <rect x="128" y="164" width="104" height="22" fill="#ffdb33" stroke="#000" stroke-width="2.5" />
+            <text x="180" y="180" text-anchor="middle" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="13" fill="#000">混合水果糖</text>
+            <line x1="126" y1="196" x2="234" y2="196" stroke="#000" stroke-width="2" />
+            <text x="180" y="215" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="12" fill="#000">NET 420g</text>
+
+            <!-- 散落在罐外的两颗糖 -->
+            <g transform="translate(54 278) rotate(-16)" stroke="#000" stroke-width="4" stroke-linejoin="round">
+              <polygon points="-24,-14 -46,-26 -42,0 -46,26 -24,14" fill="#c4a1ff" />
+              <polygon points="24,-14 46,-26 42,0 46,26 24,14" fill="#c4a1ff" />
+              <rect x="-25" y="-20" width="50" height="40" rx="12" fill="#c4a1ff" />
+              <circle cx="-8" cy="-6" r="4" fill="#fff" stroke="none" />
+            </g>
+            <g transform="translate(306 282) rotate(18)" stroke="#000" stroke-width="4" stroke-linejoin="round">
+              <polygon points="-24,-14 -46,-26 -42,0 -46,26 -24,14" fill="#aafc3d" />
+              <polygon points="24,-14 46,-26 42,0 46,26 24,14" fill="#aafc3d" />
+              <rect x="-25" y="-20" width="50" height="40" rx="12" fill="#aafc3d" />
+              <circle cx="-8" cy="-6" r="4" fill="#fff" stroke="none" />
+            </g>
+          </svg>
+        </div>
+        <div class="jar-card__bottom">
+          <div>
+            <div style="font-weight:700;font-size:15px;">三味怪咖混合罐</div>
+            <div style="font-size:12px;color:var(--ink-muted);">420g 大罐 · 4 种口味一次吃齐</div>
           </div>
-          <div class="row" style="justify-content:center;gap:22px;margin:30px 0;">
-            <div class="candy-orb" style="background:var(--candy-pink);transform:rotate(-10deg)">草莓</div>
-            <div class="candy-orb" style="background:var(--candy-lime);transform:translateY(24px)">青柠</div>
-            <div class="candy-orb" style="background:var(--candy-sky);transform:rotate(10deg)">海盐</div>
-          </div>
-          <div style="background:#fff;border:2px solid #000;border-radius:var(--radius);padding:14px 16px;margin-top:26px;display:flex;justify-content:space-between;align-items:center;">
-            <div><strong>三味怪咖混合罐</strong><div style="font-size:13px;color:var(--ink-muted)">净含量 420g · 约 80 颗</div></div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:28px;">¥59</div>
-          </div>
+          <button class="nb-btn nb-btn--primary" type="button" data-add="三味怪咖混合罐" data-price="59">加购 ¥59</button>
         </div>
       </div>
     </section>
+  </main>
 
-    <div class="nb-marquee" style="border:2px solid #000;border-radius:var(--radius);box-shadow:var(--sh);margin-bottom:40px;">
-      <div class="nb-marquee__track" aria-hidden="true">
-        <span>满 ¥99 顺丰包邮 ★ 鲜果熬糖 0 人工色素 ★ 下单备注可代写小贺卡 ★ 坏单包赔 ★</span>
-        <span>满 ¥99 顺丰包邮 ★ 鲜果熬糖 0 人工色素 ★ 下单备注可代写小贺卡 ★ 坏单包赔 ★</span>
-      </div>
+  <div class="divider-marquee nb-marquee">
+    <div class="nb-marquee__track" aria-hidden="true">
+      <span>满 ¥99 顺丰包邮 · 鲜果熬糖 0 人工色素 · 下单可代写小贺卡 · 坏单包赔 · 每周六限定口味上新 · </span>
+      <span>满 ¥99 顺丰包邮 · 鲜果熬糖 0 人工色素 · 下单可代写小贺卡 · 坏单包赔 · 每周六限定口味上新 · </span>
     </div>
+  </div>
 
-    <section id="shop">
-      <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
-        <h2 style="font-size:var(--fs-2xl);">本周开罐</h2>
-        <span class="nb-help">点击「加进购物袋」会真实计入下方购物袋与弹窗</span>
+  <main class="nb-container">
+    <!-- 商品列表 -->
+    <section id="shop" style="padding-top:44px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+        <h2 style="font-size:28px;">本周开罐</h2>
+        <span class="nb-help">酸度条满格为 5 格，帮你提前避开「酸到皱眉」</span>
       </div>
+
       <div class="products">
-        <article class="nb-card">
-          <div class="prod-art" style="background:var(--candy-pink);"><div class="candy-orb" style="background:#fff;width:86px;height:86px;font-size:18px;">草莓</div><span class="nb-sticker" style="position:absolute;top:10px;right:10px;background:var(--main);font-size:12px;padding:3px 9px;">新品</span></div>
+        <!-- 1. 草莓酸砂软糖 -->
+        <article class="nb-card prod-card">
+          <div class="prod-art" style="background:#ffeef3;">
+            <span class="nb-badge nb-badge--pink">本周新品</span>
+            <svg viewBox="0 0 240 160" role="img" aria-label="三颗草莓造型软糖">
+              <g transform="translate(82 84) rotate(-10)" stroke="#000" stroke-width="4" stroke-linejoin="round">
+                <path d="M-30 -18 C-30 -34 30 -34 30 -18 C30 6 12 34 0 38 C-12 34 -30 6 -30 -18 Z" fill="#ff5d7e" />
+                <path d="M-22 -26 L-10 -32 L0 -25 L10 -32 L22 -26 L12 -16 L0 -20 L-12 -16 Z" fill="#7bed9f" />
+              </g>
+              <g transform="translate(158 88) rotate(12)" stroke="#000" stroke-width="4" stroke-linejoin="round">
+                <path d="M-30 -18 C-30 -34 30 -34 30 -18 C30 6 12 34 0 38 C-12 34 -30 6 -30 -18 Z" fill="#ff4d6d" />
+                <path d="M-22 -26 L-10 -32 L0 -25 L10 -32 L22 -26 L12 -16 L0 -20 L-12 -16 Z" fill="#5cd992" />
+              </g>
+              <!-- 酸砂糖粒 -->
+              <g fill="#fff">
+                <circle cx="72" cy="78" r="2.4" /><circle cx="88" cy="70" r="2.4" /><circle cx="94" cy="90" r="2.4" /><circle cx="78" cy="102" r="2.4" /><circle cx="84" cy="114" r="2.2" />
+                <circle cx="148" cy="84" r="2.4" /><circle cx="166" cy="78" r="2.4" /><circle cx="162" cy="98" r="2.4" /><circle cx="150" cy="106" r="2.4" /><circle cx="160" cy="116" r="2.2" />
+              </g>
+              <!-- 散落的小糖粒 -->
+              <g stroke="#000" stroke-width="2" fill="#ff5d7e">
+                <circle cx="46" cy="128" r="6" /><circle cx="194" cy="128" r="6" />
+              </g>
+            </svg>
+          </div>
           <div class="nb-card__body">
-            <h3 style="font-size:20px;">酸砂草莓软糖</h3>
-            <p style="font-size:13px;color:var(--ink-muted);margin-top:6px;">外层酸粉先冲上来，里面是浓草莓果汁。</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-              <strong style="font-size:24px;font-family:var(--font-display);">¥26</strong>
-              <button class="nb-btn nb-btn--sm nb-btn--primary" data-add="酸砂草莓软糖" data-price="26">加进购物袋</button>
+            <h3 style="font-size:19px;">酸砂草莓软糖</h3>
+            <p class="prod-desc">外层裹着细细的酸粉，咬开是浓草莓果汁夹心，酸甜比例刚好。</p>
+            <div class="taste-row">
+              <span class="taste-label">酸度</span>
+              <span class="taste-bars" aria-label="酸度 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+            </div>
+            <div class="prod-buy">
+              <div class="price-tag nb-num">¥26<small>/ 120g</small></div>
+              <button class="nb-btn nb-btn--sm nb-btn--primary" type="button" data-add="酸砂草莓软糖" data-price="26">加入购物袋</button>
             </div>
           </div>
         </article>
-        <article class="nb-card">
-          <div class="prod-art" style="background:var(--candy-lime);"><div class="candy-orb" style="background:#fff;width:86px;height:86px;font-size:18px;">青柠</div></div>
+
+        <!-- 2. 爆酸青柠硬糖 -->
+        <article class="nb-card prod-card">
+          <div class="prod-art" style="background:#f3ffdc;">
+            <span class="nb-badge nb-badge--lime">酸度挑战</span>
+            <svg viewBox="0 0 240 160" role="img" aria-label="青柠旋纹硬糖与一颗玻璃纸包装糖">
+              <!-- 后方旋纹糖 -->
+              <g transform="translate(152 74)">
+                <circle r="38" fill="#f4ffd6" stroke="#000" stroke-width="4" />
+                <path d="M0 0 L0 -35 A35 35 0 0 1 30 -17 Z" fill="#aafc3d" stroke="#000" stroke-width="2.5" />
+                <path d="M0 0 L30 17 A35 35 0 0 1 0 35 Z" fill="#aafc3d" stroke="#000" stroke-width="2.5" />
+                <path d="M0 0 L-30 17 A35 35 0 0 1 -30 -17 Z" fill="#aafc3d" stroke="#000" stroke-width="2.5" />
+                <circle r="8" fill="#fff" stroke="#000" stroke-width="2.5" />
+              </g>
+              <!-- 前方玻璃纸包装糖 -->
+              <g transform="translate(96 98) rotate(-14)" stroke="#000" stroke-width="4" stroke-linejoin="round">
+                <polygon points="-28,-15 -56,-28 -48,0 -56,28 -28,15" fill="#d8ff8c" />
+                <polyline points="-49,-18 -40,0 -49,18" fill="none" stroke-width="2.5" />
+                <polygon points="28,-15 56,-28 48,0 56,28 28,15" fill="#d8ff8c" />
+                <polyline points="49,-18 40,0 49,18" fill="none" stroke-width="2.5" />
+                <rect x="-29" y="-22" width="58" height="44" rx="14" fill="#aafc3d" />
+                <path d="M-12 -12 H 12" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
           <div class="nb-card__body">
-            <h3 style="font-size:20px;">爆酸青柠硬糖</h3>
-            <p style="font-size:13px;color:var(--ink-muted);margin-top:6px;">酸度 8/10，提神醒脑程度堪比冰美式。</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-              <strong style="font-size:24px;font-family:var(--font-display);">¥22</strong>
-              <button class="nb-btn nb-btn--sm nb-btn--primary" data-add="爆酸青柠硬糖" data-price="22">加进购物袋</button>
+            <h3 style="font-size:19px;">爆酸青柠硬糖</h3>
+            <p class="prod-desc">第一层酸到眯眼睛，化开之后是清甜的青柠汁味。下午犯困来一颗。</p>
+            <div class="taste-row">
+              <span class="taste-label">酸度</span>
+              <span class="taste-bars" aria-label="酸度 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </div>
+            <div class="prod-buy">
+              <div class="price-tag nb-num">¥22<small>/ 100g</small></div>
+              <button class="nb-btn nb-btn--sm nb-btn--primary" type="button" data-add="爆酸青柠硬糖" data-price="22">加入购物袋</button>
             </div>
           </div>
         </article>
-        <article class="nb-card">
-          <div class="prod-art" style="background:var(--candy-sky);"><div class="candy-orb" style="background:#fff;width:86px;height:86px;font-size:18px;">海盐</div></div>
+
+        <!-- 3. 海盐焦糖太妃 -->
+        <article class="nb-card prod-card">
+          <div class="prod-art" style="background:#fff5de;">
+            <span class="nb-badge" style="background:var(--candy-yellow);">回购第一</span>
+            <svg viewBox="0 0 240 160" role="img" aria-label="三块叠放的海盐焦糖块">
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round">
+                <!-- 底排两块 -->
+                <g transform="translate(72 104)">
+                  <rect x="-34" y="-24" width="68" height="48" rx="8" fill="#e39a2d" />
+                  <path d="M-30 -18 H 30 V -10 H -30 Z" fill="#f7b955" stroke="none" />
+                </g>
+                <g transform="translate(166 104)">
+                  <rect x="-34" y="-24" width="68" height="48" rx="8" fill="#e39a2d" />
+                  <path d="M-30 -18 H 30 V -10 H -30 Z" fill="#f7b955" stroke="none" />
+                </g>
+                <!-- 顶上一块 -->
+                <g transform="translate(119 62) rotate(-4)">
+                  <rect x="-36" y="-26" width="72" height="52" rx="9" fill="#f0ab3c" />
+                  <rect x="-28" y="-18" width="56" height="10" rx="3" fill="#ffd074" stroke="none" />
+                </g>
+              </g>
+              <!-- 海盐颗粒（白色小菱形） -->
+              <g fill="#fff" stroke="#000" stroke-width="2">
+                <polygon points="108,46 113,51 108,56 103,51" />
+                <polygon points="126,50 131,55 126,60 121,55" />
+                <polygon points="119,38 123,42 119,46 115,42" />
+                <polygon points="62,88 66,92 62,96 58,92" />
+                <polygon points="176,86 180,90 176,94 172,90" />
+              </g>
+            </svg>
+          </div>
           <div class="nb-card__body">
-            <h3 style="font-size:20px;">海盐焦糖太妃</h3>
-            <p style="font-size:13px;color:var(--ink-muted);margin-top:6px;">微咸焦香，越嚼越上头，办公室社交货币。</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-              <strong style="font-size:24px;font-family:var(--font-display);">¥32</strong>
-              <button class="nb-btn nb-btn--sm nb-btn--primary" data-add="海盐焦糖太妃" data-price="32">加进购物袋</button>
+            <h3 style="font-size:19px;">海盐焦糖太妃</h3>
+            <p class="prod-desc">微咸的海盐粒把焦糖香托起来，软而不粘牙，配黑咖啡特别合适。</p>
+            <div class="taste-row">
+              <span class="taste-label">酸度</span>
+              <span class="taste-bars" aria-label="酸度 0/5"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="prod-buy">
+              <div class="price-tag nb-num">¥32<small>/ 140g</small></div>
+              <button class="nb-btn nb-btn--sm nb-btn--primary" type="button" data-add="海盐焦糖太妃" data-price="32">加入购物袋</button>
             </div>
           </div>
         </article>
-        <article class="nb-card">
-          <div class="prod-art" style="background:var(--candy-violet);"><div class="candy-orb" style="background:#fff;width:86px;height:86px;font-size:18px;">葡萄</div></div>
+
+        <!-- 4. 巨峰葡萄 Q 糖 -->
+        <article class="nb-card prod-card">
+          <div class="prod-art" style="background:#f4eeff;">
+            <span class="nb-badge nb-badge--violet">含 30% 果汁</span>
+            <svg viewBox="0 0 240 160" role="img" aria-label="一串巨峰葡萄软糖">
+              <!-- 叶子 -->
+              <path d="M118 38 C138 12 176 18 180 36 C166 50 138 50 118 38 Z" fill="#7bed9f" stroke="#000" stroke-width="4" stroke-linejoin="round" />
+              <path d="M120 38 L160 32" stroke="#000" stroke-width="3" stroke-linecap="round" />
+              <path d="M116 42 C108 26 112 16 118 12" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" />
+              <!-- 葡萄粒 -->
+              <g stroke="#000" stroke-width="4">
+                <circle cx="90" cy="64" r="25" fill="#9d4edd" />
+                <circle cx="122" cy="60" r="25" fill="#9d4edd" />
+                <circle cx="150" cy="68" r="25" fill="#7b2cbf" />
+                <circle cx="106" cy="94" r="25" fill="#7b2cbf" />
+                <circle cx="138" cy="96" r="25" fill="#9d4edd" />
+                <circle cx="122" cy="120" r="23" fill="#7b2cbf" />
+              </g>
+              <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+                <path d="M80 52 Q 85 46 92 47" />
+                <path d="M112 48 Q 117 42 124 43" />
+                <path d="M96 82 Q 101 76 108 77" />
+                <path d="M128 84 Q 133 78 140 79" />
+              </g>
+            </svg>
+          </div>
           <div class="nb-card__body">
-            <h3 style="font-size:20px;">巨峰葡萄 Q 糖</h3>
-            <p style="font-size:13px;color:var(--ink-muted);margin-top:6px;">含真实葡萄汁 30%，咬开有爆汁夹心。</p>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-              <strong style="font-size:24px;font-family:var(--font-display);">¥28</strong>
-              <button class="nb-btn nb-btn--sm nb-btn--primary" data-add="巨峰葡萄 Q 糖" data-price="28">加进购物袋</button>
+            <h3 style="font-size:19px;">巨峰葡萄 Q 糖</h3>
+            <p class="prod-desc">捏起来 QQ 弹弹，咬开带爆汁夹心，葡萄香很浓，不会甜得发腻。</p>
+            <div class="taste-row">
+              <span class="taste-label">酸度</span>
+              <span class="taste-bars" aria-label="酸度 2/5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="prod-buy">
+              <div class="price-tag nb-num">¥28<small>/ 130g</small></div>
+              <button class="nb-btn nb-btn--sm nb-btn--primary" type="button" data-add="巨峰葡萄 Q 糖" data-price="28">加入购物袋</button>
             </div>
           </div>
         </article>
+      </div>
+
+      <!-- 购物袋汇总条 -->
+      <div class="cart-summary" role="status" aria-live="polite">
+        <div>
+          <strong style="font-size:18px;">购物袋里有 <span id="cart-count" class="nb-num">0</span> 件糖果 · 合计 ¥<span id="cart-total" class="nb-num">0</span></strong>
+          <p id="cart-msg">满 ¥99 立享顺丰包邮，还差 ¥99。</p>
+        </div>
+        <button class="nb-btn nb-btn--ink" type="button" id="open-checkout-bottom">去结算</button>
       </div>
     </section>
 
-    <div class="cart-bar" role="status" aria-live="polite">
-      <div>
-        <strong style="font-size:18px;">购物袋里已有 <span id="cart-count" class="nb-num">0</span> 件糖果</strong>
-        <div class="nb-help" id="cart-msg">满 ¥99 立享顺丰包邮，还差 ¥99。</div>
-      </div>
-      <div class="row" style="gap:14px;">
-        <span style="font-family:var(--font-display);font-size:26px;font-weight:700;" class="nb-num" id="cart-total">¥0</span>
-        <button class="nb-btn nb-btn--primary" id="open-checkout-bottom">去结算</button>
-      </div>
-    </div>
-
-    <section id="promise" style="margin-top:64px;">
-      <div class="nb-alert nb-alert--warning" style="padding:24px;">
-        <div class="nb-alert__icon">★</div>
-        <div>
-          <div class="nb-alert__title" style="font-size:20px;">配料表干净得只有 5 行</div>
-          <p style="margin-top:6px;font-size:15px;">白砂糖、麦芽糖浆、浓缩果汁、果胶、天然柠檬酸。不用合成色素，所有颜色都来自果蔬粉本身，所以每批颜色会有一点点小差异——这正是真实食物的样子。</p>
-        </div>
+    <!-- 配料承诺 -->
+    <section id="promise" style="margin-top:60px;">
+      <h2 style="font-size:28px;">配料表只有 5 行</h2>
+      <p style="color:var(--ink-muted);margin-top:8px;font-size:14px;">白砂糖、麦芽糖浆、浓缩果汁、果胶、天然柠檬酸。印在罐身上的字，和熬进罐里的料一样简单。</p>
+      <div class="promise-grid">
+        <article class="nb-card">
+          <div class="nb-card__body">
+            <div class="promise-icon" style="background:var(--candy-mint);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C11 4 4 9 4 17c8 1 15-3 16-13Z"/><path d="M4 20 16 8"/></svg>
+            </div>
+            <h3 style="font-size:18px;">颜色来自水果本身</h3>
+            <p style="font-size:14px;color:var(--ink-soft);margin-top:8px;">粉色来自草莓与甜菜根，紫色来自葡萄与黑枸杞。所以每批颜色会有一点点深浅差异，这是真果汁的正常现象。</p>
+          </div>
+        </article>
+        <article class="nb-card">
+          <div class="nb-card__body">
+            <div class="promise-icon" style="background:var(--candy-sky);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M3 7h18M8 4h8M9 11v5M15 11v5"/></svg>
+            </div>
+            <h3 style="font-size:18px;">玻璃罐循环再用</h3>
+            <p style="font-size:14px;color:var(--ink-soft);margin-top:8px;">吃完糖洗干净就是密封储物罐。下次回购自带玻璃罐来线下店装糖，每罐还能减 ¥4。</p>
+          </div>
+        </article>
+        <article class="nb-card">
+          <div class="nb-card__body">
+            <div class="promise-icon" style="background:var(--candy-yellow);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+            </div>
+            <h3 style="font-size:18px;">破损包赔，不用退货</h3>
+            <p style="font-size:14px;color:var(--ink-soft);margin-top:8px;">快递路上罐子裂了或糖化了，拍张照片发给客服，直接给你补发一罐新的，旧的不用寄回来。</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -172,13 +443,13 @@
 
   <dialog class="nb-modal" id="checkout-modal" aria-labelledby="ck-title">
     <div class="nb-modal__head">
-      <h3 class="nb-modal__title" id="ck-title">确认你的糖果订单</h3>
+      <h3 class="nb-modal__title" id="ck-title">确认订单</h3>
       <button class="nb-icon-btn" data-close-modal aria-label="关闭">×</button>
     </div>
     <div class="nb-modal__body" id="ck-body"></div>
     <div class="nb-modal__foot">
       <button class="nb-btn nb-btn--neutral" data-close-modal>继续逛</button>
-      <button class="nb-btn nb-btn--primary" data-close-modal id="pay-btn">确认支付</button>
+      <button class="nb-btn nb-btn--primary" data-close-modal id="pay-btn" type="button">去支付</button>
     </div>
   </dialog>
 
@@ -191,24 +462,49 @@
       var msgEl = document.getElementById('cart-msg');
       var badgeTop = document.getElementById('cart-badge-top');
       var ckBody = document.getElementById('ck-body');
+      var payBtn = document.getElementById('pay-btn');
 
-      function render() {
-        var n = 0, sum = 0, lines = [];
-        Object.keys(items).forEach(function (k) {
-          n += items[k].qty;
-          sum += items[k].qty * items[k].price;
-          lines.push(k + ' ×' + items[k].qty + '（¥' + (items[k].qty * items[k].price) + '）');
-        });
-        countEl.textContent = n;
-        totalEl.textContent = '¥' + sum;
-        badgeTop.textContent = n;
-        msgEl.textContent = sum >= 99 ? '已解锁顺丰包邮！今日 16:00 前付款当天发出。' : ('满 ¥99 立享顺丰包邮，还差 ¥' + (99 - sum) + '。');
-        ckBody.innerHTML = n === 0
-          ? '<p>购物袋还是空的，先回去挑几罐糖吧。</p>'
-          : '<p style="margin-bottom:12px;"><strong>已选：</strong>' + lines.join('、') + '</p>' +
-            '<div class="nb-alert ' + (sum >= 99 ? 'nb-alert--success' : 'nb-alert--info') + '" style="margin-bottom:12px;"><div class="nb-alert__icon">' + (sum >= 99 ? '免' : '邮') + '</div><div>' + (sum >= 99 ? '已满足 ¥99 包邮条件，顺丰免运费。' : '未满 ¥99，需另付运费 ¥8。') + '</div></div>' +
-            '<p style="font-size:22px;font-weight:700;" class="nb-num">应付合计：¥' + (sum >= 99 ? sum : sum + 8) + '</p>';
+      function totals() {
+        var n = 0, sum = 0;
+        Object.keys(items).forEach(function (k) { n += items[k].qty; sum += items[k].qty * items[k].price; });
+        return { n: n, sum: sum };
       }
+
+      function renderBar() {
+        var t = totals();
+        countEl.textContent = t.n;
+        totalEl.textContent = t.sum;
+        badgeTop.textContent = t.n;
+        msgEl.textContent = t.sum >= 99
+          ? '已解锁顺丰包邮，今日 16:00 前付款当天发出。'
+          : '满 ¥99 立享顺丰包邮，再买 ¥' + (99 - t.sum) + ' 即可免运费。';
+      }
+
+      function renderModal() {
+        var t = totals();
+        payBtn.style.display = t.n === 0 ? 'none' : '';
+        if (t.n === 0) {
+          ckBody.innerHTML = '<p>购物袋还是空的，先回去挑几罐喜欢的糖吧。</p>';
+          return;
+        }
+        var ship = t.sum >= 99 ? 0 : 8;
+        var html = '';
+        Object.keys(items).forEach(function (k) {
+          var it = items[k];
+          html += '<div class="ck-item">' +
+            '<div><strong>' + k + '</strong><div class="nb-help">单价 ¥' + it.price + ' · 小计 ¥' + (it.qty * it.price) + '</div></div>' +
+            '<div class="qty-ctrl">' +
+              '<button type="button" class="qty-btn" data-dec="' + k + '" aria-label="减少 ' + k + '">−</button>' +
+              '<span class="nb-num" style="min-width:20px;text-align:center;font-weight:700;">' + it.qty + '</span>' +
+              '<button type="button" class="qty-btn" data-inc="' + k + '" aria-label="增加 ' + k + '">+</button>' +
+            '</div></div>';
+        });
+        html += '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:14px;"><span>运费</span><span class="nb-num">' + (ship === 0 ? '免运费（已满 ¥99）' : '¥8（满 ¥99 包邮）') + '</span></div>';
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid #000;"><strong>应付合计</strong><span class="nb-num" style="font-size:24px;font-weight:800;">¥' + (t.sum + ship) + '</span></div>';
+        ckBody.innerHTML = html;
+      }
+
+      function openCheckout() { renderModal(); document.getElementById('checkout-modal').showModal(); }
 
       document.querySelectorAll('[data-add]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -216,15 +512,20 @@
           var price = Number(btn.getAttribute('data-price'));
           items[name] = items[name] || { price: price, qty: 0 };
           items[name].qty += 1;
-          render();
+          renderBar();
         });
       });
 
-      ['open-checkout', 'open-checkout-top', 'open-checkout-bottom'].forEach(function (id) {
-        document.getElementById(id).addEventListener('click', function () {
-          render();
-          document.getElementById('checkout-modal').showModal();
-        });
+      ckBody.addEventListener('click', function (e) {
+        var inc = e.target.getAttribute('data-inc');
+        var dec = e.target.getAttribute('data-dec');
+        if (inc) items[inc].qty += 1;
+        if (dec) { items[dec].qty -= 1; if (items[dec].qty <= 0) delete items[dec]; }
+        if (inc || dec) { renderBar(); renderModal(); }
+      });
+
+      ['open-checkout', 'open-checkout-bottom'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', openCheckout);
       });
     })();
   </script>

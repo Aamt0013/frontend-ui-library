@@ -4,214 +4,299 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>糖果粗野主义 · 新粗野主义前端素材库</title>
-  <meta name="description" content="Candy Neobrutalism 设计令牌与零框架前端组件素材库：粗黑描边、硬边投影、高饱和糖果色与按压回弹交互。" />
+  <meta name="description" content="Candy Neobrutalism 设计令牌与零框架前端组件素材库：黑描边、硬边投影、平涂糖果色与按压反馈。" />
   <link rel="stylesheet" href="tokens/candy.css" />
   <link rel="stylesheet" href="styles/base.css" />
   <style>
+    body { background-color: var(--bg); }
+
     .site-nav {
       position: sticky; top: 0; z-index: var(--z-sticky);
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px 28px; background: var(--surface); border-bottom: var(--bw) solid var(--ink);
+      padding: 12px 28px; background: var(--surface); border-bottom: 2px solid #000;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 18px; text-decoration: none; }
-    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #000; border-radius: 6px; background: var(--main); box-shadow: 2px 2px 0 #000; font-size: 14px; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; font-weight: 700; }
-    .nav-links a { text-decoration: none; padding-bottom: 2px; }
-    .nav-links a:hover { box-shadow: inset 0 -6px 0 var(--main); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; text-decoration: none; }
+    .brand-mark {
+      display: inline-block; width: 24px; height: 24px;
+      border: 2px solid #000; border-radius: 5px; background: var(--main);
+      box-shadow: 3px 3px 0 #000;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-links a { text-decoration: none; color: var(--ink-soft); }
+    .nav-links a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--main); text-underline-offset: 5px; }
 
+    /* HERO：左文案与代码，右真实 UI 样板窗口 */
     .hero {
-      position: relative;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px;
-      padding: 72px 0 64px;
+      display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 48px;
+      padding: 56px 0 52px;
     }
     .hero h1 {
-      font-size: clamp(40px, 6.2vw, 76px);
-      line-height: 1.02;
-      letter-spacing: -0.04em;
-      margin-top: 18px;
+      font-size: clamp(32px, 3.6vw, 46px);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 16px 0;
     }
-    .hero-lead { margin-top: 22px; max-width: 54ch; font-size: 18px; line-height: 1.65; color: var(--ink-soft); }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+    .hero-lead { max-width: 46ch; font-size: 16px; line-height: 1.75; color: var(--ink-soft); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 
-    /* Hero 右侧：一张组装的「糖果购物小票 + 贴纸 + 色卡」实物拼贴 */
-    .hero-collage { position: relative; padding: 56px 12px 24px; }
-    .receipt-card { position: relative; z-index: 2; transform: rotate(-2.5deg); transition: transform var(--dur) var(--ease-pop); }
-    .receipt-card:hover { transform: rotate(0deg) translate(-2px, -2px); }
-    .receipt-line { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 2px dashed #000; }
-    .sticker-burst {
-      position: absolute; top: 2px; right: 4px; z-index: 3;
-      width: 112px; height: 112px; display: grid; place-items: center; text-align: center;
-      background: var(--candy-pink); color: #000;
-      border: 2px solid #000; box-shadow: 4px 4px 0 #000;
-      clip-path: polygon(50% 0%, 61% 13%, 76% 6%, 80% 22%, 95% 23%, 90% 38%, 100% 50%, 90% 62%, 95% 77%, 80% 78%, 76% 94%, 61% 87%, 50% 100%, 39% 87%, 24% 94%, 20% 78%, 5% 77%, 10% 62%, 0% 50%, 10% 38%, 5% 23%, 20% 22%, 24% 6%, 39% 13%);
-      font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.15;
-      transform: rotate(10deg);
+    .code-chip {
+      margin-top: 26px; padding: 12px 16px;
+      border: 2px solid #000; border-radius: var(--radius);
+      background: #fff; box-shadow: var(--sh-xs);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: var(--font-mono); font-size: 12.5px;
     }
-    .sticker-burst span { padding: 0 14px; }
-    .swatch-fan { display: flex; gap: 10px; margin-top: 28px; justify-content: center; position: relative; z-index: 2; }
-    .swatch-fan div { width: 58px; height: 58px; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0 #000; transition: transform var(--dur) var(--ease-pop); }
-    .swatch-fan div:hover { transform: translateY(-8px) rotate(-6deg); }
+    .code-chip code { min-width: 0; overflow-x: auto; white-space: nowrap; }
+    .copy-btn {
+      flex-shrink: 0; padding: 4px 10px; border: 2px solid #000; border-radius: 4px;
+      background: var(--surface-2); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--main); }
 
-    section.block { padding: 56px 0; border-top: var(--bw) solid var(--ink); }
-    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-    .sec-head h2 { font-size: var(--fs-2xl); }
+    /* 样板窗口：用一套真实界面说明组件搭配关系 */
+    .demo-window {
+      background: #fff; border: 2px solid #000; border-radius: 10px;
+      box-shadow: 8px 8px 0 #000; overflow: hidden;
+    }
+    .demo-window__bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; border-bottom: 2px solid #000; background: #f7f7f9;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 11px; height: 11px; border: 1.5px solid #000; border-radius: 50%; display: block; }
+    .win-dots i:nth-child(1) { background: var(--candy-coral); }
+    .win-dots i:nth-child(2) { background: var(--candy-yellow); }
+    .win-dots i:nth-child(3) { background: var(--candy-mint); }
+    .demo-window__bar span { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 
-    /* 令牌实验室 */
-    .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
-    .token-chip { border: 2px solid #000; border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: 3px 3px 0 #000; }
-    .token-chip .color { height: 52px; border-bottom: 2px solid #000; }
-    .token-chip .meta { padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; }
+    .demo-body { padding: 24px; display: grid; gap: 18px; }
+    .demo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .demo-head h2 { font-size: 22px; line-height: 1.3; }
+    .demo-meta { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
+
+    .meter { height: 14px; border: 2px solid #000; border-radius: 4px; background: #fff; overflow: hidden; }
+    .meter-fill { height: 100%; background: var(--main); border-right: 2px solid #000; transition: width var(--dur) var(--ease-out); }
+    .meter-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+
+    .people { display: flex; flex-wrap: wrap; gap: 10px; }
+    .person {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px;
+      border: 2px solid #000; border-radius: var(--radius); background: #fff; font-size: 13px; font-weight: 600;
+    }
+    .avatar { width: 24px; height: 24px; border-radius: 4px; border: 1.5px solid #000; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+
+    .demo-form { display: flex; gap: 10px; }
+    .demo-form .nb-input { flex: 1; min-width: 0; }
+    .demo-feedback { min-height: 20px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+
+    section.block { padding: 44px 0; border-top: 2px solid #000; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .sec-head h2 { font-size: 26px; }
+
+    /* 组件货架：白卡为主，色块只给左上小色标 */
+    .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .shelf .nb-card__header { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 20px; }
+    .shelf-tag { font-size: 12px; font-family: var(--font-mono); color: var(--ink-muted); }
+    .card-link {
+      font-size: 13px; font-weight: 700; text-decoration: none;
+      padding: 5px 10px; border: 2px solid #000; border-radius: 4px; background: #fff;
+    }
+    .card-link:hover { background: var(--main); }
+
+    /* 规格清单 */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .spec-table th, .spec-table td { text-align: left; padding: 11px 12px; border-bottom: 2px solid #000; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table th { font-weight: 700; width: 96px; background: #fafafa; }
+    .spec-table code { font-family: var(--font-mono); font-size: 12.5px; background: var(--surface-2); padding: 2px 6px; border-radius: 3px; }
+
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 12px; }
+    .token-chip { border: 2px solid #000; border-radius: 6px; background: #fff; overflow: hidden; }
+    .token-chip .color { height: 44px; border-bottom: 2px solid #000; }
+    .token-chip .meta { padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; line-height: 1.45; }
 
     .seg { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .seg button { padding: 6px 14px; border: 2px solid #000; border-radius: var(--radius-sm); background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .seg button { padding: 6px 13px; border: 2px solid #000; border-radius: 4px; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
     .seg button[aria-pressed="true"] { background: var(--main); box-shadow: 2px 2px 0 #000; }
 
-    /* 组件货架卡 */
-    .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
-    .shelf .nb-card__header { background: var(--card-tint, var(--bg-alt)); }
-
-    /* 对与错对照 */
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .bad-demo { border-radius: 24px; background: linear-gradient(135deg, #fdf2f8, #e0f2fe); color: #64748b; border: 1px solid #e2e8f0; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12); }
-    .bad-demo h3 { font-family: inherit; letter-spacing: 0; font-weight: 600; }
+    .bad-demo { border: 1px solid #e5e7eb; border-radius: 20px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10); background: #fff; }
+    .bad-demo h3 { font-family: var(--font-sans); letter-spacing: 0; font-weight: 600; }
+    .bad-btn { margin-top: 16px; padding: 10px 20px; border: none; border-radius: 999px; background: #fde047; color: #d4d4d8; font-weight: 600; }
 
-    .site-footer { border-top: var(--bw) solid #000; background: #18181b; color: #fafafa; padding: 32px 0; font-size: 14px; }
+    .site-footer { margin-top: 20px; border-top: 2px solid #000; background: #18181b; color: #fafafa; padding: 28px 0; font-size: 14px; }
     .site-footer a { color: var(--candy-yellow); }
 
-    @media (max-width: 900px) {
-      .hero, .lab, .duo { grid-template-columns: 1fr; }
-      .hero { padding-top: 40px; gap: 28px; }
+    @media (max-width: 940px) {
+      .hero, .duo { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 36px; gap: 32px; }
       .nav-links { display: none; }
-      .sticker-burst { right: 24px; transform: rotate(7deg); }
+    }
+    @media (max-width: 480px) {
+      .demo-body { padding: 16px; }
+      .demo-form { flex-direction: column; }
     }
   </style>
 </head>
-<body class="nb-bg-dots">
+<body>
   <nav class="site-nav">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">NB</span>
-      <span>糖果粗野主义素材库</span>
-    </a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>糖果粗野主义素材库</span></a>
     <div class="nav-links">
-      <a href="#principles">风格法则</a>
-      <a href="#tokens">令牌实验室</a>
       <a href="#components">组件货架</a>
-      <a href="#dodont">对与错</a>
+      <a href="#tokens">令牌与色板</a>
+      <a href="#dodont">风格边界</a>
       <a href="docs/neobrutalism-research.md">调研报告</a>
-      <a href="templates/candy-store/index.html">页面模板 ↗</a>
+      <a href="templates/candy-store/index.html">页面模板</a>
     </div>
-    <a class="nb-btn nb-btn--sm nb-btn--primary" href="https://github.com/Aamt0013/frontend-ui-library">GitHub 仓库</a>
+    <a class="nb-btn nb-btn--sm nb-btn--primary" href="https://github.com/Aamt0013/frontend-ui-library">GitHub</a>
   </nav>
 
   <main class="nb-container">
     <!-- HERO -->
     <header class="hero">
       <div>
-        <span class="nb-badge nb-badge--pink">Neobrutalism · Candy Edition</span>
-        <h1>硬边投影，<br />甜<span class="nb-mark" style="--hl:var(--candy-pink)">辣</span>配色，<br />结构外露。</h1>
+        <span class="nb-badge nb-badge--main">零依赖 · 纯 HTML / CSS / JS</span>
+        <h1>粗黑描边与硬投影，<br />做清楚好用的界面。</h1>
         <p class="hero-lead">
-          一套遵循 neobrutalism.dev 糖果风规则的零框架前端素材库：<strong>2px 纯黑描边、4px 零模糊投影、5px 微圆角、糖果底配黑字</strong>。纯 HTML + CSS + 原生 JS，双击即开，复制即用。
+          一套遵循 neobrutalism.dev 糖果风规范的前端组件库：<strong>2px 黑边、4px 硬投影、5px 圆角</strong>，糖果色只用在关键位置，文字永远清晰可读。不用装框架，打开就能改。
         </p>
         <div class="hero-cta">
-          <a class="nb-btn nb-btn--lg nb-btn--primary" href="#components">浏览组件货架</a>
-          <a class="nb-btn nb-btn--lg nb-btn--neutral" href="templates/candy-store/index.html">看完整页面模板</a>
+          <a class="nb-btn nb-btn--primary" href="#components">浏览组件</a>
+          <a class="nb-btn nb-btn--neutral" href="templates/candy-store/index.html">看页面模板</a>
+        </div>
+        <div class="code-chip">
+          <code id="snippet">&lt;button class="nb-btn nb-btn--primary"&gt;立即报名&lt;/button&gt;</code>
+          <button class="copy-btn" id="copy-btn" type="button">复制</button>
         </div>
       </div>
 
-      <div class="hero-collage" aria-label="糖果风组件拼贴示例">
-        <div class="sticker-burst"><span>NEW<br />DROP!</span></div>
-        <div class="nb-card receipt-card">
-          <div class="nb-card__header" style="background:var(--main);color:var(--main-fg);">
-            <span class="nb-card__title">星期六糖果铺</span>
-          </div>
-          <div class="nb-card__body">
-            <div style="font-size:12px;font-family:var(--font-mono);margin-bottom:8px;">小票 #042 · 2026-12-25 14:20</div>
-            <div class="receipt-line"><span>跳跳糖气泡水 ×2</span><span class="nb-num">¥16.00</span></div>
-            <div class="receipt-line"><span>酸砂草莓软糖</span><span class="nb-num">¥12.50</span></div>
-            <div class="receipt-line"><span>复古贴纸套装</span><span class="nb-num">¥9.90</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
-              <strong>合计</strong>
-              <span class="price nb-num" style="font-family:var(--font-display);font-size:30px;font-weight:700;">¥38.40</span>
-            </div>
-            <div class="row" style="margin-top:18px;gap:10px;">
-              <button class="nb-btn nb-btn--primary" style="flex:1">结账带走</button>
-              <span class="nb-sticker" style="background:var(--candy-lime)">立减 ¥5</span>
-            </div>
-          </div>
+      <!-- 右侧：真实组件协同样板（点击报名可真实增加人数） -->
+      <div class="demo-window" aria-label="组件协同效果示例：活动报名卡">
+        <div class="demo-window__bar">
+          <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>live preview · 活动报名卡</span>
         </div>
-        <div class="swatch-fan" aria-hidden="true">
-          <div style="background:var(--candy-yellow)"></div>
-          <div style="background:var(--candy-pink)"></div>
-          <div style="background:var(--candy-lime)"></div>
-          <div style="background:var(--candy-sky)"></div>
-          <div style="background:var(--candy-violet)"></div>
+        <div class="demo-body">
+          <div class="demo-head">
+            <div>
+              <h2>周末手作陶艺体验课</h2>
+              <div class="demo-meta">12 月 28 日（周日）14:00 · 上海徐汇滨江工作室</div>
+            </div>
+            <span class="nb-badge nb-badge--lime">报名中</span>
+          </div>
+
+          <div>
+            <div class="meter-row">
+              <span>已报名 <strong class="nb-num" id="reg-count">18</strong> / 24 人</span>
+              <span style="color:var(--ink-muted)">含材料与烧制费 ¥168</span>
+            </div>
+            <div class="meter" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="24" aria-label="报名进度" id="reg-meter">
+              <div class="meter-fill" id="reg-fill" style="width:75%"></div>
+            </div>
+          </div>
+
+          <div class="people" id="reg-people">
+            <span class="person"><span class="avatar" style="background:var(--candy-pink)">林</span>林小满</span>
+            <span class="person"><span class="avatar" style="background:var(--candy-sky)">周</span>周屿</span>
+            <span class="person"><span class="avatar" style="background:var(--candy-violet)">陈</span>陈默</span>
+          </div>
+
+          <form class="demo-form" id="reg-form" novalidate>
+            <label class="nb-help" for="reg-email" style="position:absolute;left:-9999px;">邮箱地址</label>
+            <input class="nb-input" id="reg-email" type="email" placeholder="输入邮箱锁定名额，例如 you@example.com" required />
+            <button class="nb-btn nb-btn--primary" type="submit">立即报名</button>
+          </form>
+          <p class="demo-feedback" id="reg-msg" aria-live="polite">席位保留 30 分钟，报名成功后会发送确认邮件。</p>
         </div>
       </div>
     </header>
 
-    <!-- MARQUEE -->
-    <div class="nb-marquee" style="border:2px solid #000;border-radius:var(--radius);box-shadow:var(--sh);margin-bottom:24px;">
-      <div class="nb-marquee__track" aria-hidden="true">
-        <span>2PX BLACK BORDER ★ 4PX ZERO-BLUR SHADOW ★ 5PX RADIUS ★ FLAT CANDY COLOR ★ BOLD BLACK TEXT ★ TACTILE PRESS FEEDBACK ★</span>
-        <span>2PX BLACK BORDER ★ 4PX ZERO-BLUR SHADOW ★ 5PX RADIUS ★ FLAT CANDY COLOR ★ BOLD BLACK TEXT ★ TACTILE PRESS FEEDBACK ★</span>
-      </div>
-    </div>
-
-    <!-- PRINCIPLES -->
-    <section class="block" id="principles">
+    <!-- 组件货架 -->
+    <section class="block" id="components">
       <div class="sec-head">
-        <h2>四条风格法则</h2>
-        <span class="nb-help">参考 neobrutalism.dev、ekmas/neobrutalism-components 与 RetroUI 一手源码</span>
+        <h2>组件货架</h2>
+        <span class="nb-help">每个组件都有独立预览页，也可直接从 styles/base.css 复制对应类名</span>
       </div>
-      <div class="shelf" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+      <div class="shelf">
         <article class="nb-card">
-          <div class="nb-card__body">
-            <div style="font-family:var(--font-display);font-size:38px;font-weight:700;">2px</div>
-            <h3 style="font-size:20px;margin:8px 0;">纯黑实线描边</h3>
-            <p style="font-size:14px;color:var(--ink-soft);">边界直接画出来，不用 1px 浅灰边框制造暧昧分层。重点容器（如弹窗）才升到 3px。</p>
+          <div class="nb-card__header"><div class="nb-card__title">按钮 Button</div><span class="shelf-tag">01</span></div>
+          <div class="nb-card__body" style="display:grid;gap:14px;align-content:start;">
+            <div class="row" style="gap:10px;">
+              <button class="nb-btn nb-btn--sm">主要操作</button>
+              <button class="nb-btn nb-btn--sm nb-btn--neutral">次要</button>
+              <button class="nb-btn nb-btn--sm nb-btn--danger">危险</button>
+            </div>
+            <p style="font-size:13px;color:var(--ink-muted)">默认「按下吃影」，另有悬停吃影与反向生长两种手感可选。</p>
           </div>
+          <div class="nb-card__footer"><a class="card-link" href="components/button/index.html">打开预览页</a></div>
         </article>
+
         <article class="nb-card">
+          <div class="nb-card__header"><div class="nb-card__title">卡片 Card</div><span class="shelf-tag">02</span></div>
           <div class="nb-card__body">
-            <div style="font-family:var(--font-display);font-size:38px;font-weight:700;">4px</div>
-            <h3 style="font-size:20px;margin:8px 0;">零模糊硬投影</h3>
-            <p style="font-size:14px;color:var(--ink-soft);"><code>4px 4px 0 0 #000</code>。层级靠投影位移量分级（2/4/6/8px），绝不用 30px 模糊阴影。</p>
+            <div class="nb-card nb-card--flat" style="border-color:#000;">
+              <div class="nb-card__body" style="padding:12px 14px;">
+                <span class="nb-badge nb-badge--sky">精选</span>
+                <p style="margin-top:8px;font-size:13px;font-weight:600;">子卡片用 0 投影或 2px 小影，避免层层浮起。</p>
+              </div>
+            </div>
           </div>
+          <div class="nb-card__footer"><a class="card-link" href="components/card/index.html">打开预览页</a></div>
         </article>
+
         <article class="nb-card">
+          <div class="nb-card__header"><div class="nb-card__title">表单 Input</div><span class="shelf-tag">03</span></div>
           <div class="nb-card__body">
-            <div style="font-family:var(--font-display);font-size:38px;font-weight:700;">5px</div>
-            <h3 style="font-size:20px;margin:8px 0;">克制的微圆角</h3>
-            <p style="font-size:14px;color:var(--ink-soft);">默认 5px 微圆角让糖果色不显凶；旋钮可切 0px（锐利派）或 8px（更圆润）。</p>
+            <div class="nb-field">
+              <label class="nb-label" for="demo-mail">收货邮箱</label>
+              <input class="nb-input" id="demo-mail" placeholder="name@example.com" />
+            </div>
           </div>
+          <div class="nb-card__footer"><a class="card-link" href="components/input/index.html">打开预览页</a></div>
         </article>
+
         <article class="nb-card">
-          <div class="nb-card__body">
-            <div style="font-family:var(--font-display);font-size:38px;font-weight:700;">≥4.5</div>
-            <h3 style="font-size:20px;margin:8px 0;">彩底一律黑字</h3>
-            <p style="font-size:14px;color:var(--ink-soft);">高饱和黄、粉、绿、紫上统一用纯黑字，对比度轻松过 WCAG AA；白字只留在纯黑块上。</p>
+          <div class="nb-card__header"><div class="nb-card__title">徽章与提示</div><span class="shelf-tag">04</span></div>
+          <div class="nb-card__body" style="display:grid;gap:12px;align-content:start;">
+            <div class="row" style="gap:8px;">
+              <span class="nb-badge nb-badge--main">现货</span>
+              <span class="nb-badge nb-badge--pink">新品</span>
+              <span class="nb-badge">默认</span>
+            </div>
+            <div class="nb-alert nb-alert--success" style="padding:10px 12px;">
+              <div style="font-size:13px;"><strong>保存成功。</strong>更改已同步到线上。</div>
+            </div>
           </div>
+          <div class="nb-card__footer"><a class="card-link" href="components/badge-alert/index.html">打开预览页</a></div>
+        </article>
+
+        <article class="nb-card">
+          <div class="nb-card__header"><div class="nb-card__title">弹窗与标签页</div><span class="shelf-tag">05</span></div>
+          <div class="nb-card__body" style="display:grid;gap:14px;align-content:start;">
+            <div class="row" style="gap:8px;">
+              <button class="nb-tab" aria-selected="true" style="padding:5px 12px;font-size:12px;">进行中</button>
+              <button class="nb-tab" aria-selected="false" style="padding:5px 12px;font-size:12px;">已完成</button>
+            </div>
+            <div><button class="nb-btn nb-btn--sm nb-btn--neutral" data-open-modal="home-modal">打开原生弹窗</button></div>
+          </div>
+          <div class="nb-card__footer"><a class="card-link" href="components/modal-tabs/index.html">打开预览页</a></div>
         </article>
       </div>
     </section>
 
-    <!-- TOKEN LAB -->
+    <!-- 令牌与色板 -->
     <section class="block" id="tokens">
       <div class="sec-head">
-        <h2>令牌实验室（实时切换）</h2>
-        <span class="nb-help">点击右侧色板改变本页主题，选择圆角档位改变形状语言</span>
+        <h2>令牌与色板</h2>
+        <span class="nb-help">点击主题按钮可直接预览整套页面换色</span>
       </div>
-      <div class="lab">
+      <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;" id="token-grid-wrap">
         <div class="nb-card">
-          <div class="nb-card__header" style="background:var(--candy-sky)">
-            <div class="nb-card__title">主题色 &amp; 圆角旋钮</div>
-            <div class="nb-card__desc" style="color:var(--ink)">只需在 &lt;html&gt; 上切换 data-theme / data-radius</div>
-          </div>
+          <div class="nb-card__header"><div class="nb-card__title">主题色与圆角</div></div>
           <div class="nb-card__body">
-            <div class="nb-label">data-theme（6 套糖果主题）</div>
+            <div class="nb-label">data-theme</div>
             <div class="seg" id="theme-seg">
-              <button data-t="yellow" aria-pressed="true" style="--main:#ffdb33;background:#ffdb33">yellow</button>
+              <button data-t="yellow" aria-pressed="true" style="background:#ffdb33">yellow</button>
               <button data-t="blue" aria-pressed="false" style="background:#dcecff">blue</button>
               <button data-t="pink" aria-pressed="false" style="background:#ffe6f7">pink</button>
               <button data-t="lime" aria-pressed="false" style="background:#eeffd6">lime</button>
@@ -219,138 +304,62 @@
               <button data-t="coral" aria-pressed="false" style="background:#ffebe0">coral</button>
             </div>
 
-            <div class="nb-label" style="margin-top:20px;">data-radius（圆角模式）</div>
+            <div class="nb-label" style="margin-top:20px;">data-radius</div>
             <div class="seg" id="radius-seg">
-              <button data-r="" aria-pressed="true">默认 5px</button>
-              <button data-r="0" aria-pressed="false">0px 锐利派</button>
-              <button data-r="8" aria-pressed="false">8px 圆润派</button>
+              <button data-r="" aria-pressed="true">5px 默认</button>
+              <button data-r="0" aria-pressed="false">0px 锐利</button>
+              <button data-r="8" aria-pressed="false">8px 圆润</button>
             </div>
 
-            <div class="stage row" style="margin-top:22px;">
-              <button class="nb-btn nb-btn--primary">主按钮</button>
-              <button class="nb-btn nb-btn--neutral">次按钮</button>
-              <span class="nb-badge nb-badge--main">徽章</span>
-            </div>
+            <table class="spec-table" style="margin-top:24px;">
+              <tbody>
+                <tr><th>描边</th><td><code>2px solid #000</code>（弹窗用 3px）</td></tr>
+                <tr><th>投影</th><td><code>4px 4px 0 0 #000</code>（模糊恒为 0）</td></tr>
+                <tr><th>动效</th><td><code>100–160ms</code>，只用 transform 与 box-shadow</td></tr>
+                <tr><th>字族</th><td>系统中黑体标题（700）+ 正文 500，数字 tabular-nums</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="nb-card">
-          <div class="nb-card__header">
-            <div class="nb-card__title">糖果色板 Candy Palette</div>
-            <div class="nb-card__desc">扁平色块 · 不叠渐变 · 上方文字测试</div>
-          </div>
+          <div class="nb-card__header"><div class="nb-card__title">基础糖果色板</div></div>
           <div class="nb-card__body">
             <div class="token-grid">
-              <div class="token-chip"><div class="color" style="background:#ffdb33;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-yellow<br />#FFDB33</div></div>
-              <div class="token-chip"><div class="color" style="background:#ff90e8;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-pink<br />#FF90E8</div></div>
-              <div class="token-chip"><div class="color" style="background:#aafc3d;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-lime<br />#AAFC3D</div></div>
-              <div class="token-chip"><div class="color" style="background:#5294ff;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-blue<br />#5294FF</div></div>
-              <div class="token-chip"><div class="color" style="background:#a8d8ff;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-sky<br />#A8D8FF</div></div>
-              <div class="token-chip"><div class="color" style="background:#c4a1ff;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-violet<br />#C4A1FF</div></div>
-              <div class="token-chip"><div class="color" style="background:#7bed9f;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-mint<br />#7BED9F</div></div>
-              <div class="token-chip"><div class="color" style="background:#ff6b6b;display:grid;place-items:center;font-weight:700;">Aa</div><div class="meta">candy-coral<br />#FF6B6B</div></div>
+              <div class="token-chip"><div class="color" style="background:#ffdb33"></div><div class="meta">yellow<br />#FFDB33</div></div>
+              <div class="token-chip"><div class="color" style="background:#ff90e8"></div><div class="meta">pink<br />#FF90E8</div></div>
+              <div class="token-chip"><div class="color" style="background:#aafc3d"></div><div class="meta">lime<br />#AAFC3D</div></div>
+              <div class="token-chip"><div class="color" style="background:#5294ff"></div><div class="meta">blue<br />#5294FF</div></div>
+              <div class="token-chip"><div class="color" style="background:#a8d8ff"></div><div class="meta">sky<br />#A8D8FF</div></div>
+              <div class="token-chip"><div class="color" style="background:#c4a1ff"></div><div class="meta">violet<br />#C4A1FF</div></div>
+              <div class="token-chip"><div class="color" style="background:#7bed9f"></div><div class="meta">mint<br />#7BED9F</div></div>
+              <div class="token-chip"><div class="color" style="background:#ff6b6b"></div><div class="meta">coral<br />#FF6B6B</div></div>
             </div>
+            <p class="nb-help" style="margin-top:16px;">规则很简单：糖果色负责<strong>背景和色块</strong>，黑色负责<strong>文字、描边和投影</strong>。所以换主题色时文字永远不用重新调色。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- COMPONENTS -->
-    <section class="block" id="components">
-      <div class="sec-head">
-        <h2>组件货架</h2>
-        <a class="nb-btn nb-btn--sm nb-btn--neutral" href="templates/candy-store/index.html">查看组合模板 →</a>
-      </div>
-      <div class="shelf">
-        <article class="nb-card" style="--card-tint:var(--candy-sky)">
-          <div class="nb-card__header"><div class="nb-card__title">01 · 按钮 Button</div></div>
-          <div class="nb-card__body" style="display:grid;gap:12px;align-content:start;">
-            <div class="row" style="gap:10px;">
-              <button class="nb-btn nb-btn--sm">购买</button>
-              <button class="nb-btn nb-btn--sm nb-btn--neutral">收藏</button>
-              <button class="nb-btn nb-btn--sm nb-btn--ink">深色</button>
-            </div>
-            <div class="row" style="gap:10px;">
-              <button class="nb-btn nb-btn--sm nb-btn--press-hover nb-btn--accent">悬停吃影</button>
-              <button class="nb-btn nb-btn--sm nb-btn--reverse nb-btn--accent">反向生长</button>
-            </div>
-          </div>
-          <div class="nb-card__footer"><a class="nb-btn nb-btn--sm nb-btn--neutral" href="components/button/index.html">打开独立预览</a></div>
-        </article>
-
-        <article class="nb-card" style="--card-tint:var(--candy-pink)">
-          <div class="nb-card__header"><div class="nb-card__title">02 · 卡片 Card</div></div>
-          <div class="nb-card__body">
-            <div class="nb-card" style="box-shadow:var(--sh-xs);">
-              <div class="nb-card__body" style="padding:12px;font-size:13px;">
-                <span class="nb-badge nb-badge--pink">小卡片</span>
-                <p style="margin-top:8px;">嵌套在卡片里的子卡可以用 2px 偏移投影做层级递减。</p>
-              </div>
-            </div>
-          </div>
-          <div class="nb-card__footer"><a class="nb-btn nb-btn--sm nb-btn--neutral" href="components/card/index.html">打开独立预览</a></div>
-        </article>
-
-        <article class="nb-card" style="--card-tint:var(--candy-lime)">
-          <div class="nb-card__header"><div class="nb-card__title">03 · 表单 Input</div></div>
-          <div class="nb-card__body">
-            <div class="nb-field">
-              <label class="nb-label" for="demo-mail">你的邮箱</label>
-              <input class="nb-input" id="demo-mail" placeholder="candy@shop.com" />
-            </div>
-          </div>
-          <div class="nb-card__footer"><a class="nb-btn nb-btn--sm nb-btn--neutral" href="components/input/index.html">打开独立预览</a></div>
-        </article>
-
-        <article class="nb-card" style="--card-tint:var(--candy-violet)">
-          <div class="nb-card__header"><div class="nb-card__title">04 · 徽章与提示 Badge</div></div>
-          <div class="nb-card__body" style="display:grid;gap:12px;align-content:start;">
-            <div class="row" style="gap:8px;">
-              <span class="nb-badge nb-badge--main">HOT</span>
-              <span class="nb-badge nb-badge--pink">新品</span>
-              <span class="nb-badge nb-badge--lime">包邮</span>
-            </div>
-            <div class="nb-alert nb-alert--success" style="padding:10px;">
-              <div class="nb-alert__icon">✓</div>
-              <div style="font-size:12px;"><strong>领券成功</strong>，已存入券包。</div>
-            </div>
-          </div>
-          <div class="nb-card__footer"><a class="nb-btn nb-btn--sm nb-btn--neutral" href="components/badge-alert/index.html">打开独立预览</a></div>
-        </article>
-
-        <article class="nb-card" style="--card-tint:var(--candy-orange)">
-          <div class="nb-card__header"><div class="nb-card__title">05 · 弹窗与标签页</div></div>
-          <div class="nb-card__body" style="display:grid;gap:14px;align-content:start;">
-            <div class="row" style="gap:8px;">
-              <button class="nb-tab" aria-selected="true" style="padding:5px 12px;font-size:12px;">标签 A</button>
-              <button class="nb-tab" aria-selected="false" style="padding:5px 12px;font-size:12px;">标签 B</button>
-            </div>
-            <div><button class="nb-btn nb-btn--sm nb-btn--primary" data-open-modal="home-modal">弹出 Modal</button></div>
-          </div>
-          <div class="nb-card__footer"><a class="nb-btn nb-btn--sm nb-btn--neutral" href="components/modal-tabs/index.html">打开独立预览</a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- DO / DON'T -->
+    <!-- 风格边界 -->
     <section class="block" id="dodont">
-      <div class="sec-head"><h2>一对照就明白：糖果风 ≠ 柔和 SaaS</h2></div>
+      <div class="sec-head"><h2>风格边界：粗野不等于难读</h2></div>
       <div class="duo">
         <div class="nb-card bad-demo">
           <div class="nb-card__body">
-            <span class="nb-badge nb-badge--flat" style="background:#fee2e2;color:#b91c1c;">✕ 不要这样做</span>
-            <h3 style="font-size:22px;margin:16px 0 8px;">柔和阴影 + 渐变玻璃卡</h3>
-            <p style="font-size:14px;">24px 模糊阴影、粉蓝渐变底、20px 大圆角、浅灰文字配亮黄按钮（对比度仅 1.5:1）—— 这是现代 SaaS，不是新粗野主义。</p>
-            <button style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:#fde047;color:#cbd5e1;font-weight:600;">立即体验</button>
+            <span class="nb-badge" style="background:#fee2e2;color:#991b1b;">✕ 要避免</span>
+            <h3 style="font-size:20px;margin:14px 0 8px;">两种语言混在一起</h3>
+            <p style="font-size:14px;color:#52525b;">20px 大圆角、柔光模糊投影、胶囊按钮，再配上浅灰字压亮黄底——既没有新粗野主义的利落，也看不清字。</p>
+            <button class="bad-btn" type="button">立即体验</button>
           </div>
         </div>
 
         <article class="nb-card">
           <div class="nb-card__body">
-            <span class="nb-badge nb-badge--lime">✓ 正确做法</span>
-            <h3 style="font-size:22px;margin:14px 0 8px;">平涂色块 + 硬边投影 + 黑字</h3>
-            <p style="font-size:14px;color:var(--ink-soft);">所有边界用 2px 黑线交代清楚，投影零模糊；想活泼就换主题色和圆角令牌，不要破坏对比度。</p>
-            <button class="nb-btn nb-btn--primary" style="margin-top:16px;">立即体验</button>
+            <span class="nb-badge nb-badge--lime">✓ 应该这样</span>
+            <h3 style="font-size:20px;margin:14px 0 8px;">线条、厚度、文字各司其职</h3>
+            <p style="font-size:14px;color:var(--ink-soft);">黑边交代边界，硬投影交代层次，糖果色只放在行动点上；按钮告诉你点下去会发生什么。</p>
+            <button class="nb-btn nb-btn--primary" type="button" data-open-modal="home-modal" style="margin-top:16px;">立即体验</button>
           </div>
         </article>
       </div>
@@ -359,22 +368,26 @@
 
   <footer class="site-footer">
     <div class="nb-container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
-      <span>糖果粗野主义前端素材库 · 纯 HTML + CSS + 原生 JS · MIT License</span>
-      <span>文档：<a href="docs/neobrutalism-research.md">新粗野主义调研报告</a> · <a href="docs/design-guidelines.md">设计规范</a></span>
+      <span>糖果粗野主义前端素材库 · MIT License</span>
+      <span style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="docs/neobrutalism-research.md">调研报告</a>
+        <a href="docs/design-guidelines.md">设计规范</a>
+        <a href="https://github.com/Aamt0013/frontend-ui-library">GitHub</a>
+      </span>
     </div>
   </footer>
 
   <dialog class="nb-modal" id="home-modal" aria-labelledby="hm-title">
     <div class="nb-modal__head">
-      <h3 class="nb-modal__title" id="hm-title">这就是糖果风弹窗</h3>
+      <h3 class="nb-modal__title" id="hm-title">弹窗预览</h3>
       <button class="nb-icon-btn" data-close-modal aria-label="关闭">×</button>
     </div>
     <div class="nb-modal__body">
-      <p>3px 外框 + 8px 纯黑硬投影，头部直接铺当前主题色，遮罩纯黑半透明不加模糊。按 Esc 或点击遮罩即可关闭。</p>
+      <p>基于原生 <code>&lt;dialog&gt;</code>：自带焦点圈定，按 Esc 或点击遮罩即可关闭，焦点自动回到触发按钮。</p>
     </div>
     <div class="nb-modal__foot">
-      <button class="nb-btn nb-btn--neutral" data-close-modal>关闭</button>
-      <button class="nb-btn nb-btn--primary" data-close-modal>知道了</button>
+      <button class="nb-btn nb-btn--neutral" data-close-modal>取消</button>
+      <button class="nb-btn nb-btn--primary" data-close-modal>确认</button>
     </div>
   </dialog>
 
@@ -382,6 +395,8 @@
   <script>
     (function () {
       var root = document.documentElement;
+
+      /* 主题与圆角旋钮 */
       document.querySelectorAll('#theme-seg button').forEach(function (b) {
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-t');
@@ -398,6 +413,61 @@
           document.querySelectorAll('#radius-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         });
       });
+
+      /* 复制代码片段 */
+      var copyBtn = document.getElementById('copy-btn');
+      copyBtn.addEventListener('click', function () {
+        var text = document.getElementById('snippet').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { flash('已复制'); }, function () { flash('请手动复制'); });
+        } else { flash('请手动复制'); }
+      });
+      function flash(t) {
+        copyBtn.textContent = t;
+        setTimeout(function () { copyBtn.textContent = '复制'; }, 1400);
+      }
+
+      /* 首屏报名样板真实交互 */
+      var count = 18, max = 24;
+      var colors = ['#ffdb33', '#a8d8ff', '#7bed9f', '#ff90e8', '#c4a1ff'];
+      var form = document.getElementById('reg-form');
+      var input = document.getElementById('reg-email');
+      var msg = document.getElementById('reg-msg');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = input.value.trim();
+        if (!val || val.indexOf('@') < 1 || val.indexOf('.') === -1) {
+          input.setAttribute('aria-invalid', 'true');
+          msg.textContent = '邮箱格式不完整，请检查 @ 和域名后再提交。';
+          return;
+        }
+        if (count >= max) {
+          msg.textContent = '本场名额已满，我们会在有人取消时优先邮件通知你。';
+          return;
+        }
+        input.removeAttribute('aria-invalid');
+        count += 1;
+        document.getElementById('reg-count').textContent = String(count);
+        document.getElementById('reg-fill').style.width = (count / max * 100) + '%';
+        document.getElementById('reg-meter').setAttribute('aria-valuenow', String(count));
+        var p = document.createElement('span');
+        p.className = 'person';
+        var av = document.createElement('span');
+        av.className = 'avatar';
+        av.style.background = colors[count % colors.length];
+        av.textContent = val.charAt(0).toUpperCase();
+        p.appendChild(av);
+        p.appendChild(document.createTextNode(val.split('@')[0]));
+        document.getElementById('reg-people').appendChild(p);
+        msg.textContent = '报名成功！确认邮件已发送至 ' + val + '。';
+        input.value = '';
+      });
+
+      /* 窄屏双栏回退单列 */
+      var wrap = document.getElementById('token-grid-wrap');
+      function syncGrid() { wrap.style.gridTemplateColumns = window.innerWidth <= 940 ? '1fr' : '1fr 1fr'; }
+      window.addEventListener('resize', syncGrid);
+      syncGrid();
     })();
   </script>
 </body>

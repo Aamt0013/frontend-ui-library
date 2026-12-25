@@ -36,8 +36,8 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-heading);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 p { margin: 0; }
@@ -229,15 +229,14 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 2px 2px 0 0 var(--ink);
   font-size: var(--fs-xs);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -247,20 +246,20 @@ a { color: inherit; }
 .nb-badge--lime    { background: var(--candy-lime); }
 .nb-badge--violet  { background: var(--candy-violet); }
 .nb-badge--sky     { background: var(--candy-sky); }
-.nb-badge--ink     { background: var(--ink); color: #fff; box-shadow: 2px 2px 0 0 var(--main); }
+.nb-badge--ink     { background: var(--ink); color: #fff; }
 .nb-badge--flat    { box-shadow: none; }
+.nb-badge--shadow  { box-shadow: 2px 2px 0 0 var(--ink); }
 
-/* 贴纸（带倾角的小标签，只贴在边角，别满屏飞） */
+/* 贴纸：仅在刻意强调处少量使用，不遮挡正文与角标 */
 .nb-sticker {
   display: inline-block;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: var(--sh-sm);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: var(--fs-sm);
-  transform: rotate(-4deg);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
 }
 
 /* ---- 表单 INPUT ---------------------------------------------------------- */

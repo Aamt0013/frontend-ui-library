@@ -173,6 +173,14 @@ try {
   pinkMain === '#ff90e8' ? pass('主题切换 data-theme="pink" 生效', pinkMain) : fail('主题切换未生效', pinkMain);
   await cdp.eval(`document.querySelector('#theme-seg [data-t="yellow"]').click()`);
 
+  // 首屏活动报名样板真实提交测试
+  await cdp.eval(`(() => {
+    document.getElementById('reg-email').value = 'lin@example.com';
+    document.getElementById('reg-form').requestSubmit();
+  })()`);
+  const regCount = await cdp.eval(`document.getElementById('reg-count').textContent`);
+  regCount === '19' ? pass('首屏样板报名提交计数正确', '18 → 19 人') : fail('首屏报名计数异常', regCount);
+
   // 首页弹窗打开并截图
   await cdp.eval(`document.querySelector('[data-open-modal="home-modal"]').click()`);
   await sleep(200);
@@ -207,11 +215,17 @@ try {
   await checkPage(cdp, 'templates/candy-store/index.html', { shotName: 'store.png' });
   await cdp.eval(`document.querySelector('[data-add="海盐焦糖太妃"]').click(); document.querySelector('[data-add="海盐焦糖太妃"]').click(); document.querySelector('[data-add="海盐焦糖太妃"]').click();`);
   const cartTotal = await cdp.eval(`document.getElementById('cart-total').textContent`);
-  cartTotal === '¥96' ? pass('商店购物袋金额计算正确', cartTotal) : fail('购物袋金额异常', cartTotal);
+  cartTotal === '96' ? pass('商店购物袋金额计算正确', '¥' + cartTotal) : fail('购物袋金额异常', cartTotal);
   await cdp.eval(`document.getElementById('open-checkout-bottom').click()`);
   await sleep(150);
-  const freeShip = await cdp.eval(`document.getElementById('ck-body').textContent.includes('¥96')`);
-  freeShip ? pass('结算弹窗正确提示未满包邮并加运费（合计 ¥104）', await cdp.eval(`document.getElementById('ck-body').textContent`)) : fail('结算弹窗金额提示异常');
+  const freeShip = await cdp.eval(`document.getElementById('ck-body').textContent.includes('¥104')`);
+  freeShip ? pass('结算弹窗正确提示未满包邮并加运费（合计 ¥104）') : fail('结算弹窗金额提示异常', await cdp.eval(`document.getElementById('ck-body').textContent`));
+  // 测试加号增加数量达到包邮阈值（再加一份 ¥32 → ¥128 免运费）
+  await cdp.eval(`document.querySelector('[data-inc="海盐焦糖太妃"]').click()`);
+  const afterInc = await cdp.eval(`document.getElementById('ck-body').textContent`);
+  afterInc.includes('¥128') && afterInc.includes('免运费（已满 ¥99）')
+    ? pass('弹窗内加购增减联动与包邮阈值判断正确', '4 件 = ¥128 免运费')
+    : fail('弹窗数量联动异常', afterInc);
   await setViewport(cdp, 1440, 960);
   await cdp.send('Page.captureScreenshot', { format: 'png' }).then(({ data }) => {
     fs.writeFileSync(path.join(IMG_DIR, 'store-checkout.png'), Buffer.from(data, 'base64'));
