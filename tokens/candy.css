@@ -1,0 +1,200 @@
+/* ==========================================================================
+   糖果粗野主义 · 设计令牌
+   CANDY NEOBRUTALISM DESIGN TOKENS · v0.1
+   --------------------------------------------------------------------------
+   风格基准：neobrutalism.dev 糖果风
+   - 描边：2px 纯黑实线（重点容器可用 3px），不用灰边。
+   - 投影：0 模糊硬投影，统一右下 4px 4px；层级用位移量区分，不用模糊半径。
+   - 圆角：默认 5px 微圆角（令牌可调 0 / 5 / 8px），不用大圆角胶囊滥用。
+   - 颜色：浅色糖果底 + 纯白卡片 + 纯黑墨字；彩色按钮一律配黑字（对比度 ≥ 4.5:1）。
+   - 质感：平涂色块，不用色彩渐变、不用毛玻璃模糊（网点纸纹为硬边几何点，见 base.css）。
+
+   换主题：<html data-theme="yellow"> （yellow 默认 / blue / pink / lime / violet / coral）
+   调圆角：<html data-radius="5">      （0 / 5 / 8，单位 px）
+   ========================================================================== */
+
+:root {
+  /* ---- 墨 INK ---------------------------------------------------------- */
+  --ink: #000000;
+  --ink-soft: #27272a;
+  --ink-muted: #52525b;
+  --border: #000000;
+
+  /* ---- 底与面 SURFACE --------------------------------------------------- */
+  --bg: #e8f1ff;               /* 页面画布：淡冰蓝 */
+  --bg-alt: #f7f3ff;           /* 交替区块底 */
+  --surface: #ffffff;          /* 卡片与输入框 */
+  --surface-2: #f4f4f5;        /* 次级填充 */
+  --muted: #e9e9ee;
+  --muted-fg: #52525b;
+  --overlay: rgba(0, 0, 0, 0.55); /* 遮罩：纯平压暗，不加 blur */
+
+  /* ---- 主强调 MAIN（随 data-theme 切换） -------------------------------- */
+  --main: #ffdb33;             /* 信号黄 */
+  --main-hover: #ffcc00;
+  --main-fg: #000000;          /* 强调色上的文字色（永远优先黑字） */
+  --secondary: #000000;
+  --secondary-fg: #ffffff;
+  --accent: #fae583;
+  --accent-fg: #000000;
+  --ring: #000000;
+
+  /* ---- 功能色 STATUS（扁平糖果色，文字统一压黑） ------------------------ */
+  --info: #7cc4ff;
+  --info-fg: #000000;
+  --success: #7bed9f;
+  --success-fg: #000000;
+  --warning: #ffd43b;
+  --warning-fg: #000000;
+  --danger: #ff6b6b;
+  --danger-fg: #000000;
+  --danger-deep: #d00000;      /* 仅用于白底上的小字错误提示（对比度 5.9:1） */
+
+  /* ---- 装饰糖果色 CANDY PALETTE（插画 / 色带 / 贴纸点缀） ---------------- */
+  --candy-yellow: #ffdb33;
+  --candy-blue: #5294ff;
+  --candy-sky: #a8d8ff;
+  --candy-pink: #ff90e8;
+  --candy-blush: #ffa6f6;
+  --candy-lime: #aafc3d;
+  --candy-mint: #7bed9f;
+  --candy-violet: #c4a1ff;
+  --candy-coral: #ff6b6b;
+  --candy-orange: #ff965b;
+
+  /* ---- 描边 STROKE ------------------------------------------------------ */
+  --bw: 2px;
+  --bw-strong: 3px;
+
+  /* ---- 圆角 RADIUS ------------------------------------------------------ */
+  --radius: 5px;
+  --radius-sm: 3px;
+  --radius-lg: 8px;
+
+  /* ---- 硬投影 HARD SHADOW（0 模糊，右下 45°） ---------------------------- */
+  --sh-x: 4px;
+  --sh-y: 4px;
+  --sh-xs: 2px 2px 0 0 var(--ink);
+  --sh-sm: 3px 3px 0 0 var(--ink);
+  --sh: 4px 4px 0 0 var(--ink);
+  --sh-md: 6px 6px 0 0 var(--ink);
+  --sh-lg: 8px 8px 0 0 var(--ink);
+  --sh-xl: 12px 12px 0 0 var(--ink);
+  /* 反色投影：黑色块压彩色底时用彩色投影 */
+  --sh-main: 4px 4px 0 0 var(--main);
+
+  /* ---- 字族 TYPE -------------------------------------------------------- */
+  /* 展示标题：几何无衬线粗体；中文显式落无衬线，避免 Windows 回退宋体 */
+  --font-display: "Space Grotesk", "Archivo", "DM Sans", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Inter", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono",
+    "PingFang SC", "Microsoft YaHei", monospace;
+
+  --fw-base: 500;              /* neobrutalism 基准字重 500，比普通 400 更挺 */
+  --fw-heading: 700;
+
+  /* ---- 字阶 TYPE SCALE（信息性文字不小于 12px） -------------------------- */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-3xl: 44px;
+  --fs-4xl: 64px;
+
+  /* ---- 间距 SPACE（4pt 栅格） ------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ---- 动效 MOTION ------------------------------------------------------ */
+  --dur-fast: 100ms;
+  --dur: 160ms;
+  --dur-slow: 320ms;
+  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- 层级 Z-INDEX ----------------------------------------------------- */
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-overlay: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+/* ---- 主题色板：每一套都保证 main-fg 为纯黑且对比度 ≥ 4.5:1 ---------------- */
+[data-theme="blue"] {
+  --bg: #dcecff;
+  --bg-alt: #eef6ff;
+  --main: #5294ff;
+  --main-hover: #3d84f5;
+  --main-fg: #000000;
+  --accent: #ffd43b;
+  --accent-fg: #000000;
+  --sh-main: 4px 4px 0 0 #ffd43b;
+}
+
+[data-theme="pink"] {
+  --bg: #ffe6f7;
+  --bg-alt: #fff3fa;
+  --main: #ff90e8;
+  --main-hover: #ff7ae1;
+  --main-fg: #000000;
+  --accent: #aafc3d;
+  --accent-fg: #000000;
+  --sh-main: 4px 4px 0 0 #ff90e8;
+}
+
+[data-theme="lime"] {
+  --bg: #eeffd6;
+  --bg-alt: #f6ffe9;
+  --main: #aafc3d;
+  --main-hover: #97f819;
+  --main-fg: #000000;
+  --accent: #ff90e8;
+  --accent-fg: #000000;
+  --sh-main: 4px 4px 0 0 #aafc3d;
+}
+
+[data-theme="violet"] {
+  --bg: #f0e8ff;
+  --bg-alt: #f8f4ff;
+  --main: #c4a1ff;
+  --main-hover: #b18cff;
+  --main-fg: #000000;
+  --accent: #ffdb33;
+  --accent-fg: #000000;
+  --sh-main: 4px 4px 0 0 #c4a1ff;
+}
+
+[data-theme="coral"] {
+  --bg: #ffebe0;
+  --bg-alt: #fff4ee;
+  --main: #ff6b6b;
+  --main-hover: #ff5252;
+  --main-fg: #000000;
+  --accent: #7cc4ff;
+  --accent-fg: #000000;
+  --sh-main: 4px 4px 0 0 #ff6b6b;
+}
+
+/* ---- 圆角模式：<html data-radius="0"> 即切锐利派 ------------------------- */
+[data-radius="0"] {
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-lg: 0px;
+}
+
+[data-radius="8"] {
+  --radius: 8px;
+  --radius-sm: 5px;
+  --radius-lg: 12px;
+}

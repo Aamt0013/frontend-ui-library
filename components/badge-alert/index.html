@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>徽章与提示 Badge &amp; Alert · 糖果粗野主义组件</title>
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html"><span class="preview-logo">NB</span><span>徽章与提示 Badge &amp; Alert</span></a>
+    <nav class="preview-themes" aria-label="切换主题色">
+      <span>主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <span class="nb-badge nb-badge--violet">组件 04</span>
+      <h1 style="font-size:var(--fs-3xl);margin-top:12px;">徽章与提示 Badge &amp; Alert</h1>
+      <p style="margin-top:12px;max-width:62ch;color:var(--ink-soft);">徽章用 2px 偏移小投影，贴纸允许 ±4° 倾角制造手工感；提示条用 8px 左侧色条做强分类。</p>
+    </section>
+
+    <section class="preview-section">
+      <h2>1. 徽章 Badge</h2>
+      <div class="stage row">
+        <span class="nb-badge">默认白</span>
+        <span class="nb-badge nb-badge--main">主推标签</span>
+        <span class="nb-badge nb-badge--pink">限量发售</span>
+        <span class="nb-badge nb-badge--lime">有现货</span>
+        <span class="nb-badge nb-badge--violet">会员专享</span>
+        <span class="nb-badge nb-badge--sky">新品到店</span>
+        <span class="nb-badge nb-badge--ink">热卖 No.1</span>
+        <span class="nb-badge nb-badge--flat">无投影素签</span>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>2. 贴纸 Sticker（旋转点缀）</h2>
+      <div class="stage row" style="min-height:110px;">
+        <span class="nb-sticker" style="background:var(--candy-yellow)">第二件半价!</span>
+        <span class="nb-sticker" style="background:var(--candy-pink);transform:rotate(5deg)">NEW DROP</span>
+        <span class="nb-sticker" style="background:var(--candy-lime);transform:rotate(-7deg)">当日达</span>
+        <span class="nb-sticker" style="background:#fff;transform:rotate(3deg)">满 ¥99 包邮</span>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>3. 提示条 Alert</h2>
+      <div style="display:grid;gap:20px;max-width:820px;">
+        <div class="nb-alert nb-alert--info" role="status">
+          <div class="nb-alert__icon">i</div>
+          <div><div class="nb-alert__title">系统维护通知</div><div>今晚 23:00 – 23:30 进行仓库盘点，期间下单会在次日优先发出。</div></div>
+        </div>
+        <div class="nb-alert nb-alert--success" role="status">
+          <div class="nb-alert__icon">✓</div>
+          <div><div class="nb-alert__title">优惠券已放入券包</div><div>满 99 减 20 元券已生效，结算时自动抵扣。</div></div>
+        </div>
+        <div class="nb-alert nb-alert--warning" role="alert">
+          <div class="nb-alert__icon">!</div>
+          <div><div class="nb-alert__title">库存仅剩 6 件</div><div>当前商品即将售罄，加入购物车后为你保留 15 分钟。</div></div>
+        </div>
+        <div class="nb-alert nb-alert--danger" role="alert">
+          <div class="nb-alert__icon">×</div>
+          <div><div class="nb-alert__title">支付未完成</div><div>银行卡余额不足，未产生扣款。请更换支付方式后重试。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>4. 跑马灯横幅 Marquee</h2>
+      <div class="nb-marquee">
+        <div class="nb-marquee__track" aria-hidden="true">
+          <span>全场满 ¥99 包邮 ★ 本周新品第 2 件半价 ★ 会员积分双倍 ★ 纯手工粗野主义排版 ★ 满 ¥199 赠限定贴纸 ★</span>
+          <span>全场满 ¥99 包邮 ★ 本周新品第 2 件半价 ★ 会员积分双倍 ★ 纯手工粗野主义排版 ★ 满 ¥199 赠限定贴纸 ★</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_shared/preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>按钮 Button · 糖果粗野主义组件</title>
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html">
+      <span class="preview-logo">NB</span>
+      <span>按钮 Button</span>
+    </a>
+    <nav class="preview-themes" aria-label="切换主题色">
+      <span>主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <span class="nb-badge nb-badge--pink">组件 01</span>
+      <h1 style="font-size:var(--fs-3xl);margin-top:12px;">按钮 Button</h1>
+      <p style="margin-top:12px;max-width:62ch;color:var(--ink-soft);">
+        2px 纯黑描边 + 4px 硬投影 + 5px 圆角。所有彩色按钮统一压黑字；提供三种经过开源库验证的交互反馈范式，同一页面内只选一种作为主按钮手感。
+      </p>
+    </section>
+
+    <section class="preview-section">
+      <h2>1. 色彩变体（默认手感：按下吃影）</h2>
+      <div class="stage row">
+        <button class="nb-btn nb-btn--primary">立即购买</button>
+        <button class="nb-btn nb-btn--neutral">加入收藏</button>
+        <button class="nb-btn nb-btn--accent">领取券包</button>
+        <button class="nb-btn nb-btn--ink">深色主推</button>
+        <button class="nb-btn nb-btn--danger">删除订单</button>
+        <button class="nb-btn nb-btn--neutral" disabled>已售罄</button>
+      </div>
+      <pre class="preview-code">&lt;button class="nb-btn nb-btn--primary"&gt;立即购买&lt;/button&gt;
+&lt;button class="nb-btn nb-btn--neutral"&gt;加入收藏&lt;/button&gt;</pre>
+    </section>
+
+    <section class="preview-section">
+      <h2>2. 三种交互反馈范式（把鼠标放上去或点下去试试）</h2>
+      <div class="grid-3">
+        <div class="nb-card">
+          <div class="nb-card__header" style="background:var(--candy-sky)">
+            <div class="nb-card__title">A · 按压下沉（默认）</div>
+            <div class="nb-card__desc" style="color:var(--ink)">:active 时位移到投影处、影子归零。像按下一颗实体键。</div>
+          </div>
+          <div class="nb-card__body row">
+            <button class="nb-btn">按住我试试</button>
+          </div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card__header" style="background:var(--candy-pink)">
+            <div class="nb-card__title">B · 悬停吃影</div>
+            <div class="nb-card__desc" style="color:var(--ink)">ekmas 默认：hover 即往右下吃掉投影，适合密集工具台。</div>
+          </div>
+          <div class="nb-card__body row">
+            <button class="nb-btn nb-btn--press-hover nb-btn--accent">鼠标移上来</button>
+          </div>
+        </div>
+        <div class="nb-card">
+          <div class="nb-card__header" style="background:var(--candy-lime)">
+            <div class="nb-card__title">C · 反向生长</div>
+            <div class="nb-card__desc" style="color:var(--ink)">ekmas reverse：静止平贴，hover 往左上浮起并长出投影。</div>
+          </div>
+          <div class="nb-card__body row">
+            <button class="nb-btn nb-btn--reverse">鼠标移上来</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>3. 尺寸与图标</h2>
+      <div class="stage row">
+        <button class="nb-btn nb-btn--sm">小号 36px</button>
+        <button class="nb-btn">标准 44px</button>
+        <button class="nb-btn nb-btn--lg">
+          大号 54px
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="nb-btn nb-btn--icon nb-btn--neutral" aria-label="收藏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_shared/preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# 依赖与构建产物（本库零依赖，仅防止误提交）
+node_modules/
+dist/
+build/
+*.log
+
+# 截图自检的临时输出（README 展示图放 docs/images/）
+preview/*.png
+preview/*.jpg
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 本地工具状态
+.workbuddy/
+*.miora
+.env
+.env.local

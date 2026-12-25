@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卡片 Card · 糖果粗野主义组件</title>
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+  <style>
+    .price { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; }
+    .plan-card .nb-card__header { text-align: left; }
+    .plan-feature { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: var(--fs-sm); }
+    .plan-feature li { display: flex; gap: 8px; align-items: center; }
+    .plan-feature li::before { content: "✓"; font-weight: 700; display: inline-grid; place-items: center; width: 20px; height: 20px; background: var(--main); border: 1.5px solid #000; border-radius: 4px; font-size: 12px; }
+    .plan-card--hot { box-shadow: var(--sh-lg); outline: 3px solid var(--ink); outline-offset: -6px; }
+  </style>
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html"><span class="preview-logo">NB</span><span>卡片 Card</span></a>
+    <nav class="preview-themes" aria-label="切换主题色">
+      <span>主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <span class="nb-badge nb-badge--sky">组件 02</span>
+      <h1 style="font-size:var(--fs-3xl);margin-top:12px;">卡片 Card</h1>
+      <p style="margin-top:12px;max-width:62ch;color:var(--ink-soft);">
+        头部与底栏用 2px 实线切分，和外部描边同源。糖果色只用在色头卡、角标或主推款上，白底卡片保持呼吸感。
+      </p>
+    </section>
+
+    <section class="preview-section">
+      <h2>1. 三种基础形态</h2>
+      <div class="grid-3">
+        <article class="nb-card">
+          <div class="nb-card__header">
+            <div class="nb-card__title">白卡标准版</div>
+            <div class="nb-card__desc">适合大多数列表与表单容器</div>
+          </div>
+          <div class="nb-card__body">干净的白底承载密集信息，4px 投影让它浮在淡彩画布上。</div>
+          <div class="nb-card__footer"><button class="nb-btn nb-btn--sm">查看详情</button></div>
+        </article>
+
+        <article class="nb-card nb-card--tint">
+          <div class="nb-card__header">
+            <div class="nb-card__title">糖果色头卡</div>
+            <div class="nb-card__desc">主题色铺头，一眼识别分组</div>
+          </div>
+          <div class="nb-card__body">色头跟随 <code>--main</code> 自动换色，适合分类货架或步骤卡片。</div>
+          <div class="nb-card__footer"><button class="nb-btn nb-btn--sm nb-btn--neutral">选这个</button></div>
+        </article>
+
+        <article class="nb-card nb-card--flat nb-card--lift" style="background:var(--candy-pink)">
+          <div class="nb-card__header">
+            <div class="nb-card__title">满色可点卡 · 悬停浮起</div>
+            <div class="nb-card__desc" style="color:var(--ink)">hover 往左上 -2px 并放大投影</div>
+          </div>
+          <div class="nb-card__body">满铺糖果色适合少量入口卡；一页不要超过 2～3 张满色卡。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>2. 组合实战：定价方案卡</h2>
+      <div class="grid-3">
+        <article class="nb-card plan-card">
+          <div class="nb-card__header">
+            <span class="nb-badge">个人体验</span>
+            <div class="price" style="margin-top:12px;">¥0<span style="font-size:14px;font-family:var(--font-sans);font-weight:500;"> / 月</span></div>
+          </div>
+          <div class="nb-card__body">
+            <ul class="plan-feature">
+              <li>3 个项目</li>
+              <li>基础组件模板</li>
+              <li>社区支持</li>
+            </ul>
+          </div>
+          <div class="nb-card__footer"><button class="nb-btn nb-btn--neutral" style="width:100%">免费开始</button></div>
+        </article>
+
+        <article class="nb-card plan-card plan-card--hot">
+          <div class="nb-card__header" style="background:var(--main);color:var(--main-fg)">
+            <span class="nb-badge nb-badge--ink">最受欢迎</span>
+            <div class="price" style="margin-top:12px;">¥49<span style="font-size:14px;font-family:var(--font-sans);font-weight:500;"> / 月</span></div>
+          </div>
+          <div class="nb-card__body">
+            <ul class="plan-feature">
+              <li>无限项目</li>
+              <li>全部组件与页面模板</li>
+              <li>Figma 源文件同步</li>
+              <li>优先工单支持</li>
+            </ul>
+          </div>
+          <div class="nb-card__footer"><button class="nb-btn nb-btn--primary" style="width:100%">立即升级</button></div>
+        </article>
+
+        <article class="nb-card plan-card">
+          <div class="nb-card__header" style="background:var(--candy-sky)">
+            <span class="nb-badge">团队协作</span>
+            <div class="price" style="margin-top:12px;">¥199<span style="font-size:14px;font-family:var(--font-sans);font-weight:500;"> / 月</span></div>
+          </div>
+          <div class="nb-card__body">
+            <ul class="plan-feature">
+              <li>最多 30 个席位</li>
+              <li>私有组件库托管</li>
+              <li>SSO 单点登录</li>
+            </ul>
+          </div>
+          <div class="nb-card__footer"><button class="nb-btn nb-btn--neutral" style="width:100%">联系销售</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_shared/preview.js"></script>
+</body>
+</html>

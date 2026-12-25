@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表单输入 Input &amp; Form · 糖果粗野主义组件</title>
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+  <style>
+    .input-group { display: flex; align-items: stretch; }
+    .input-group .nb-input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .input-group__btn { border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none; }
+    .input-group__btn:active { transform: none; box-shadow: inset 3px 3px 0 var(--ink); }
+    .radio-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .radio-card { position: relative; display: block; cursor: pointer; }
+    .radio-card input { position: absolute; opacity: 0; }
+    .radio-card span {
+      display: block; padding: 12px 14px; border: var(--bw) solid var(--border);
+      border-radius: var(--radius); background: var(--surface); font-weight: 700; font-size: var(--fs-sm);
+      transition: background-color var(--dur-fast), box-shadow var(--dur-fast);
+    }
+    .radio-card input:checked + span { background: var(--main); box-shadow: var(--sh); }
+    .radio-card input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html"><span class="preview-logo">NB</span><span>表单输入 Form</span></a>
+    <nav class="preview-themes" aria-label="切换主题色">
+      <span>主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <span class="nb-badge nb-badge--lime">组件 03</span>
+      <h1 style="font-size:var(--fs-3xl);margin-top:12px;">表单输入 Input &amp; Form</h1>
+      <p style="margin-top:12px;max-width:62ch;color:var(--ink-soft);">
+        输入框保持白底黑边，聚焦时投影放大并轻微浮起；错误提示用深红文字压白底，保证对比度。
+      </p>
+    </section>
+
+    <section class="preview-section">
+      <h2>1. 状态全家福</h2>
+      <div class="nb-card" style="max-width:640px;">
+        <div class="nb-card__body" style="display:grid;gap:20px;">
+          <div class="nb-field">
+            <label class="nb-label" for="f-name">店铺名称<span class="nb-req">*</span></label>
+            <input class="nb-input" id="f-name" placeholder="例如：星期六便利店" />
+            <span class="nb-help">将展示在店铺首页顶部，2～20 个字。</span>
+          </div>
+          <div class="nb-field">
+            <label class="nb-label" for="f-mail">邮箱地址</label>
+            <input class="nb-input" id="f-mail" value="hello@candy" aria-invalid="true" aria-describedby="f-mail-err" />
+            <span class="nb-error" id="f-mail-err">邮箱格式不完整，请补上 @ 后面的域名。</span>
+          </div>
+          <div class="nb-field">
+            <label class="nb-label" for="f-city">发货城市</label>
+            <select class="nb-select" id="f-city">
+              <option>上海</option><option>北京</option><option>成都</option><option>杭州</option>
+            </select>
+          </div>
+          <div class="nb-field">
+            <label class="nb-label" for="f-note">备注留言</label>
+            <textarea class="nb-textarea" id="f-note" placeholder="告诉买家一些包装上的小心思……"></textarea>
+          </div>
+          <div class="nb-field">
+            <label class="nb-label" for="f-dis">禁用状态</label>
+            <input class="nb-input" id="f-dis" value="认证后不可修改" disabled />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2>2. 组合输入框与选择卡</h2>
+      <div class="grid-2">
+        <div class="nb-card">
+          <div class="nb-card__header"><div class="nb-card__title">订阅补货提醒</div></div>
+          <div class="nb-card__body" style="display:grid;gap:16px;">
+            <div class="nb-field">
+              <label class="nb-label" for="f-sub">手机号</label>
+              <div class="input-group">
+                <input class="nb-input" id="f-sub" placeholder="138 0000 0000" />
+                <button class="nb-btn nb-btn--primary input-group__btn">提醒我</button>
+              </div>
+            </div>
+            <p class="nb-help">仅限到货通知，不发送营销短信。输入框与按钮共享一条 2px 外轮廓，中间不留缝。</p>
+          </div>
+        </div>
+
+        <div class="nb-card">
+          <div class="nb-card__header"><div class="nb-card__title">选择套餐规格</div></div>
+          <div class="nb-card__body">
+            <div class="radio-cards">
+              <label class="radio-card"><input type="radio" name="plan" checked /><span>标准装<br /><small style="font-weight:500;color:var(--ink-muted)">12 枚 / 盒</small></span></label>
+              <label class="radio-card"><input type="radio" name="plan" /><span>家庭装<br /><small style="font-weight:500;color:var(--ink-muted)">36 枚 / 箱</small></span></label>
+              <label class="radio-card"><input type="radio" name="plan" /><span>囤货装<br /><small style="font-weight:500;color:var(--ink-muted)">72 枚 / 箱</small></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_shared/preview.js"></script>
+</body>
+</html>

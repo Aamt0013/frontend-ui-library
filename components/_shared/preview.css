@@ -1,0 +1,108 @@
+/* ==========================================================================
+   组件预览页外壳（仅用于展示组件，不属于组件本体样式）
+   ========================================================================== */
+
+.preview-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: var(--bw) solid var(--border);
+}
+
+.preview-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  text-decoration: none;
+}
+
+.preview-logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--main);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 14px;
+}
+
+.preview-themes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.preview-themes span { font-size: var(--fs-xs); font-weight: 700; margin-right: 4px; }
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+.swatch[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.preview-head {
+  padding: var(--sp-7) 0 var(--sp-6);
+}
+
+.preview-code {
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  background: #18181b;
+  color: #f4f4f5;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  box-shadow: var(--sh-xs);
+}
+
+.preview-section {
+  padding: var(--sp-5) 0;
+}
+
+.preview-section h2 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-4);
+}
+
+.stage {
+  padding: var(--sp-6);
+  border: var(--bw) dashed var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--stage-bg, var(--bg));
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-5);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--sp-5);
+}

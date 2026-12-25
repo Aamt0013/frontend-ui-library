@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹窗与标签页 Modal &amp; Tabs · 糖果粗野主义组件</title>
+  <link rel="stylesheet" href="../../tokens/candy.css" />
+  <link rel="stylesheet" href="../../styles/base.css" />
+  <link rel="stylesheet" href="../_shared/preview.css" />
+</head>
+<body>
+  <header class="preview-top">
+    <a class="preview-brand" href="../../index.html"><span class="preview-logo">NB</span><span>弹窗与标签页 Modal &amp; Tabs</span></a>
+    <nav class="preview-themes" aria-label="切换主题色">
+      <span>主题色</span>
+      <button class="swatch" data-set-theme="yellow" style="background:#ffdb33" aria-label="信号黄" aria-pressed="true"></button>
+      <button class="swatch" data-set-theme="blue" style="background:#5294ff" aria-label="钴蓝" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="pink" style="background:#ff90e8" aria-label="泡泡粉" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="lime" style="background:#aafc3d" aria-label="青柠绿" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="violet" style="background:#c4a1ff" aria-label="香芋紫" aria-pressed="false"></button>
+      <button class="swatch" data-set-theme="coral" style="background:#ff6b6b" aria-label="珊瑚红" aria-pressed="false"></button>
+    </nav>
+  </header>
+
+  <main class="nb-container">
+    <section class="preview-head">
+      <span class="nb-badge nb-badge--main">组件 05</span>
+      <h1 style="font-size:var(--fs-3xl);margin-top:12px;">弹窗与标签页 Modal &amp; Tabs</h1>
+      <p style="margin-top:12px;max-width:62ch;color:var(--ink-soft);">
+        弹窗直接用原生 <code>&lt;dialog&gt;</code>：自带 Esc 关闭、焦点圈定与焦点归还，遮罩纯黑半透明、不做毛玻璃模糊。
+      </p>
+    </section>
+
+    <section class="preview-section">
+      <h2>1. 弹窗 Modal（点击按钮打开，按 Esc 或点遮罩关闭）</h2>
+      <div class="stage row">
+        <button class="nb-btn nb-btn--primary" data-open-modal="demo-confirm">打开确认弹窗</button>
+        <button class="nb-btn nb-btn--accent" data-open-modal="demo-danger">打开删除确认</button>
+      </div>
+      <pre class="preview-code">const dlg = document.getElementById('my-modal');
+dlg.showModal();   // 打开（Esc 自动关闭并把焦点还给触发按钮）
+dlg.close();       // 关闭</pre>
+    </section>
+
+    <section class="preview-section">
+      <h2>2. 标签页 Tabs（支持 ← → 方向键切换）</h2>
+      <div class="nb-card" style="max-width:760px;">
+        <div class="nb-card__body" style="padding-bottom:0;">
+          <div class="nb-tablist" role="tablist" aria-label="商品信息" data-tabgroup>
+            <button class="nb-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">规格参数</button>
+            <button class="nb-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">买家评价</button>
+            <button class="nb-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">配送说明</button>
+          </div>
+        </div>
+        <div class="nb-card__body">
+          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <p style="font-size:var(--fs-sm);">材质：300g 加厚艺术纸 · 工艺：专色丝网印刷 · 尺寸：A4（210 × 297mm）。三张为一组，附带透明OPP保护袋。</p>
+          </div>
+          <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <p style="font-size:var(--fs-sm);">4.9 分（1,284 条评价）：纸张很厚实，颜色和屏幕上看几乎没有色差，贴纸质感绝了。</p>
+          </div>
+          <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <p style="font-size:var(--fs-sm);">默认顺丰陆运，16:00 前付款当天发出；偏远地区与港澳台预计增加 2–3 天时效。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="nb-modal" id="demo-confirm" aria-labelledby="m1-title">
+    <div class="nb-modal__head">
+      <h3 class="nb-modal__title" id="m1-title">加入月度补给盒？</h3>
+      <button class="nb-icon-btn" data-close-modal aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="nb-modal__body">
+      <p>每月 1 号自动配送一盒当季精选零食（12 款），首盒立减 ¥15。随时可以跳过或取消，不收违约金。</p>
+    </div>
+    <div class="nb-modal__foot">
+      <button class="nb-btn nb-btn--neutral" data-close-modal>再想想</button>
+      <button class="nb-btn nb-btn--primary" data-close-modal>确认订阅</button>
+    </div>
+  </dialog>
+
+  <dialog class="nb-modal" id="demo-danger" aria-labelledby="m2-title">
+    <div class="nb-modal__head" style="background:var(--danger);color:#000;">
+      <h3 class="nb-modal__title" id="m2-title">删除草稿「春季海报」？</h3>
+      <button class="nb-icon-btn" data-close-modal aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="nb-modal__body">
+      <p>删除后将无法恢复，已导出的 PNG 文件不受影响。</p>
+    </div>
+    <div class="nb-modal__foot">
+      <button class="nb-btn nb-btn--neutral" data-close-modal>保留草稿</button>
+      <button class="nb-btn nb-btn--danger" data-close-modal>确认删除</button>
+    </div>
+  </dialog>
+
+  <script src="../_shared/preview.js"></script>
+</body>
+</html>
