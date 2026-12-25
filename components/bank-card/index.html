@@ -31,23 +31,6 @@
     .demo-number-chip { cursor: pointer; background: #fff; transition: background-color var(--dur-fast); }
     .demo-number-chip:hover { background: var(--main); }
 
-    .metal-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 32px;
-      padding: 28px 32px;
-      border: 2.5px solid #000;
-      border-radius: var(--radius);
-      background-color: #262932;
-      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px);
-      box-shadow: var(--sh);
-    }
-    .metal-cell { display: grid; gap: 14px; justify-items: center; align-content: start; }
-    .metal-cell__meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .metal-cell__actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    @media (max-width: 840px) {
-      .metal-grid { padding: 18px 14px; grid-template-columns: minmax(0, 1fr); }
-    }
   </style>
 </head>
 <body>
@@ -79,7 +62,6 @@
         所有卡号均为本地生成的演示号码，请勿输入真实银行卡信息。
       </p>
       <div class="row" style="margin-top:20px;gap:12px;">
-        <a class="nb-btn nb-btn--primary" href="#metal-cards">深色金属卡</a>
         <a class="nb-btn nb-btn--neutral" href="#wallet-demo">交互卡包</a>
         <a class="nb-btn nb-btn--neutral" href="#cashier-demo">收银台选卡</a>
         <a class="nb-btn nb-btn--neutral" href="#bind-demo">绑卡表单</a>
@@ -188,176 +170,29 @@
       </div>
     </section>
 
-    <!-- 02 深色金属卡面 -->
-    <section class="preview-section" id="metal-cards">
-      <h2>2. 深色金属质感卡面（CNC 拉丝 · 硬切倒角 · 激光蚀刻字）</h2>
-      <p style="margin:-4px 0 16px;color:var(--ink-soft);font-size:14px;line-height:1.7;">
-        保留 2.5px 黑描边与 4px 零模糊硬投影，卡面肌理只用 0 模糊的拉丝硬丝、斜切抛光反光色带与 inset 倒角棱线，字用激光蚀刻切痕——是金属卡实物，不是柔光玻璃。纯 CSS 实现，无外部图片，四张卡均可翻转、冻结。
+    <!-- 02 卡面皮肤：糖果平涂 + 深色金属 -->
+    <section class="preview-section" id="skins">
+      <h2>2. 卡面皮肤：7 款糖果平涂 + 4 款深色金属</h2>
+      <div class="row" style="gap:10px;margin-bottom:10px;">
+        <span style="background:#ffdb33;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">信号黄</span>
+        <span style="background:#a8d8ff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">冰川蓝</span>
+        <span style="background:#ff90e8;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">泡泡粉</span>
+        <span style="background:#aafc3d;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">青柠绿</span>
+        <span style="background:#7bed9f;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">薄荷绿</span>
+        <span style="background:#fffdf7;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">象牙纸</span>
+        <span style="background:#1c1c1f;color:#fff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">曜石黑</span>
+      </div>
+      <div class="row" style="gap:10px;">
+        <span class="nb-bcard-face--metal nb-bcard-face--titanium" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">钛灰</span>
+        <span class="nb-bcard-face--metal nb-bcard-face--onyx" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">曜石黑金</span>
+        <span class="nb-bcard-face--metal nb-bcard-face--steelblue" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">冷蓝精钢</span>
+        <span class="nb-bcard-face--metal nb-bcard-face--bronze" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">古铜</span>
+      </div>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--ink-muted);line-height:1.7;">
+        平涂皮肤黑字优先；金属皮肤需叠加 <code class="nb-mark">nb-bcard-face--metal</code> 与对应类名（titanium / onyx / steelblue / bronze），拉丝与倒角全部零模糊，文字对比度 ≥ 4.5:1。点击下方绑卡表单的皮肤按钮可实时换肤。
       </p>
-      <div class="metal-grid">
-        <!-- 钛灰钛银 -->
-        <div class="metal-cell">
-          <div class="metal-cell__meta">
-            <span class="nb-badge" style="background:#fff;">钛灰钛银 titanium</span>
-            <span class="nb-badge nb-badge--sky">银铂芯片</span>
-          </div>
-          <div class="nb-bcard-wrap" id="metal-titanium">
-            <div class="nb-bcard-inner">
-              <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--metal nb-bcard-face--titanium">
-                <div>
-                  <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">远</span><span class="nb-bcard-bank-name">远山银行</span></span><span class="nb-bcard-tier">TITANIUM</span></div>
-                  <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
-                </div>
-                <div class="nb-bcard-number">4111 8000 9630 7419</div>
-                <div class="nb-bcard-bottom">
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">持卡人</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">12/28</div></div>
-                  <div class="nb-bcard-brand" data-brand="visa"></div>
-                </div>
-              </div>
-              <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--metal nb-bcard-face--titanium" aria-hidden="true">
-                <div class="nb-bcard-magstripe"></div>
-                <div class="nb-bcard-sign-strip"><div class="nb-bcard-sign"><svg viewBox="0 0 112 24" fill="none" aria-hidden="true"><path d="M14 17.5 C7 17, 7.5 5.5, 14 4.5 C20 3.6, 19.5 15, 13.5 16.5 C17 13, 21 10.5, 23.5 12 C25.5 13.2, 24 16, 27 14.5 C30 13, 31 10, 33.5 11 C35.8 11.8, 34.5 15.5, 38 14.5 C42 13.4, 43 7.5, 46.5 8 C50 8.5, 47 15, 51 14.5 C55 14, 57 11, 60 12 C62.5 12.8, 62 15, 66 14 C70 13, 74 10.5, 79 11.5 C84 12.5, 90 11, 103 8.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="nb-bcard-cvv-box"><span>512</span></div></div>
-                <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
-                <div class="nb-bcard-back-foot"><span>远山银行</span><span>Visa</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="metal-cell__actions">
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="metal-titanium" type="button">翻转</button>
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="metal-titanium" type="button">冻结</button>
-            <button class="nb-btn nb-btn--sm nb-btn--primary" data-try-skin="titanium" type="button">在绑卡表单试用</button>
-          </div>
-        </div>
-
-        <!-- 曜石黑金 -->
-        <div class="metal-cell">
-          <div class="metal-cell__meta">
-            <span class="nb-badge" style="background:#fff;">曜石黑金 onyx</span>
-            <span class="nb-badge" style="background:#ffdb33;">香槟金蚀刻</span>
-          </div>
-          <div class="nb-bcard-wrap" id="metal-onyx">
-            <div class="nb-bcard-inner">
-              <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--metal nb-bcard-face--onyx">
-                <div>
-                  <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">海</span><span class="nb-bcard-bank-name">海岬银行</span></span><span class="nb-bcard-tier">黑金私享</span></div>
-                  <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
-                </div>
-                <div class="nb-bcard-number">5555 4444 9630 7412</div>
-                <div class="nb-bcard-bottom">
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">持卡人</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">04/30</div></div>
-                  <div class="nb-bcard-brand" data-brand="mastercard"></div>
-                </div>
-              </div>
-              <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--metal nb-bcard-face--onyx" aria-hidden="true">
-                <div class="nb-bcard-magstripe"></div>
-                <div class="nb-bcard-sign-strip"><div class="nb-bcard-sign"><svg viewBox="0 0 112 24" fill="none" aria-hidden="true"><path d="M14 17.5 C7 17, 7.5 5.5, 14 4.5 C20 3.6, 19.5 15, 13.5 16.5 C17 13, 21 10.5, 23.5 12 C25.5 13.2, 24 16, 27 14.5 C30 13, 31 10, 33.5 11 C35.8 11.8, 34.5 15.5, 38 14.5 C42 13.4, 43 7.5, 46.5 8 C50 8.5, 47 15, 51 14.5 C55 14, 57 11, 60 12 C62.5 12.8, 62 15, 66 14 C70 13, 74 10.5, 79 11.5 C84 12.5, 90 11, 103 8.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="nb-bcard-cvv-box"><span>904</span></div></div>
-                <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
-                <div class="nb-bcard-back-foot"><span>海岬银行</span><span>Mastercard</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="metal-cell__actions">
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="metal-onyx" type="button">翻转</button>
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="metal-onyx" type="button">冻结</button>
-            <button class="nb-btn nb-btn--sm nb-btn--primary" data-try-skin="onyx" type="button">在绑卡表单试用</button>
-          </div>
-        </div>
-
-        <!-- 冷蓝精钢 -->
-        <div class="metal-cell">
-          <div class="metal-cell__meta">
-            <span class="nb-badge" style="background:#fff;">冷蓝精钢 steelblue</span>
-            <span class="nb-badge nb-badge--sky">拉丝蓝钢</span>
-          </div>
-          <div class="nb-bcard-wrap" id="metal-steelblue">
-            <div class="nb-bcard-inner">
-              <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--metal nb-bcard-face--steelblue">
-                <div>
-                  <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">星</span><span class="nb-bcard-bank-name">星川银行</span></span><span class="nb-bcard-tier">全币种钢卡</span></div>
-                  <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
-                </div>
-                <div class="nb-bcard-number">6228 4800 9630 7415</div>
-                <div class="nb-bcard-bottom">
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">持卡人</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">09/29</div></div>
-                  <div class="nb-bcard-brand" data-brand="unionpay"></div>
-                </div>
-              </div>
-              <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--metal nb-bcard-face--steelblue" aria-hidden="true">
-                <div class="nb-bcard-magstripe"></div>
-                <div class="nb-bcard-sign-strip"><div class="nb-bcard-sign"><svg viewBox="0 0 112 24" fill="none" aria-hidden="true"><path d="M14 17.5 C7 17, 7.5 5.5, 14 4.5 C20 3.6, 19.5 15, 13.5 16.5 C17 13, 21 10.5, 23.5 12 C25.5 13.2, 24 16, 27 14.5 C30 13, 31 10, 33.5 11 C35.8 11.8, 34.5 15.5, 38 14.5 C42 13.4, 43 7.5, 46.5 8 C50 8.5, 47 15, 51 14.5 C55 14, 57 11, 60 12 C62.5 12.8, 62 15, 66 14 C70 13, 74 10.5, 79 11.5 C84 12.5, 90 11, 103 8.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="nb-bcard-cvv-box"><span>368</span></div></div>
-                <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
-                <div class="nb-bcard-back-foot"><span>星川银行</span><span>银联 UnionPay</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="metal-cell__actions">
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="metal-steelblue" type="button">翻转</button>
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="metal-steelblue" type="button">冻结</button>
-            <button class="nb-btn nb-btn--sm nb-btn--primary" data-try-skin="steelblue" type="button">在绑卡表单试用</button>
-          </div>
-        </div>
-
-        <!-- 古铜黄铜 -->
-        <div class="metal-cell">
-          <div class="metal-cell__meta">
-            <span class="nb-badge" style="background:#fff;">古铜黄铜 bronze</span>
-            <span class="nb-badge" style="background:#ffdb33;">暖金芯片</span>
-          </div>
-          <div class="nb-bcard-wrap" id="metal-bronze">
-            <div class="nb-bcard-inner">
-              <div class="nb-bcard-face nb-bcard-face--front nb-bcard-face--metal nb-bcard-face--bronze">
-                <div>
-                  <div class="nb-bcard-top"><span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">岭</span><span class="nb-bcard-bank-name">南岭银行</span></span><span class="nb-bcard-tier">传承金卡</span></div>
-                  <div class="nb-bcard-chip-row"><span class="nb-bcard-chip" data-chip></span><svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="非接触支付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg></div>
-                </div>
-                <div class="nb-bcard-number">6217 0038 9630 7410</div>
-                <div class="nb-bcard-bottom">
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">持卡人</span><div class="nb-bcard-holder">LIN XIAOMAN</div></div>
-                  <div class="nb-bcard-col"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry">06/31</div></div>
-                  <div class="nb-bcard-brand" data-brand="unionpay"></div>
-                </div>
-              </div>
-              <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--metal nb-bcard-face--bronze" aria-hidden="true">
-                <div class="nb-bcard-magstripe"></div>
-                <div class="nb-bcard-sign-strip"><div class="nb-bcard-sign"><svg viewBox="0 0 112 24" fill="none" aria-hidden="true"><path d="M14 17.5 C7 17, 7.5 5.5, 14 4.5 C20 3.6, 19.5 15, 13.5 16.5 C17 13, 21 10.5, 23.5 12 C25.5 13.2, 24 16, 27 14.5 C30 13, 31 10, 33.5 11 C35.8 11.8, 34.5 15.5, 38 14.5 C42 13.4, 43 7.5, 46.5 8 C50 8.5, 47 15, 51 14.5 C55 14, 57 11, 60 12 C62.5 12.8, 62 15, 66 14 C70 13, 74 10.5, 79 11.5 C84 12.5, 90 11, 103 8.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="nb-bcard-cvv-box"><span>216</span></div></div>
-                <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
-                <div class="nb-bcard-back-foot"><span>南岭银行</span><span>银联 UnionPay</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="metal-cell__actions">
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-flip-target="metal-bronze" type="button">翻转</button>
-            <button class="nb-btn nb-btn--sm nb-btn--neutral" data-freeze-toggle="metal-bronze" type="button">冻结</button>
-            <button class="nb-btn nb-btn--sm nb-btn--primary" data-try-skin="bronze" type="button">在绑卡表单试用</button>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- 03 卡面皮肤色板 -->
-    <section class="preview-section">
-      <h2>3. 卡面皮肤色板</h2>
-      <p style="margin:-4px 0 12px;font-size:13px;color:var(--ink-soft);font-weight:600;">糖果平涂（平涂色 · 黑字优先）</p>
-      <div class="row" style="gap:14px;margin-bottom:16px;">
-        <span style="background:#ffdb33;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">信号黄 yellow</span>
-        <span style="background:#a8d8ff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">冰川蓝 ice</span>
-        <span style="background:#ff90e8;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">泡泡粉 pink</span>
-        <span style="background:#aafc3d;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">青柠绿 lime</span>
-        <span style="background:#7bed9f;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">薄荷绿 mint</span>
-        <span style="background:#fffdf7;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">象牙纸 paper</span>
-        <span style="background:#1c1c1f;color:#fff;border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">曜石黑 ink</span>
-      </div>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-soft);font-weight:600;">深色金属（需叠加 nb-bcard-face--metal + 对应金属类名）</p>
-      <div class="row" style="gap:14px;">
-        <span class="nb-bcard-face--metal nb-bcard-face--titanium" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">钛灰 titanium</span>
-        <span class="nb-bcard-face--metal nb-bcard-face--onyx" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">曜石黑金 onyx</span>
-        <span class="nb-bcard-face--metal nb-bcard-face--steelblue" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">冷蓝精钢 steelblue</span>
-        <span class="nb-bcard-face--metal nb-bcard-face--bronze" style="border:2px solid #000;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:700;">古铜 bronze</span>
-      </div>
-    </section>
 
     <!-- 03 交互卡包 -->
     <section class="preview-section" id="wallet-demo">

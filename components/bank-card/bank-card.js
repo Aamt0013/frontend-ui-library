@@ -176,17 +176,13 @@
     var bg = {
       yellow: '#ffdb33', ice: '#a8d8ff', pink: '#ff90e8',
       lime: '#aafc3d', mint: '#7bed9f', paper: '#fffdf7', ink: '#1c1c1f',
-      titanium: '#4e5560', onyx: '#212228', steelblue: '#28476e', bronze: '#5a3b26'
+      titanium: '#5a626e', onyx: '#2a2b32', steelblue: '#2f5178', bronze: '#644430'
     }[skin] || '#ffdb33';
     var metal = isMetalSkin(skin);
     var chipFill = skin === 'onyx' || skin === 'bronze' ? '#e6c168' : metal ? '#d9dee7' : '#f4c44e';
     var lineColor = skin === 'onyx' || skin === 'bronze' ? '#f0d28a' : metal ? '#eef2f8' : '#000';
-    var sheen = metal
-      ? '<path d="M2 18 L22 2 H32 L8 30 H2 Z" fill="#ffffff" opacity="0.14"/><path d="M32 2 H39 L13 30 H9 Z" fill="#ffffff" opacity="0.07"/>'
-      : '';
     return '<svg viewBox="0 0 50 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<rect x="1.2" y="1.2" width="47.6" height="29.6" rx="5" fill="' + bg + '" stroke="#000" stroke-width="2.4"/>' +
-      sheen +
       '<rect x="6" y="6" width="10" height="8" rx="1.8" fill="' + chipFill + '" stroke="#000" stroke-width="1.5"/>' +
       '<line x1="6" y1="22" x2="26" y2="22" stroke="' + lineColor + '" stroke-width="2" stroke-linecap="round" opacity="0.8"/>' +
       '<circle cx="37" cy="22" r="3.5" fill="#eb001b"/>' +
@@ -670,17 +666,6 @@
           b.setAttribute('aria-pressed', String(b === btn));
         });
         renderLiveCard();
-      });
-    });
-
-    /* 金属展示区的「在绑卡表单试用」：切换皮肤并滚到绑卡区 */
-    document.querySelectorAll('[data-try-skin]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var skin = btn.getAttribute('data-try-skin');
-        var targetBtn = document.querySelector('[data-skin-pick="' + skin + '"]');
-        if (targetBtn) targetBtn.click();
-        var sec = document.getElementById('bind-demo');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 

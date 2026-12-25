@@ -221,7 +221,7 @@ try {
     await sleep(200);
     const g = await cdp.eval(`(() => {
       const out = [];
-      for (const id of ['static-up', 'static-visa', 'static-mc', 'metal-titanium', 'metal-onyx', 'metal-steelblue', 'metal-bronze']) {
+      for (const id of ['static-up', 'static-visa', 'static-mc']) {
         const card = document.getElementById(id);
         const face = card.querySelector('.nb-bcard-face--front');
         const fr = face.getBoundingClientRect();
@@ -262,19 +262,12 @@ try {
     ? pass('五种视口(1440/1280/1024/768/375)下三张卡排版无挤压、无截断、无重叠', geoDetails.slice(0, 6).join(' | '))
     : fail('部分视口下卡片排版穿帮', geoDetails.join(' ; '));
 
-  // 深色金属卡：零模糊倒角/拉丝、文字对比度、翻背与换肤联动
-  await setViewport(cdp, 1440, 960);
-  await sleep(150);
-  await cdp.eval(`(() => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('metal-cards').scrollIntoView({ block: 'start', behavior: 'instant' }); })()`);
-  await sleep(200);
-  const metalSectionRect = await cdp.eval(`(() => {
-    const g = document.querySelector('.metal-grid');
-    const r = g.getBoundingClientRect();
-    return { x: r.left + scrollX - 16, y: r.top + scrollY - 16, width: r.width + 32, height: r.height + 32 };
-  })()`);
-  const metalShot = await cdp.send('Page.captureScreenshot', { format: 'png', clip: { ...metalSectionRect, scale: 1 }, captureBeyondViewport: true });
-  fs.writeFileSync(path.join(IMG_DIR, 'bank-metal.png'), Buffer.from(metalShot.data, 'base64'));
-  await screenshot(cdp, 'bank-cards.png');
+  // 金属皮肤：先切到黑金，再检测实时预览卡（页面上没有常驻金属卡，金属是可选皮肤）
+  await cdp.eval(`document.querySelector('[data-skin-pick="onyx"]').click()`);
+  await sleep(300);
+  const skinApplied = await cdp.eval(`document.querySelector('#bind-card-preview .nb-bcard-face--front').classList.contains('nb-bcard-face--onyx')`);
+  skinApplied ? pass('绑卡表单金属换肤按钮生效') : fail('绑卡表单金属换肤未生效');
+
   const metalCheck = await cdp.eval(`(() => {
     function lum(rgb) {
       const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
@@ -285,42 +278,56 @@ try {
       return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     }
     const parseC = s => s.match(/[\\d.]+/g).slice(0, 3).map(Number);
+    const face = document.querySelector('#bind-card-preview .nb-bcard-face--metal.nb-bcard-face--front');
+    if (!face) return { metalFaces: 0 };
+    const bg = parseC(getComputedStyle(face).backgroundColor);
     const minRatios = [];
-    document.querySelectorAll('.nb-bcard-face--metal.nb-bcard-face--front').forEach(face => {
-      const bg = parseC(getComputedStyle(face).backgroundColor);
-      [face.querySelector('.nb-bcard-number'), face.querySelector('.nb-bcard-meta-label')].forEach(el => {
-        minRatios.push(+ratio(parseC(getComputedStyle(el).color), bg).toFixed(2));
-      });
+    [face.querySelector('.nb-bcard-number'), face.querySelector('.nb-bcard-meta-label')].forEach(el => {
+      if (el) minRatios.push(+ratio(parseC(getComputedStyle(el).color), bg).toFixed(2));
     });
-    const card = document.getElementById('metal-onyx');
-    const cs = getComputedStyle(card.querySelector('.nb-bcard-face--front'));
-    const shadows = cs.boxShadow.split(/,(?![^()]*\\))/).map(s => s.trim());
-    const blurFree = shadows.every(s => {
-      const parts = s.replace(/rgba?\\([^)]*\\)/g, '').trim().split(/\\s+/);
-      return parts.length >= 3 && parts[2] === '0px';
+    const cs = getComputedStyle(face);
+    // 零模糊判定（不依赖正则，避免模板字符串转义吃掉转义符）
+    // 1) 剥掉 rgb(...)/rgba(...) 颜色内容；2) 按逗号分层；3) 每层取第 3 个数值 = 模糊半径
+    let stripped = '';
+    let depth = 0;
+    for (const ch of cs.boxShadow) {
+      if (ch === '(') { depth += 1; continue; }
+      if (ch === ')') { depth = Math.max(0, depth - 1); continue; }
+      if (depth === 0) stripped += ch;
+    }
+    const layers = stripped.split(',').map((s) => s.trim()).filter(Boolean);
+    const isNumeric = (t) => t.length > 0 && ((t[0] >= '0' && t[0] <= '9') || t[0] === '-' || t[0] === '.');
+    const blurFree = layers.length > 0 && layers.every((layer) => {
+      const nums = layer.split(' ').filter(isNumeric);
+      return nums.length >= 3 && parseFloat(nums[2]) === 0;
     });
     return {
-      count: document.querySelectorAll('.nb-bcard-face--metal.nb-bcard-face--front').length,
-      boxShadow: cs.boxShadow,
+      metalFaces: 1,
       blurFree,
-      bgImageHasBrush: cs.backgroundImage.indexOf('repeating-linear-gradient') >= 0,
+      bgHasBrush: cs.backgroundImage.indexOf('repeating-linear-gradient') >= 0,
+      diagonalSheen: cs.backgroundImage.indexOf('linear-gradient(128deg') >= 0,
       minContrast: Math.min(...minRatios),
     };
   })()`);
-  metalCheck.count === 4 && metalCheck.blurFree && metalCheck.bgImageHasBrush
-    ? pass('4 款金属卡均含拉丝肌理与纯零模糊硬切阴影', metalCheck.boxShadow)
-    : fail('金属卡阴影或肌理不符合零模糊规范', JSON.stringify(metalCheck));
+  metalCheck.metalFaces === 1 && metalCheck.blurFree && metalCheck.bgHasBrush && !metalCheck.diagonalSheen
+    ? pass('金属皮肤为纯零模糊拉丝材质，无对角反光膜')
+    : fail('金属皮肤材质不符合零模糊规范', JSON.stringify(metalCheck));
   metalCheck.minContrast >= 4.5
-    ? pass('4 款金属卡卡号与标签文字对比度均 ≥ 4.5:1', '最低 ' + metalCheck.minContrast + ':1')
-    : fail('金属卡文字对比度不足 4.5:1', metalCheck.minContrast);
-  await cdp.eval(`document.querySelector('[data-flip-target="metal-onyx"]').click()`);
-  await sleep(450);
-  const metalFlipped = await cdp.eval(`document.getElementById('metal-onyx').classList.contains('is-flipped')`);
-  metalFlipped ? pass('金属卡 3D 翻转卡背正常') : fail('金属卡翻转失败');
-  await cdp.eval(`document.querySelector('[data-try-skin="bronze"]').click()`);
-  await sleep(500);
-  const skinApplied = await cdp.eval(`document.querySelector('#bind-card-preview .nb-bcard-face--front').classList.contains('nb-bcard-face--bronze')`);
-  skinApplied ? pass('金属卡「在绑卡表单试用」联动换肤生效') : fail('金属换肤未同步到绑卡预览');
+    ? pass('金属皮肤文字对比度 ≥ 4.5:1', '最低 ' + metalCheck.minContrast + ':1')
+    : fail('金属皮肤文字对比度不足 4.5:1', metalCheck.minContrast);
+
+  // 章节目录必须连续不重复（1..5）
+  const sectionNums = await cdp.eval(`[...document.querySelectorAll('.preview-section h2')].map(h => (h.textContent.match(/^(\\d+)\\./) || [])[1])`);
+  const expectNums = sectionNums.map((_, i) => String(i + 1));
+  JSON.stringify(sectionNums) === JSON.stringify(expectNums)
+    ? pass('预览页章节编号连续且不重复', sectionNums.join(' / '))
+    : fail('章节编号重复或跳号', sectionNums.join(' / '));
+
+  // 第 1 节三张卡自身必须全是糖果平涂，金属不许混进卡组织对照
+  const frontSkins = await cdp.eval(`[...document.querySelectorAll('#basic-cards .nb-bcard-face--front')].map(el => (el.className.match(/nb-bcard-face--(yellow|ice|pink|lime|mint|paper|ink)\\b/) || [])[1] || 'metal')`);
+  frontSkins.length === 3 && frontSkins.every(s => s !== 'metal')
+    ? pass('卡组织对照区统一为糖果平涂，未混入金属卡', frontSkins.join(' / '))
+    : fail('卡组织对照区混入金属卡或数量异常', JSON.stringify(frontSkins));
   await goto(cdp, 'components/bank-card/index.html');
   await setViewport(cdp, 1440, 960);
   await cdp.send('Page.bringToFront');
