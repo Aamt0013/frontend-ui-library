@@ -53,18 +53,16 @@
 
 .nb-bcard-face--back {
   transform: rotateY(180deg);
-  padding: 0 0 16px;
-  justify-content: flex-start;
 }
 
-/* 卡面皮肤（全部平涂色，零渐变） */
-.nb-bcard-face--yellow { --card-bg: #ffdb33; --card-fg: #000000; --card-sub: #3b3200; --card-emboss: rgba(255, 255, 255, 0.45); --chip-line: rgba(0, 0, 0, 0.72); }
-.nb-bcard-face--ice    { --card-bg: #a8d8ff; --card-fg: #000000; --card-sub: #16324a; --card-emboss: rgba(255, 255, 255, 0.5); }
-.nb-bcard-face--pink   { --card-bg: #ff90e8; --card-fg: #000000; --card-sub: #4a0e3b; --card-emboss: rgba(255, 255, 255, 0.45); }
-.nb-bcard-face--lime   { --card-bg: #aafc3d; --card-fg: #000000; --card-sub: #1c3d00; --card-emboss: rgba(255, 255, 255, 0.45); }
-.nb-bcard-face--mint   { --card-bg: #7bed9f; --card-fg: #000000; --card-sub: #0f3d20; --card-emboss: rgba(255, 255, 255, 0.45); }
-.nb-bcard-face--paper  { --card-bg: #fffdf7; --card-fg: #000000; --card-sub: #4b4b45; --card-emboss: rgba(0, 0, 0, 0.06); }
-.nb-bcard-face--ink    { --card-bg: #1c1c1f; --card-fg: #ffffff; --card-sub: #c4c4cc; --card-emboss: rgba(255, 255, 255, 0.14); --chip-line: rgba(0, 0, 0, 0.8); }
+/* 卡面皮肤（全部平涂色，零渐变；--card-sub 统一为次级标签色） */
+.nb-bcard-face--yellow { --card-bg: #ffdb33; --card-fg: #000000; --card-sub: #4a3d00; --emboss: none; }
+.nb-bcard-face--ice    { --card-bg: #a8d8ff; --card-fg: #000000; --card-sub: #1f3d5c; --emboss: none; }
+.nb-bcard-face--pink   { --card-bg: #ff90e8; --card-fg: #000000; --card-sub: #4d1a3f; --emboss: none; }
+.nb-bcard-face--lime   { --card-bg: #aafc3d; --card-fg: #000000; --card-sub: #244700; --emboss: none; }
+.nb-bcard-face--mint   { --card-bg: #7bed9f; --card-fg: #000000; --card-sub: #124426; --emboss: none; }
+.nb-bcard-face--paper  { --card-bg: #fffdf7; --card-fg: #000000; --card-sub: #57574f; --emboss: none; }
+.nb-bcard-face--ink    { --card-bg: #1c1c1f; --card-fg: #ffffff; --card-sub: #b4b4bd; --emboss: 0 -1px 0 rgba(255,255,255,0.12); }
 
 .nb-bcard--sharp .nb-bcard-face { border-radius: 0; }
 
@@ -73,21 +71,32 @@
   box-shadow: 8px 8px 0 0 var(--ink);
 }
 
-/* 正面排版细节 -------------------------------------------------------- */
+/* 正面排版细节 --------------------------------------------------------
+   四行节奏固定：顶行 22px → 14px 间距 → 芯片行 32px → 弹性间距 → 卡号行 → 弹性间距 → 底部三栏
+----------------------------------------------------------------------- */
 .nb-bcard-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .nb-bcard-bank {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-width: 0;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nb-bcard-bank-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .nb-bcard-bank-mark {
@@ -95,21 +104,22 @@
   height: 24px;
   flex-shrink: 0;
   border: 2px solid currentColor;
-  border-radius: 5px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 800;
   line-height: 1;
 }
 
 .nb-bcard-tier {
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
-  border: 2px solid currentColor;
+  border: 1.5px solid currentColor;
   border-radius: 4px;
-  line-height: 1.4;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
@@ -117,149 +127,160 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 2px;
+  margin-top: 16px;
 }
 
 .nb-bcard-chip {
-  width: 44px;
-  height: 33px;
+  display: block;
+  width: 42px;
+  height: 32px;
   flex-shrink: 0;
+  line-height: 0;
 }
 
+.nb-bcard-chip svg { width: 100%; height: 100%; }
+
 .nb-bcard-nfc {
-  width: 22px;
-  height: 22px;
-  opacity: 0.85;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.9;
 }
 
 .nb-bcard-number {
-  margin: 2px 0;
+  margin: auto 0;
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: clamp(14px, 6.2cqi, 22px);
   font-weight: 700;
-  letter-spacing: 0.075em;
-  line-height: 1.2;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  text-shadow: 0 1.5px 0 var(--card-emboss, rgba(255, 255, 255, 0.45)); /* 浮雕压印感：1.5px 硬投影，0 模糊 */
+  color: var(--card-fg);
+  text-shadow: var(--emboss, none); /* 浅底卡不做白色文字阴影，避免脏边 */
 }
 
-.nb-bcard-number.is-placeholder { opacity: 0.55; }
-
-/* 窄屏（卡宽小于 280px）自动缩小卡号字号防溢出 */
-@container (max-width: 290px) { .nb-bcard-number { font-size: 18px; } }
+.nb-bcard-number.is-placeholder {
+  opacity: 0.3;
+  font-weight: 700;
+}
 
 .nb-bcard-wrap { container-type: inline-size; }
 
 .nb-bcard-bottom {
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: auto auto auto;
   justify-content: space-between;
-  gap: 12px;
+  align-items: end;
+  column-gap: 12px;
+}
+
+.nb-bcard-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
 .nb-bcard-meta-label {
   display: block;
-  font-size: 12px;
+  font-size: clamp(11px, 3.6cqi, 12px);
   font-weight: 600;
   color: var(--card-sub, rgba(0, 0, 0, 0.65));
   line-height: 1.2;
-  margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .nb-bcard-holder {
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 3.9cqi, 13px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 170px;
 }
-
-.nb-bcard-expiry-wrap { flex-shrink: 0; }
 
 .nb-bcard-expiry {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: clamp(11px, 3.9cqi, 13px);
   font-weight: 700;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .nb-bcard-brand {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
-  min-width: 74px;
-  min-height: 34px;
+  min-height: 26px;
   flex-shrink: 0;
 }
 
-.nb-bcard-brand svg { height: 34px; width: auto; }
+.nb-bcard-brand:empty { min-height: 0; }
+.nb-bcard-brand svg { display: block; height: clamp(22px, 8.4cqi, 28px); width: auto; }
 
-/* 背面排版细节 -------------------------------------------------------- */
+/* 背面排版细节 --------------------------------------------------------
+   磁条贯通全宽并贴顶边内侧 16px；签名条内嵌右侧 CVV 白框（还原真卡结构）
+----------------------------------------------------------------------- */
+.nb-bcard-face--back {
+  transform: rotateY(180deg);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .nb-bcard-magstripe {
-  height: 44px;
+  height: 42px;
   width: 100%;
-  background: #141416;
-  border-top: 2px solid #000;
-  border-bottom: 2px solid #000;
-  margin-top: 20px;
+  background: #1a1a1d;
+  margin-top: 16px;
   flex-shrink: 0;
 }
 
-.nb-bcard-sign-row {
+.nb-bcard-sign-strip {
   display: flex;
   align-items: stretch;
-  gap: 10px;
   margin: 14px 20px 0;
+  height: 36px;
+  background-color: #f6f2e7;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 5px, rgba(0,0,0,0.045) 5px, rgba(0,0,0,0.045) 6px);
+  border: 1.5px solid #000;
+  border-radius: 3px;
+  overflow: hidden;
 }
 
 .nb-bcard-sign {
   flex: 1;
   min-width: 0;
-  height: 36px;
-  background: #f5f1e6;
-  border: 2px solid #000;
-  border-radius: 4px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0 10px;
-  overflow: hidden;
 }
 
-.nb-bcard-sign-name {
-  font-family: "Segoe Script", "Bradley Hand", "KaiTi", cursive;
-  font-style: italic;
-  font-size: 14px;
-  color: #333;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.nb-bcard-sign svg { width: 108px; height: 24px; max-width: 100%; }
 
 .nb-bcard-cvv-box {
   flex-shrink: 0;
-  height: 36px;
-  padding: 0 10px;
-  background: #fff;
+  width: 64px;
+  background: #ffffff;
   color: #000;
-  border: 2px solid #000;
-  border-radius: 4px;
+  border-left: 1.5px solid #000;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .nb-bcard-cvv-box.is-highlight {
   background: #ffdb33;
-  outline: 2px dashed #000;
-  outline-offset: 2px;
 }
 
 .nb-bcard-back-note {
@@ -270,18 +291,19 @@
 }
 
 .nb-bcard-back-foot {
-  margin: auto 20px 0;
+  margin: auto 20px 14px;
   padding-top: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  font-weight: 700;
-  border-top: 1.5px dashed currentColor;
+  font-weight: 600;
+  color: var(--card-sub, #4b4b45);
+  border-top: 1.5px solid currentColor;
 }
 
-/* 冻结状态：卡面去色 + 45° 硬斜纹封条 + 印章（不用毛玻璃模糊） ---------- */
+/* 冻结状态：斜纹封条 + 印章（不用毛玻璃模糊，印章字距做左缩进补偿居中） */
 .nb-bcard-frozen-veil {
   position: absolute;
   inset: 0;
@@ -289,7 +311,7 @@
   display: none;
   align-items: center;
   justify-content: center;
-  background-color: rgba(245, 245, 247, 0.78);
+  background-color: rgba(250, 250, 252, 0.82);
   background-image: repeating-linear-gradient(
     -45deg,
     rgba(0, 0, 0, 0.06) 0,
@@ -304,13 +326,14 @@
 .nb-bcard-wrap.is-frozen .nb-bcard-frozen-veil { display: flex; }
 
 .nb-bcard-freeze-stamp {
-  padding: 4px 16px;
+  padding: 4px 14px 4px 22px; /* 右侧多出的 0.18em 字距用左 padding 抵消 */
   border: 3px solid #b91c1c;
   border-radius: 6px;
   color: #b91c1c;
   background: #fff;
   font-weight: 900;
   font-size: 22px;
+  line-height: 1.4;
   letter-spacing: 0.18em;
   box-shadow: 3px 3px 0 #b91c1c;
 }
@@ -353,26 +376,12 @@
 }
 
 .nb-wallet-mini {
-  width: 52px;
-  height: 34px;
-  border: 2px solid #000;
-  border-radius: 5px;
+  display: block;
+  width: 50px;
+  height: 32px;
   flex-shrink: 0;
-  position: relative;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 9px; /* 纯装饰性缩略图内无文字，仅画芯片块 */
 }
-
-.nb-wallet-mini::before {
-  content: "";
-  width: 12px;
-  height: 9px;
-  background: #f5c542;
-  border: 1.5px solid #000;
-  border-radius: 2px;
-}
+.nb-wallet-mini svg { width: 100%; height: 100%; display: block; }
 
 .nb-wallet-info { flex: 1; min-width: 0; }
 .nb-wallet-bank { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -455,11 +464,9 @@
 
 .nb-pay-thumb {
   width: 46px;
-  height: 30px;
-  border: 2px solid #000;
-  border-radius: 5px;
   flex-shrink: 0;
 }
+.nb-pay-thumb svg { display: block; width: 100%; height: auto; }
 
 .nb-pay-info { flex: 1; min-width: 0; }
 .nb-pay-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -534,7 +541,19 @@
   align-items: center;
   pointer-events: none;
 }
-.nb-input-brand-badge svg { height: 28px; width: auto; }
+.nb-input-brand-badge svg { height: 26px; width: auto; }
+
+/* 窄容器（卡宽 < 300px）紧凑适配（仅调正面内边距，卡背保持磁条通栏） */
+@container (max-width: 300px) {
+  .nb-bcard-face--front { padding: 16px 18px; }
+  .nb-bcard-bank { font-size: 14px; }
+  .nb-bcard-tier { font-size: 11px; padding: 1px 6px; }
+  .nb-bcard-chip-row { margin-top: 12px; }
+  .nb-bcard-chip { width: 38px; height: 28px; }
+  .nb-bcard-sign-strip { margin: 12px 14px 0; }
+  .nb-bcard-back-note { margin: 10px 14px 0; font-size: 11px; }
+  .nb-bcard-back-foot { margin: auto 14px 10px; font-size: 11px; }
+}
 
 /* 响应式 */
 @media (max-width: 980px) {
@@ -544,9 +563,16 @@
 }
 
 @media (max-width: 420px) {
-  .nb-bcard-face { padding: 15px 16px; border-radius: 10px; }
+  .nb-bcard-face--front { padding: 14px 16px; }
+  .nb-bcard-face { border-radius: 10px; }
   .nb-bcard-bank { font-size: 14px; }
-  .nb-bcard-holder { max-width: 132px; font-size: 13px; }
-  .nb-bcard-number { letter-spacing: 0.05em; }
+  .nb-bcard-tier { font-size: 11px; padding: 1px 6px; }
+  .nb-bcard-chip-row { margin-top: 10px; }
+  .nb-bcard-chip { width: 36px; height: 26px; }
+  .nb-bcard-magstripe { height: 36px; margin-top: 12px; }
+  .nb-bcard-sign-strip { margin: 10px 12px 0; height: 32px; }
+  .nb-bcard-cvv-box { width: 54px; }
+  .nb-bcard-back-note { margin: 8px 12px 0; font-size: 11px; }
+  .nb-bcard-back-foot { margin: auto 12px 10px; padding-top: 6px; font-size: 11px; }
   .nb-installments { grid-template-columns: minmax(0, 1fr); }
 }

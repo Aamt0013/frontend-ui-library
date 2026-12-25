@@ -212,11 +212,59 @@ try {
   const tab2Selected = await cdp.eval(`document.getElementById('tab-2').getAttribute('aria-selected') === 'true' && !document.getElementById('panel-2').hidden`);
   tab2Selected ? pass('Tabs 支持方向键切换') : fail('Tabs 键盘切换失效');
 
-  // 银行卡模块系列
+  // 银行卡模块系列：先完整跑桌面/375px 溢出与样式检查，再做跨视口几何断言
+  await checkPage(cdp, 'components/bank-card/index.html', { shotName: 'bank-cards.png' });
+  let geoOk = true;
+  const geoDetails = [];
+  for (const vw of [1440, 1280, 1024, 768, 375]) {
+    await setViewport(cdp, vw, 960, vw < 500);
+    await sleep(200);
+    const g = await cdp.eval(`(() => {
+      const out = [];
+      for (const id of ['static-up', 'static-visa', 'static-mc']) {
+        const card = document.getElementById(id);
+        const face = card.querySelector('.nb-bcard-face--front');
+        const fr = face.getBoundingClientRect();
+        const bankEl = card.querySelector('.nb-bcard-bank');
+        const bank = bankEl.getBoundingClientRect();
+        const tier = card.querySelector('.nb-bcard-tier').getBoundingClientRect();
+        const chip = card.querySelector('.nb-bcard-chip-row').getBoundingClientRect();
+        const holderEl = card.querySelector('.nb-bcard-holder');
+        const bottom = card.querySelector('.nb-bcard-bottom').getBoundingClientRect();
+        const cols = [...card.querySelector('.nb-bcard-bottom').children].map((el) => el.getBoundingClientRect());
+        const backFoot = card.querySelector('.nb-bcard-face--back .nb-bcard-back-foot').getBoundingClientRect();
+        const backFace = card.querySelector('.nb-bcard-face--back').getBoundingClientRect();
+        out.push({
+          id,
+          w: Math.round(fr.width),
+          chipGap: chip.top - bank.bottom,
+          topGap: tier.left - bank.right,
+          bankTextFits: bankEl.querySelector('.nb-bcard-bank-name').scrollWidth <= bankEl.querySelector('.nb-bcard-bank-name').clientWidth + 1,
+          holderFits: holderEl.scrollWidth <= holderEl.clientWidth + 1,
+          numFits: card.querySelector('.nb-bcard-number').scrollWidth <= fr.width - 36,
+          gap01: cols[1].left - cols[0].right,
+          gap12: cols[2].left - cols[1].right,
+          colsInside: cols[2].right <= bottom.right + 0.5 && bottom.right <= fr.right - 12,
+          backInside: backFoot.bottom <= backFace.bottom - 6,
+        });
+      }
+      return out;
+    })()`);
+    for (const c of g) {
+      const ok = c.chipGap >= 8 && c.topGap >= 8 && c.bankTextFits && c.holderFits && c.numFits &&
+        c.gap01 >= 8 && c.gap12 >= 8 && c.colsInside && c.backInside;
+      if (!ok) geoOk = false;
+      if (!ok || vw === 1024 || vw === 375) geoDetails.push(`${vw}px/${c.id}(卡宽${c.w}): chip=${c.chipGap.toFixed(1)} 栏距=${c.gap01.toFixed(1)}/${c.gap12.toFixed(1)} holderFit=${c.holderFits}`);
+    }
+  }
   await setViewport(cdp, 1440, 960);
+  geoOk
+    ? pass('五种视口(1440/1280/1024/768/375)下三张卡排版无挤压、无截断、无重叠', geoDetails.slice(0, 6).join(' | '))
+    : fail('部分视口下卡片排版穿帮', geoDetails.join(' ; '));
   await goto(cdp, 'components/bank-card/index.html');
+  await setViewport(cdp, 1440, 960);
   await cdp.send('Page.bringToFront');
-  await screenshot(cdp, 'bank-cards.png');
+  await sleep(200);
   console.log('▶ 银行卡模块交互自检（已重新打开页面）');
   // Luhn 与 BIN 识别
   const binLuhn = await cdp.eval(`(() => ({
@@ -282,6 +330,8 @@ try {
   await sleep(450);
   const autoFlipped = await cdp.eval(`document.querySelector('#bind-card-preview .nb-bcard-wrap').classList.contains('is-flipped')`);
   autoFlipped ? pass('聚焦 CVV 自动翻到卡背并高亮安全码') : fail('聚焦 CVV 未翻卡');
+  const cvvTextVisible = await cdp.eval(`document.querySelector('#bind-card-preview [data-role="cvv"]').textContent === '368'`);
+  cvvTextVisible ? pass('卡背安全码框实时显示输入的 CVV') : fail('卡背安全码未显示输入值');
   await cdp.eval(`(() => { document.getElementById('f-cvv').blur(); document.getElementById('bind-card-form').requestSubmit(); })()`);
   const addedToWallet = await cdp.eval(`document.querySelector('#wallet-list .nb-wallet-item').textContent.includes('7419') && document.querySelector('#wallet-list .nb-wallet-item').getAttribute('aria-selected') === 'true'`);
   addedToWallet ? pass('绑卡成功后新卡进入卡包并自动选中') : fail('绑卡未进入卡包');

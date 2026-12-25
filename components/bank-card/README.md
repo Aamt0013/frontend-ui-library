@@ -45,11 +45,11 @@
       </div>
       <div class="nb-bcard-number">6228 4800 9630 7415</div>
       <div class="nb-bcard-bottom">
-        <div>
-          <span class="nb-bcard-meta-label">持卡人 CARDHOLDER</span>
+        <div class="nb-bcard-col">
+          <span class="nb-bcard-meta-label">持卡人</span>
           <div class="nb-bcard-holder">LIN XIAOMAN</div>
         </div>
-        <div class="nb-bcard-expiry-wrap">
+        <div class="nb-bcard-col">
           <span class="nb-bcard-meta-label">有效期</span>
           <div class="nb-bcard-expiry">09/29</div>
         </div>
@@ -61,12 +61,12 @@
 
     <div class="nb-bcard-face nb-bcard-face--back nb-bcard-face--yellow" aria-hidden="true">
       <div class="nb-bcard-magstripe"></div>
-      <div class="nb-bcard-sign-row">
-        <div class="nb-bcard-sign"><span class="nb-bcard-sign-name">LIN XIAOMAN</span></div>
-        <div class="nb-bcard-cvv-box">CVV 368</div>
+      <div class="nb-bcard-sign-strip">
+        <div class="nb-bcard-sign"><!-- 签名曲线 SVG --></div>
+        <div class="nb-bcard-cvv-box"><span>368</span></div>
       </div>
       <p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>
-      <div class="nb-bcard-back-foot"><span>星川银行</span><span>UnionPay</span></div>
+      <div class="nb-bcard-back-foot"><span>星川银行</span><span>银联 UnionPay</span></div>
     </div>
   </div>
 </div>
@@ -85,8 +85,8 @@
 | `numberMasked` | 若提供则优先显示该掩码（真实卡包列表推荐只展示后 4 位） | `"•••• •••• •••• 7415"` |
 | `holder` | 持卡人（自动大写建议在上层处理） | `"LIN XIAOMAN"` |
 | `expiry` | 有效期 `MM/YY` | `"09/29"` |
-| `cvv` / `cvvHidden` | `cvvHidden: false` 时才显示卡背真实 CVV，否则显示 `•••` | — |
-| `brand` | `'unionpay'` / `'visa'` / `'mastercard'` / `'generic'`；不填则根据 `number` 自动识别 | `"unionpay"` |
+| `cvv` | CVV 安全码数字；默认卡背显示 `•••`，传第二参数 `{ cvvHidden: false }` 或 `cvvHidden: false` 时显示真实值 | — |
+| `brand` | `'unionpay'` / `'visa'` / `'mastercard'` / `'generic'`（`generic` 时右下角不画占位框、自然留白）；不填则根据 `number` 自动识别 | `"unionpay"` |
 | `status` | `'frozen'` 时卡面覆盖斜纹封条和「已冻结」红章 | `"active"` / `"frozen"` |
 
 ## JS 工具 API（`window.NBCard`）
@@ -103,7 +103,7 @@ NBCard.chipSVG;                    // 返回 IC 芯片 SVG 字符串
 
 - **3D 翻转**：给 `.nb-bcard-wrap` 切换 `.is-flipped` 类；翻转由 `transform: rotateY(180deg)` 完成，开启 `backface-visibility: hidden`，开启 `prefers-reduced-motion` 时过渡时长自动降为 0。
 - **冻结**：给 `.nb-bcard-wrap` 切换 `.is-frozen` 类，显示斜纹封条 + 红章，不使用毛玻璃模糊。
-- **聚焦反馈**：`.is-focused` 让卡片投影从 `4px` 扩到 `8px`；聚焦 CVV 输入框时预览页会自动翻到卡背并给 CVV 框加 `.is-highlight` 黄底虚线高亮。
+- **聚焦反馈**：`.is-focused` 让卡片投影从 `4px` 扩到 `8px`；聚焦 CVV 输入框时预览页会自动翻到卡背并给 CVV 框加 `.is-highlight` 信号黄高亮。
 - **卡包列表**：用 `role="listbox"` + `role="option"`（`aria-selected` 标记当前选中）；收银台付款方式用原生 `<input type="radio">`，天然支持键盘方向键与 `:has(input:checked)` 高亮。
 
 ## 演示卡号（均已验证通过 Luhn）

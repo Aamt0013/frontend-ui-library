@@ -6,42 +6,50 @@
 (function () {
   'use strict';
 
-  /* ---- 卡组织 SVG 标识（纯矢量绘制，无外部图片） ------------------------- */
+  /* ---- 卡组织 SVG 标识（纯矢量绘制，无外部图片，白底贴标风格） ----------
+     贴标细黑框统一 2px，框内保持品牌本身的配色比例，不额外叠粗黑内框。
+  -------------------------------------------------------------------------- */
   var BRAND_SVG = {
     visa:
-      '<svg viewBox="0 0 78 36" role="img" aria-label="Visa" xmlns="http://www.w3.org/2000/svg">' +
-        '<rect x="1.5" y="1.5" width="75" height="33" rx="5" fill="#ffffff" stroke="#000" stroke-width="2.5"/>' +
-        '<path d="M18 10 H34 L29.5 14 H22 Z" fill="#f7b600"/>' +
-        '<text x="39" y="24.5" text-anchor="middle" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-style="italic" font-size="19" letter-spacing="0.5" fill="#1a1f71">VISA</text>' +
+      '<svg viewBox="0 0 60 28" role="img" aria-label="Visa" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="1" y="1" width="58" height="26" rx="4" fill="#ffffff" stroke="#000" stroke-width="2"/>' +
+        '<path d="M12 6 H23 L21.6 8.6 H11 Z" fill="#f7b600"/>' +
+        '<text x="30.5" y="20.8" text-anchor="middle" font-family="Arial Black, Segoe UI, Arial, sans-serif" font-weight="900" font-style="italic" font-size="13.5" letter-spacing="0.2" fill="#1a1f71">VISA</text>' +
       '</svg>',
     unionpay:
-      '<svg viewBox="0 0 96 36" role="img" aria-label="中国银联 UnionPay" xmlns="http://www.w3.org/2000/svg">' +
-        '<rect x="1.5" y="1.5" width="93" height="33" rx="5" fill="#ffffff" stroke="#000" stroke-width="2.5"/>' +
-        '<g stroke="#000" stroke-width="1.6" stroke-linejoin="round">' +
-          '<path d="M14 6 H27 L21 30 H8 Z" fill="#e21836"/>' +
-          '<path d="M27 6 H40 L34 30 H21 Z" fill="#00447c"/>' +
-          '<path d="M40 6 H53 L47 30 H34 Z" fill="#007b84"/>' +
-        '</g>' +
-        '<text x="75" y="23.5" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="900" font-size="17" letter-spacing="1" fill="#c8102e">银联</text>' +
+      '<svg viewBox="0 0 72 28" role="img" aria-label="中国银联 UnionPay" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="1" y="1" width="70" height="26" rx="4" fill="#ffffff" stroke="#000" stroke-width="2"/>' +
+        '<path d="M10 6 H16.6 L11.6 22 H5 Z" fill="#e21836"/>' +
+        '<path d="M18.4 6 H25 L20 22 H13.4 Z" fill="#00447c"/>' +
+        '<path d="M26.8 6 H33.4 L28.4 22 H21.8 Z" fill="#007b84"/>' +
+        '<text x="52" y="19.2" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="900" font-size="12.5" letter-spacing="0.4" fill="#d81e2c">银联</text>' +
       '</svg>',
     mastercard:
-      '<svg viewBox="0 0 84 38" role="img" aria-label="Mastercard" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle cx="28" cy="19" r="15" fill="#eb001b" stroke="#000" stroke-width="2"/>' +
-        '<circle cx="54" cy="19" r="15" fill="#f79e1b" stroke="#000" stroke-width="2"/>' +
-        '<path d="M41 7.2 A15 15 0 0 1 41 30.8 A15 15 0 0 1 41 7.2 Z" fill="#ff5f00"/>' +
+      '<svg viewBox="0 0 52 28" role="img" aria-label="Mastercard" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="1" y="1" width="50" height="26" rx="4" fill="#ffffff" stroke="#000" stroke-width="2"/>' +
+        '<circle cx="20.5" cy="14" r="8.8" fill="#eb001b"/>' +
+        '<circle cx="31.5" cy="14" r="8.8" fill="#f79e1b"/>' +
+        '<path d="M26 6.92 A8.8 8.8 0 0 1 26 21.08 A8.8 8.8 0 0 1 26 6.92 Z" fill="#ff5f00"/>' +
       '</svg>',
-    generic:
-      '<svg viewBox="0 0 72 34" role="img" aria-label="银行卡" xmlns="http://www.w3.org/2000/svg">' +
-        '<rect x="2" y="4" width="68" height="26" rx="5" fill="#ffffff" fill-opacity="0.85" stroke="#000" stroke-width="2.5"/>' +
-        '<line x1="2" y1="12" x2="70" y2="12" stroke="#000" stroke-width="2.5"/>' +
-      '</svg>'
+    generic: '' /* 未识别卡组织时不画占位框，右下角自然留白 */
   };
 
   var CHIP_SVG =
     '<svg viewBox="0 0 48 36" role="img" aria-label="IC 芯片" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="1" y="1" width="46" height="34" rx="6" fill="#f4c44e" stroke="#000" stroke-width="2.5"/>' +
-      '<path d="M16 2 V34 M32 2 V34 M2 12 H15 M33 12 H46 M2 24 H15 M33 24 H46" stroke="#000" stroke-width="2" fill="none"/>' +
-      '<rect x="15" y="11" width="18" height="14" rx="3" fill="#ffd86b" stroke="#000" stroke-width="2"/>' +
+      '<rect x="1.2" y="1.2" width="45.6" height="33.6" rx="6" fill="#f4c44e" stroke="#000" stroke-width="2.4"/>' +
+      '<path d="M16 2 V34 M32 2 V34 M2 12 H14 M34 12 H46 M2 24 H14 M34 24 H46" stroke="#000" stroke-width="1.8" fill="none"/>' +
+      '<rect x="14" y="10" width="20" height="16" rx="3" fill="#ffd86b" stroke="#000" stroke-width="1.8"/>' +
+    '</svg>';
+
+  /* 手写花体签名曲线（起笔大弧 + 中段连笔 + 收笔甩尾，替代假手写字体与生硬折线） */
+  var SIGN_SVG =
+    '<svg viewBox="0 0 112 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M14 17.5 C7 17, 7.5 5.5, 14 4.5 C20 3.6, 19.5 15, 13.5 16.5 C17 13, 21 10.5, 23.5 12 C25.5 13.2, 24 16, 27 14.5 C30 13, 31 10, 33.5 11 C35.8 11.8, 34.5 15.5, 38 14.5 C42 13.4, 43 7.5, 46.5 8 C50 8.5, 47 15, 51 14.5 C55 14, 57 11, 60 12 C62.5 12.8, 62 15, 66 14 C70 13, 74 10.5, 79 11.5 C84 12.5, 90 11, 103 8.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+
+  var NFC_SVG =
+    '<svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="支持非接触闪付">' +
+      '<path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/>' +
     '</svg>';
 
   function esc(s) {
@@ -99,8 +107,21 @@
     var brand = card.brand || detectBrand(card.number);
     var id = opts.id ? ' id="' + esc(opts.id) + '"' : '';
     var extraClass = opts.className ? ' ' + esc(opts.className) : '';
-    var numDisplay = card.numberMasked ? esc(card.numberMasked) : (card.number ? formatNumber(card.number) : '•••• •••• •••• 0000');
-    var numPlaceholder = !card.number && !card.numberMasked;
+    var rawDigits = digits(card.number);
+    var hasNumber = rawDigits.length > 0 || !!card.numberMasked;
+
+    // 未输入时按 4 位等宽占位符逐格提示，不再出现末尾四个 0000
+    var numDisplay;
+    if (card.numberMasked) {
+      numDisplay = esc(card.numberMasked);
+    } else if (rawDigits.length) {
+      numDisplay = formatNumber(rawDigits);
+    } else {
+      numDisplay = '•••• •••• •••• ••••';
+    }
+
+    var bankName = card.bank || '星川银行';
+    var showCvv = card.cvvHidden === false || opts.cvvHidden === false;
 
     return '' +
       '<div class="nb-bcard-wrap' + extraClass + (card.status === 'frozen' ? ' is-frozen' : '') + '"' + id + ' data-card-root>' +
@@ -108,33 +129,54 @@
           '<div class="nb-bcard-face nb-bcard-face--front ' + skin + '">' +
             '<div>' +
               '<div class="nb-bcard-top">' +
-                '<span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">' + esc((card.bankMark || card.bank || '银').charAt(0)) + '</span>' + esc(card.bank || '星川银行') + '</span>' +
-                '<span class="nb-bcard-tier">' + esc(card.tier || '借记卡') + '</span>' +
+                '<span class="nb-bcard-bank"><span class="nb-bcard-bank-mark">' + esc((card.bankMark || bankName).charAt(0)) + '</span><span class="nb-bcard-bank-name">' + esc(bankName) + '</span></span>' +
+                '<span class="nb-bcard-tier">' + esc(card.tier || (brand === 'unionpay' ? '银联卡' : brand === 'visa' ? 'Visa 信用卡' : brand === 'mastercard' ? '万事达信用卡' : '银行卡')) + '</span>' +
               '</div>' +
-              '<div class="nb-bcard-chip-row" style="margin-top:14px;">' +
-                '<span class="nb-bcard-chip" data-chip>' + CHIP_SVG + '</span>' +
-                '<svg class="nb-bcard-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="支持闪付"><path d="M6 8.5a6 6 0 0 1 0 7M10 6a10 10 0 0 1 0 12M14 3.5a14 14 0 0 1 0 17"/></svg>' +
+              '<div class="nb-bcard-chip-row">' +
+                '<span class="nb-bcard-chip">' + CHIP_SVG + '</span>' +
+                NFC_SVG +
               '</div>' +
             '</div>' +
-            '<div class="nb-bcard-number' + (numPlaceholder ? ' is-placeholder' : '') + '" data-role="number">' + numDisplay + '</div>' +
+            '<div class="nb-bcard-number' + (hasNumber ? '' : ' is-placeholder') + '" data-role="number">' + numDisplay + '</div>' +
             '<div class="nb-bcard-bottom">' +
-              '<div><span class="nb-bcard-meta-label">持卡人 CARDHOLDER</span><div class="nb-bcard-holder" data-role="holder">' + esc(card.holder || 'YOUR NAME') + '</div></div>' +
-              '<div class="nb-bcard-expiry-wrap"><span class="nb-bcard-meta-label">有效期</span><div class="nb-bcard-expiry" data-role="expiry">' + esc(card.expiry || 'MM/YY') + '</div></div>' +
-              '<div class="nb-bcard-brand" data-role="brand">' + (BRAND_SVG[brand] || BRAND_SVG.generic) + '</div>' +
+              '<div class="nb-bcard-col">' +
+                '<span class="nb-bcard-meta-label">持卡人</span>' +
+                '<div class="nb-bcard-holder" data-role="holder">' + esc(card.holder || 'YOUR NAME') + '</div>' +
+              '</div>' +
+              '<div class="nb-bcard-col">' +
+                '<span class="nb-bcard-meta-label">有效期</span>' +
+                '<div class="nb-bcard-expiry" data-role="expiry">' + esc(card.expiry || 'MM/YY') + '</div>' +
+              '</div>' +
+              '<div class="nb-bcard-brand" data-role="brand">' + (BRAND_SVG[brand] || '') + '</div>' +
             '</div>' +
             '<div class="nb-bcard-frozen-veil"><span class="nb-bcard-freeze-stamp">已冻结</span></div>' +
           '</div>' +
           '<div class="nb-bcard-face nb-bcard-face--back ' + skin + '" aria-hidden="' + (opts.backAriaHidden === false ? 'false' : 'true') + '">' +
             '<div class="nb-bcard-magstripe"></div>' +
-            '<div class="nb-bcard-sign-row">' +
-              '<div class="nb-bcard-sign"><span class="nb-bcard-sign-name" data-role="signname">' + esc(card.holder || 'Signature') + '</span></div>' +
-              '<div class="nb-bcard-cvv-box" data-role="cvvbox"><span style="font-size:11px;color:#52525b;">CVV</span><span data-role="cvv">' + (card.cvvHidden === false && card.cvv ? esc(card.cvv) : '•••') + '</span></div>' +
+            '<div class="nb-bcard-sign-strip">' +
+              '<div class="nb-bcard-sign">' + SIGN_SVG + '</div>' +
+              '<div class="nb-bcard-cvv-box" data-role="cvvbox"><span data-role="cvv">' + (showCvv && card.cvv ? esc(card.cvv) : '•••') + '</span></div>' +
             '</div>' +
-            '<p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。请勿在公开展示中输入真实银行卡号与安全码。</p>' +
-            '<div class="nb-bcard-back-foot"><span>' + esc(card.bank || '星川银行') + ' · 客服 955xx</span><span>' + esc(brandLabel(brand)) + '</span></div>' +
+            '<p class="nb-bcard-back-note">本卡为设计演示卡样，不具备真实支付功能。</p>' +
+            '<div class="nb-bcard-back-foot"><span>' + esc(bankName) + '</span><span>' + esc(brandLabel(brand)) + '</span></div>' +
           '</div>' +
         '</div>' +
       '</div>';
+  }
+
+  /* 缩略小卡（卡包列表、收银台付款方式左侧）：画真实的迷你卡面层次 */
+  function miniCardSVG(skin) {
+    var bg = {
+      yellow: '#ffdb33', ice: '#a8d8ff', pink: '#ff90e8',
+      lime: '#aafc3d', mint: '#7bed9f', paper: '#fffdf7', ink: '#1c1c1f'
+    }[skin] || '#ffdb33';
+    return '<svg viewBox="0 0 50 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect x="1.2" y="1.2" width="47.6" height="29.6" rx="5" fill="' + bg + '" stroke="#000" stroke-width="2.4"/>' +
+      '<rect x="6" y="6" width="10" height="8" rx="1.8" fill="#f4c44e" stroke="#000" stroke-width="1.5"/>' +
+      '<line x1="6" y1="22" x2="30" y2="22" stroke="#000" stroke-width="2" stroke-linecap="round" opacity="0.65"/>' +
+      '<circle cx="37" cy="22" r="3.5" fill="#eb001b"/>' +
+      '<circle cx="42" cy="22" r="3.5" fill="#f79e1b"/>' +
+    '</svg>';
   }
 
   /* 轻提示 */
@@ -166,7 +208,7 @@
     document.querySelectorAll('[data-chip]:empty').forEach(function (el) { el.innerHTML = CHIP_SVG; });
     document.querySelectorAll('[data-brand]').forEach(function (el) {
       var b = el.getAttribute('data-brand');
-      el.innerHTML = BRAND_SVG[b] || BRAND_SVG.generic;
+      el.innerHTML = BRAND_SVG[b] || '';
     });
     document.querySelectorAll('.nb-bcard-wrap').forEach(function (wrap) {
       var front = wrap.querySelector('.nb-bcard-face--front');
@@ -221,9 +263,6 @@
     var btnWalletFlip = document.getElementById('btn-wallet-flip');
     var btnWalletRemove = document.getElementById('btn-wallet-remove');
 
-    function skinBg(skin) {
-      return { yellow: '#ffdb33', ice: '#a8d8ff', pink: '#ff90e8', lime: '#aafc3d', mint: '#7bed9f', paper: '#fffdf7', ink: '#1c1c1f' }[skin] || '#ffdb33';
-    }
 
     function getActiveWalletCard() {
       return walletCards.find(function (c) { return c.id === activeWalletId; }) || null;
@@ -239,7 +278,7 @@
         var last4 = digits(c.number).slice(-4);
         var selected = c.id === activeWalletId;
         return '<button type="button" class="nb-wallet-item" role="option" aria-selected="' + selected + '" data-wallet-id="' + esc(c.id) + '">' +
-          '<span class="nb-wallet-mini" style="background:' + skinBg(c.skin) + ';"></span>' +
+          '<span class="nb-wallet-mini">' + miniCardSVG(c.skin) + '</span>' +
           '<span class="nb-wallet-info">' +
             '<span class="nb-wallet-bank">' + esc(c.bank) + ' · ' + esc(c.tier.split(' ')[0]) + '</span>' +
             '<span class="nb-wallet-sub">•••• ' + last4 + '</span>' +
@@ -376,12 +415,14 @@
         var checked = m.id === cashierState.method;
         return '<label class="nb-pay-option' + (m.frozen ? ' is-frozen' : '') + '">' +
           '<input type="radio" name="pay-method" value="' + m.id + '"' + (checked ? ' checked' : '') + (m.frozen ? ' disabled' : '') + ' />' +
-          '<span class="nb-pay-thumb" style="background:' + skinBg(m.skin) + ';"></span>' +
+          '<span class="nb-pay-thumb">' + miniCardSVG(m.skin) + '</span>' +
           '<span class="nb-pay-info">' +
             '<span class="nb-pay-title">' + esc(m.name) + '（' + m.last4 + '）' + (m.frozen ? '<span class="nb-badge" style="background:#fee2e2;color:#991b1b;">已冻结</span>' : '') + '</span>' +
             '<span class="nb-pay-sub">' + esc(m.balanceText) + '</span>' +
           '</span>' +
-          (m.type === 'credit' ? '<span class="nb-badge" style="background:#f4f4f5;">支持分期</span>' : '<span class="nb-badge" style="background:#f4f4f5;">全额扣款</span>') +
+          (m.frozen
+            ? '<span class="nb-badge" style="background:#e4e4e7;color:#52525b;">暂停交易</span>'
+            : (m.type === 'credit' ? '<span class="nb-badge" style="background:#f4f4f5;">支持分期</span>' : '<span class="nb-badge" style="background:#f4f4f5;">全额扣款</span>')) +
         '</label>';
       }).join('');
     }
@@ -514,7 +555,7 @@
       return {
         bank: (fBank && fBank.value.trim()) || '星川银行',
         bankMark: ((fBank && fBank.value.trim()) || '星川银行').charAt(0),
-        tier: brand === 'visa' ? 'VISA 信用卡' : brand === 'mastercard' ? '万事达信用卡' : '银联卡',
+        tier: brand === 'visa' ? 'Visa 信用卡' : brand === 'mastercard' ? '万事达信用卡' : brand === 'unionpay' ? '银联卡' : '银行卡',
         skin: currentSkin,
         number: raw,
         holder: (fHolder && fHolder.value.trim()) || 'YOUR NAME',
@@ -537,7 +578,10 @@
       var cvvBox = wrap.querySelector('[data-role="cvvbox"]');
       if (cvvBox && document.activeElement === fCvv) cvvBox.classList.add('is-highlight');
 
-      if (brandInputBadge) brandInputBadge.innerHTML = BRAND_SVG[c.brand];
+      if (brandInputBadge) {
+        brandInputBadge.innerHTML = BRAND_SVG[c.brand] || '';
+        brandInputBadge.style.display = c.brand === 'generic' ? 'none' : '';
+      }
       if (binHintEl) {
         var len = digits(fNumber.value).length;
         if (len === 0) binHintEl.textContent = '支持 Visa（4 开头）、银联（62 开头）、Mastercard（5 开头），自动识别卡组织。';
@@ -703,7 +747,7 @@
   });
 
   window.NBCard = {
-    brandSVG: function (b) { return BRAND_SVG[b] || BRAND_SVG.generic; },
+    brandSVG: function (b) { return BRAND_SVG[b] || ''; },
     chipSVG: CHIP_SVG,
     luhn: luhn,
     detectBrand: detectBrand,
